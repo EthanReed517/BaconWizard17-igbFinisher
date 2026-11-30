@@ -103,7 +103,7 @@ def folder_detection(textures_list, settings_dict, asset_type):
             asset_type_folder = texture_folder_choice.parts[-2]
             sub_folder = texture_folder_choice.parts[-1]
             if settings_dict[f'{game}_path'] == 'Detect':
-                settings_dict[f'{game}_path'] = basic_xml_ops.get_output_path(game, character, asset_type_folder, sub_folder, asset_type, settings_dict)
+                settings_dict[f'{game}_path'] = detection.get_output_path(game, character, asset_type_folder, sub_folder, asset_type, settings_dict)
     return settings_dict
 
 
