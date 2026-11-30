@@ -49,7 +49,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "C:\GitHub\BaconWizard17-igbFinisher\dist\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "C:\GitHub\BaconWizard17-igbFinisher\dist\settings.ini"; DestDir: "{app}"; Flags: ignoreversion
-Source: "C:\GitHub\BaconWizard17-igbFinisher\dist\Folder Detection\*"; DestDir: "{app}\Folder Detection"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "C:\GitHub\BaconWizard17-igbFinisher\dist\Output Path Detection\*"; DestDir: "{app}\Output Path Detection"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files.
 
 [Icons]

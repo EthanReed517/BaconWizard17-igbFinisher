@@ -14,7 +14,6 @@ import subprocess
 import pyinstaller_versionfile
 
 import basic_xml_ops
-import questions
 
 
 def get_version(file_name):
@@ -178,27 +177,31 @@ if __name__ == '__main__':
     application_path = Path(__file__).parent
     # Get the version number.
     app_version_windows, app_version = get_version(application_path / 'info.py')
-    questions.print_important(f'Building igbFinisher v{app_version} . . .')
+    print(f'Building igbFinisher v{app_version} . . .')
     # Remove the dist and release folder if it exists and (re)make it.
     dist_folder = application_path / 'dist'
     release_folder = application_path / 'release'
     for subfolder in [dist_folder, release_folder]:
         if subfolder.exists():
-            questions.print_important('Clearing existing folder . . .')
+            print('Clearing existing folder . . .')
             rmtree(subfolder)
         makedirs(subfolder)
     # Determine which build is being done.
-    build_to_do = questions.select('Which build are you compiling?', ['Personal Build', 'Release Build'])
+    build_to_do_prefix = input('Which build are you compiling?\np = Personal Build\nr = Release Build\n> ')
+    if build_to_do_prefix == 'p':
+        build_to_do = 'Personal Build'
+    else:
+        build_to_do = 'Release Build'
     # Announce that resources are being copied.
-    questions.print_important('Copying resources . . .')
+    print('Copying resources . . .')
     # The personal build copies the main files. The release build gets specific files to show off.
     if build_to_do == 'Personal Build':
-        copytree((application_path / 'Folder Detection'), (dist_folder / 'Folder Detection'))
-        remove(dist_folder / 'Folder Detection' / 'Cyclops (Example).xml')
+        copytree((application_path / 'Output Path Detection'), (dist_folder / 'Output Path Detection'))
+        remove(dist_folder / 'Output Path Detection' / 'Cyclops (Example).xml')
         copy((application_path / 'settings.ini'), dist_folder)
     else:
-        makedirs(dist_folder / 'Folder Detection')
-        copy((application_path / 'Folder Detection' / 'Cyclops (Example).xml'), (dist_folder / 'Folder Detection' / 'Cyclops.xml'))
+        makedirs(dist_folder / 'Output Path Detection')
+        copy((application_path / 'Output Path Detection' / 'Cyclops (Example).xml'), (dist_folder / 'Output Path Detection' / 'Cyclops.xml'))
         write_release_settings(dist_folder)
     # Set up a correct batch file to work with the exe.
     write_exe_batch_file(application_path, dist_folder)
@@ -214,7 +217,7 @@ if __name__ == '__main__':
         product_name='igbFinisher Command Line'
     )
     # Run pyinstaller.
-    questions.print_important('Running pyinstaller . . .')
+    print('Running pyinstaller . . .')
     copy(application_path / 'design' / 'logo.ico', application_path)
     subprocess.run([
         'pyinstaller',
@@ -246,4 +249,4 @@ if __name__ == '__main__':
     remove(application_path / 'logo.ico')
     # Write the release docs.
     write_release_docs(application_path)
-    questions.print_success(f'Successfully built igbFinisher v{app_version}!')
+    print(f'Successfully built igbFinisher v{app_version}!')
