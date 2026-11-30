@@ -88,12 +88,15 @@
 	<Version Number='5.0.0' PreText='igbFinisher has been updated to v5.0.0 with lots of changes!' >
 		<Change Desc='Process flow:' />
 		<Change Desc='The existing command-line exe is now called [b][font=Courier New][color=#ba8bff]igbFinisher-cmd.exe[/color][/font][/b].' Desc_GH='The existing command-line exe is now called `igbFinisher-cmd.exe` (136cb11).' Indent='2' />
+		<Change Desc='Added 3 new optional arguments: [b][font=Courier New][color=#ba8bff]-f / --output-path-detection-folder[/color][/font][/b], which is used to specify a folder location where .xml path detection files can be found; [b][font=Courier New][color=#ba8bff]-q / --quiet-mode[/color][/font][/b], which suppresses outputs (to properly communicate with the UI); and [b][font=Courier New][color=#ba8bff]-d / --debug-mode[/color][/font][/b], which is used to help test for errors.' Desc_GH='Added 3 new optional arguments: `-f / --output-path-detection-folder`, which is used to specify a folder location where .xml path detection files can be found; `-q / --quiet-mode`, which suppresses outputs (to properly communicate with the UI); and `-d / --debug-mode`, which is used to help test for errors (a436aa1).' Indent='2' />
+		<Change Desc='Call [b][font=Courier New][color=#ba8bff]igbFinisher-cmd.exe -h[/color][/font][/b] for more information.' Desc_GH='Call `igbFinisher-cmd.exe -h` for more information.' Indent='3' />
 		<Change Desc='Created a new logo to use as the icon.' Desc_GH='Created a new logo to use as the icon (852967c).'/>
 		<Change Desc='Installation options:' />
 		<Change Desc='Added an option for an installer.' Desc_GH='Added an option for an installer (028695a).' Indent='2' />
 		<Change Desc='Under the hood code improvements:' />
 		<Change Desc='Improved formatting to follow PEP 8 requirements.' Desc_GH='Improved formatting to follow PEP 8 requirements (a75716c).' Indent='2' />
 		<Change Desc='Global variables are now referenced in a separate module.' Desc_GH='Global variables are now referenced in a separate module (3cca5f8).' Indent='2' />
+		<Change Desc='Improved handling of arguments.' Desc_GH='Arguments are now collected in their own module, validated using standard methods, and imported as a class into other modules where they are needed (1236297, 5dfb430).' Indent='2' />
 		<Change Desc='Improved the build script.' Desc_GH='Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).' Indent='2' />
 		<Change Desc='Other misc. improvements.' />
 	</Version>

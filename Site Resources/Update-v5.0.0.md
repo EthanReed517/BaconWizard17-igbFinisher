@@ -1,10 +1,13 @@
 - Process flow:
   - The existing command-line exe is now called `igbFinisher-cmd.exe` (136cb11).
+  - Added 3 new optional arguments: `-f / --output-path-detection-folder`, which is used to specify a folder location where .xml path detection files can be found; `-q / --quiet-mode`, which suppresses outputs (to properly communicate with the UI); and `-d / --debug-mode`, which is used to help test for errors (a436aa1).
+    - Call `igbFinisher-cmd.exe -h` for more information.
 - Created a new logo to use as the icon (852967c).
 - Installation options:
   - Added an option for an installer (028695a).
 - Under the hood code improvements:
   - Improved formatting to follow PEP 8 requirements (a75716c).
   - Global variables are now referenced in a separate module (3cca5f8).
+  - Arguments are now collected in their own module, validated using standard methods, and imported as a class into other modules where they are needed (1236297, 5dfb430).
   - Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).
 - Other misc. improvements.
