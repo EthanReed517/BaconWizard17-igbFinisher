@@ -1,16 +1,8 @@
-# ########### #
-# INFORMATION #
-# ########### #
-# THis module is used to automate the various alchemy processes.
+'''
+This module is used to automate the various alchemy processes.
+'''
 
 
-# ####### #
-# IMPORTS #
-# ####### #
-# Internal modules
-import optimizations
-import questions
-# External modules
 from datetime import datetime, timezone
 from os import environ, listdir, makedirs, popen, remove, rename, system
 from pathlib import Path
@@ -18,17 +10,13 @@ from shutil import copy
 import subprocess
 from winreg import ConnectRegistry, CreateKeyEx, DeleteKey, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, OpenKey, QueryValueEx, REG_SZ, SetValueEx
 
+import optimizations
+import questions
 
-# ################ #
-# GLOBAL VARIABLES #
-# ################ #
-# This is the path to sgOptimizer in Alchemy 3.2.
+
 SG_OPTIMIZER_32 = '%IG_ROOT%\\bin32\\sgOptimizer.exe'
-# This is the path to sgOptimizer in Alchemy 5.
 SG_OPTIMIZER = '%IG_ROOT%\\bin\\sgOptimizer.exe'
-# This is the path to the key that stores the last Alchemy reset date.
 MARVEL_MODS_KEY_PATH = 'Software\\Vicarious Visions\\Marvel Mods'
-# This is the list of files in ALchemy 3.2 (not all of them, just some important ones that are hopefully a big enough sample size).
 ALCHEMY_32_FILES_LIST = [
     'plugins\\optimizations\\libIGOptExtension.dll',
     'plugins\\optimizations\\libIGOptExtensionRaven.dll',
@@ -38,11 +26,8 @@ ALCHEMY_32_FILES_LIST = [
 ]
 
 
-# ######### #
-# FUNCTIONS #
-# ######### #
-# This function checks when Alchemy was last reset.
-def CheckAlchemyDate(last_reset_date):
+def check_alchemy_date(last_reset_date):
+    '''This function checks when Alchemy was last reset.'''
     # Convert the stored date into a new datetime object and subtract from today's date.
     last_reset_datetime = datetime.fromisoformat(last_reset_date)
     diff = datetime.now(timezone.utc) - last_reset_datetime
@@ -53,8 +38,9 @@ def CheckAlchemyDate(last_reset_date):
         valid_date = True
     return valid_date
 
-# This function is used to reset the Alchemy evaluation.
-def ResetAlchemy():
+
+def reset_alchemy():
+    '''This function is used to reset the Alchemy evaluation.'''
     # This key defines the evaluation.
     key = 'Software\\Vicarious Visions\\Driver'
     try:
@@ -69,51 +55,54 @@ def ResetAlchemy():
         # The key does not exist, which means it's already been reset.
         pass
 
-# This function checks if it's necessary to reset the Alchemy evaluation.
-def CheckAlchemyReset():
+
+def check_alchemy_reset():
+    '''This function checks if it's necessary to reset the Alchemy evaluation.'''
     try:
         # Open the existing date key. If it doesn't exist, it will raise an error.
         marvel_mods_key = OpenKey(HKEY_CURRENT_USER, MARVEL_MODS_KEY_PATH, access=KEY_READ)
         # Get the value of the current date. If it's not set, it will raise an error.
         (last_reset_date, type) = QueryValueEx(marvel_mods_key, 'last_reset')
         # Check if the date is too far out and reset if needed.
-        valid_date = CheckAlchemyDate(last_reset_date)
+        valid_date = check_alchemy_date(last_reset_date)
         if valid_date == False:
-            ResetAlchemy()
+            reset_alchemy()
     except:
         # Create the key where the date value will be set.
         CreateKeyEx(HKEY_CURRENT_USER, MARVEL_MODS_KEY_PATH, access=KEY_WRITE)
         # Reset the Alchemy evaluation and update the date to today's date.
-        ResetAlchemy()
+        reset_alchemy()
 
-# This function checks for the existence of Alchemy.
-def CheckAlchemyStatus():
+
+def check_alchemy_status():
+    '''This function checks for the existence of Alchemy.'''
     # Try to get the IG_ROOT environment variable. Abort if not found.
     try:
         environ['IG_ROOT']
     except KeyError:
-        questions.PrintError('Alchemy 5 is not properly installed. Please properly install Alchemy 5 and try again.', system_exit = True)
+        questions.print_error('Alchemy 5 is not properly installed. Please properly install Alchemy 5 and try again.', system_exit = True)
     # Check if the Alchemy 3.2 folder exists and verify its files. Error if any files or folders are missing.
     alchemy_32_folder = Path(environ['IG_ROOT']) / 'bin32'
     if alchemy_32_folder.exists():
         # Check through the list of Alchemy 3.2 files to make sure that they exist.
         for file in ALCHEMY_32_FILES_LIST:
             if not((alchemy_32_folder / file).exists()):
-                questions.PrintError(f'{file} is missing from {alchemy_32_folder}. Please properly install Alchemy 3.2 and try again.', system_exit = True)
+                questions.print_error(f'{file} is missing from {alchemy_32_folder}. Please properly install Alchemy 3.2 and try again.', system_exit = True)
         # For Alchemy 3.2, the necessary dll files must also exist, either in the Alchemy 3.2 folder or in SysWOW64.
         for file in ['msvcp70.dll', 'msvcr70.dll']:
             if not((alchemy_32_folder / file).exists()):
                 if not((Path('C:\\Windows\\SysWOW64') / file).exists()):
-                    questions.PrintError(f'{file} could not be found in either {alchemy_32_folder} or C:\\Windows\\SysWOW64. The file should have been included in the Alchemy 3.2 download. Please properly install Alchemy 3.2 and try again.')
+                    questions.print_error(f'{file} could not be found in either {alchemy_32_folder} or C:\\Windows\\SysWOW64. The file should have been included in the Alchemy 3.2 download. Please properly install Alchemy 3.2 and try again.')
     else:
-        questions.PrintError(f'There is no "bin32" folder in the Alchemy 5 installation ({environ['IG_ROOT']}). Please properly install Alchemy 3.2 and try again.', system_exit = True)
+        questions.print_error(f'There is no "bin32" folder in the Alchemy 5 installation ({environ['IG_ROOT']}). Please properly install Alchemy 3.2 and try again.', system_exit = True)
     # Check the Alchemy reset date.
-    CheckAlchemyReset()
+    check_alchemy_reset()
 
-# This function gets information about the model's textures.
-def GetTextureInfo(file_name) -> list:
+
+def get_texture_info(file_name) -> list:
+    '''This function gets information about the model's textures.'''
     # Write the optimization and the command and call it.
-    optimizations.WriteOptimization(['igStatisticsTexture'])
+    optimizations.write_optimization(['igStatisticsTexture'])
     cmd = f'"{SG_OPTIMIZER}" "{file_name}" "%temp%\\tex_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
     output = popen(cmd).read()
     # Initialize a list of textures.
@@ -133,10 +122,11 @@ def GetTextureInfo(file_name) -> list:
         remove(Path(environ['temp']) / 'tex_out.igb')
     return textures_list
 
-# This function gets information about the model's geometry.
-def GetModelStats(input_file_path, asset_type, settings_dict):
+
+def get_model_stats(input_file_path, asset_type, settings_dict):
+    '''This function gets information about the model's geometry.'''
     # Write the optimization and the command and call it.
-    optimizations.WriteOptimization(['igStatisticsGeometry'])
+    optimizations.write_optimization(['igStatisticsGeometry'])
     cmd = f'"{SG_OPTIMIZER}" "{input_file_path}" "%temp%\\model_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
     output = popen(cmd).read()
     # Initialize a list to store the geometry information.
@@ -158,7 +148,7 @@ def GetModelStats(input_file_path, asset_type, settings_dict):
             settings_dict['MUA2_path'] = None
     # Make sure this is an asset that can have cel shading and give an error if not.
     if ((asset_type in ['Conversation Portrait', 'Character Select Portrait', 'Power Icons', 'Comic Cover', 'Concept Art', 'Loading Screen']) and (has_cel == True)):
-        questions.PrintError(f'Assets of type {asset_type} cannot use cel shading, but cel shading was detected.', system_exit = True)
+        questions.print_error(f'Assets of type {asset_type} cannot use cel shading, but cel shading was detected.', system_exit = True)
     # Determine if this is an other model and update the name to remove the no cel descriptor for MUA.
     if asset_type == 'Other':
         for game in ['MUA1', 'MUA2']:
@@ -167,18 +157,19 @@ def GetModelStats(input_file_path, asset_type, settings_dict):
                     settings_dict[f'{game}_special_name'].replace(' - No Cel', '')
     # Print the debug information if needed.
     if settings_dict.get('debug_mode', False) == True:
-        questions.PrintPlain('\n\nDebug information from GetModelStats in alchemy.py:')
-        questions.PrintDebug('settings_dict', settings_dict)
-        questions.PrintDebug('geometry_list', geometry_list)
-        questions.PrintDebug('has_cel', has_cel)
-        questions.PrintPlain('\n\n')
+        questions.print_plain('\n\nDebug information from get_model_stats in alchemy.py:')
+        questions.print_debug('settings_dict', settings_dict)
+        questions.print_debug('geometry_list', geometry_list)
+        questions.print_debug('has_cel', has_cel)
+        questions.print_plain('\n\n')
     # Delete the temp file.
     if (Path(environ['temp']) / 'model_out.igb').exists():
         remove(Path(environ['temp']) / 'model_out.igb')
     return geometry_list, has_cel, settings_dict
 
-# This function is used to create a proper anim DB for a skin.
-def CreateAnimDB(input_file_path):
+
+def create_anim_db(input_file_path):
+    '''This function is used to create a proper anim DB for a skin.'''
     # Set up the paths to the animation producer.
     animation_producer_folder = Path(environ['IG_ROOT']) / 'bin32'
     temp_anim_producer_file = animation_producer_folder / 'temp.igb'
@@ -198,17 +189,19 @@ def CreateAnimDB(input_file_path):
     remove(animation_producer_txt_path)
     return temp_skin_path
 
-# This function is used to set up a non-skin asset as a temp file.
-def SetUpTempFile(input_file_path):
+
+def set_up_temp_file(input_file_path):
+    '''This function is used to set up a non-skin asset as a temp file.'''
     # Set up a dummy optimization so that the asset is processed through Alchemy 3.2. This slightly reduces the file size.
-    optimizations.WriteOptimization(['igResizeImage'], alchemy_version = 'Alchemy 3.2', scale_to = 1.0)
+    optimizations.write_optimization(['igResizeImage'], alchemy_version = 'Alchemy 3.2', scale_to = 1.0)
     # Set up the output path as the temp folder and perform the optimization.
     temp_file_path = Path(environ['TEMP']) / 'temp.igb'
-    CallAlchemy(input_file_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_path)
+    call_alchemy(input_file_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_path)
     return temp_file_path
 
-# This function performs Alchemy optimizations on a file.
-def CallAlchemy(input_file_path, **kwargs):
+
+def call_alchemy(input_file_path, **kwargs):
+    '''This function performs Alchemy optimizations on a file.'''
     # Set up the Alchemy version as a variable for convenience.
     alchemy_version = kwargs.get('alchemy_version', 'Alchemy 5')
     # Get the correct optimizer.
@@ -247,10 +240,11 @@ def CallAlchemy(input_file_path, **kwargs):
             if file.exists():
                 remove(file)
 
-# This function cleans up the debug files in the temp directory.
-def CleanUpDebugTemp(settings_dict):
+
+def clean_up_debug_temp(settings_dict):
+    '''This function cleans up the debug files in the temp directory.'''
     if settings_dict.get('debug_mode', False) == True:
-        delete_temp = questions.Confirm('Delete the debug temp files?')
+        delete_temp = questions.confirm('Delete the debug temp files?')
         # If the user wants to, delete all the debug temp files.
         if delete_temp == True:
             for file in listdir(Path(environ['temp'])):
@@ -258,4 +252,4 @@ def CleanUpDebugTemp(settings_dict):
                     if (Path(environ['temp']) / file).is_file():
                         remove(Path(environ['temp']) / file)
         # Pause the program.
-        questions.PressAnyKey(None)
+        questions.press_any_key(None)

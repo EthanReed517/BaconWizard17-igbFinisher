@@ -1,25 +1,15 @@
-# ########### #
-# INFORMATION #
-# ########### #
-# This module is used to write Alchemy optimizations
+'''
+This module is used to write Alchemy optimizations
+'''
 
 
-# ####### #
-# IMPORTS #
-# ####### #
-# Internal modules
-import questions
-# External modules
 from configparser import ConfigParser
 from os import environ
 from pathlib import Path
 
+import questions
 
-# ################ #
-# GLOBAL VARIABLES #
-# ################ #
-# This dictionary defines various alchemy optimizations.
-optimization_dict = {
+OPTIMIZATION_DICT = {
     'Alchemy 3.2': {
         # Generate collision.
         'igCollideHullRaven': ['name = igCollideHullRaven', 'maxTrianglesPerLeaf = -1', 'mergeTriangles = false', 'ignoreIsCollidable = false', 'notifyOfError = true', 'totalBeforeVerts = -1', 'totalAfterVerts = -1'],
@@ -73,46 +63,37 @@ optimization_dict = {
     }
 }
 
-# ######### #
-# FUNCTIONS #
-# ######### #
-# This function is used to write an optimization.
-def WriteOptimization(optimization_list, **kwargs):
+
+
+def write_optimization(optimization_list, **kwargs):
+    '''This function is used to write an optimization.'''
     # Set up the optimization path.
     optimization_path = kwargs.get('optimization_path', Path(environ['temp']) / 'opt.ini')
     # Open the optimization path to begin writing the file.
     with open(optimization_path, 'w') as file:
-        # Loop through the opening lines.
+        # Write the opening lines.
         for line in ['[OPTIMIZE]', f'optimizationCount = {len(optimization_list)}', 'hierarchyCheck = true']:
-            # Write the opening lines.
             file.write(f'{line}\n')
         # Start a counter for the current optimization.
         optimization_count = 0
-        # Loop through the optmiizations in the optimization list.
+        # Loop through the optimizations in the optimization list.
         for optimization in optimization_list:
             try:
                 # Check the key.
-                optimization_dict[kwargs.get('alchemy_version', 'Alchemy 5')][optimization]
-                # Increment the counter.
+                OPTIMIZATION_DICT[kwargs.get('alchemy_version', 'Alchemy 5')][optimization]
+                # Increment the counter and write the optimization.
                 optimization_count += 1
-                # Write the optimization's opening line.
                 file.write(f'[OPTIMIZATION{optimization_count}]\n')
-                # Loop through the list of lines from the optimization dictionary.
-                for line in optimization_dict[kwargs.get('alchemy_version', 'Alchemy 5')][optimization]:
-                    # Write the line.
+                for line in OPTIMIZATION_DICT[kwargs.get('alchemy_version', 'Alchemy 5')][optimization]:
                     file.write(f'{line}\n')
             except KeyError:
                 # An unrecognized optimization was called.
-                # Determine what operation this is.
                 if optimization == 'igResizeImage':
                     # This is the scaling operation.
-                    # Increment the counter.
+                    # Increment the counter and write the optimization.
                     optimization_count += 1
-                    # Write the optimization's opening line.
                     file.write(f'[OPTIMIZATION{optimization_count}]\n')
-                    # Get the scale factor.
                     scale_factor = kwargs.get('scale_to', 1.0)
-                    # Loop thorugh the lines for this optimization.
                     for line in ['name = igResizeImage', f'widthFactor = {scale_factor}', f'heightFactor = {scale_factor}', 'minHeight = 1', 'minWidth = 1', 'maxHeight = -1', 'maxWidth = -1', 'resizeMipmap = false', 'useNextPowerOfTwo = true', 'filterType = 6']:
                         # Write the line.
                         file.write(f'{line}\n')
@@ -124,45 +105,37 @@ def WriteOptimization(optimization_list, **kwargs):
                     try:
                         config.read(kwargs['advanced_texture_ini'])
                     except Exception as e:
-                        questions.PrintError(f'Failed to open {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
+                        questions.print_error(f'Failed to open {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
                     # Access the 'OPTIMIZE' section and get the optimizationCount value.
                     try:
                         advanced_texture_count = int(config['OPTIMIZE']['optimizationCount'])
                     except Exception as e:
-                        questions.PrintError(f'Failed to read the "optimizationCount" key from the "OPTIMIZE" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
+                        questions.print_error(f'Failed to read the "optimizationCount" key from the "OPTIMIZE" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
                     # Loop through the advanced texture.
                     for i in range(advanced_texture_count):
-                        # Increment the optimization count.
+                        # Increment the counter and write the optimization.
                         optimization_count += 1
-                        # Write the optimization's opening line.
                         file.write(f'[OPTIMIZATION{optimization_count}]\n')
-                        # Write the optimization name.
                         file.write('name = igRavenSetupMUAMaterial\n')
-                        # Loop through the consistent keys.
                         for key in ['diffuseMapName', 'specularMap', 'reflectionMapRight', 'reflectionMapLeft', 'reflectionMapBack', 'reflectionMapFront', 'reflectionMapUp', 'reflectionMapDown', 'reflectance', 'reflectionMaskMap', 'emissiveMap', 'generateTangentBinormals']:
-                            # Get the key's value and write it.
                             try:
                                 file.write(f'{key} = {config[f'OPTIMIZATION{i + 1}'][key]}\n')
                             except Exception as e:
                                 file.write(f'{key} = \n')
-                                #questions.PrintError(f'Failed to access key "{key}" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
-                        # Determine which normal map type.
+                                #questions.print_error(f'Failed to access key "{key}" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
+                        # Write the needed normal map type.
                         if kwargs.get('normal_map_type', 'green') == 'green':
-                            # This is a green normal map.
-                            # Write the green normal map path.
                             try:
                                 file.write(f'normalMap = {config[f'OPTIMIZATION{i + 1}']['normalMapGreen']}\n')
                             except Exception as e:
                                 file.write(f'normalMap = \n')
-                                #questions.PrintError(f'Failed to access key "normalMapGreen" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
+                                #questions.print_error(f'Failed to access key "normalMapGreen" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
                         else:
-                            # This is a blue normal map.
-                            # Write the green normal map path.
                             try:
                                 file.write(f'normalMap = {config[f'OPTIMIZATION{i + 1}']['normalMapBlue']}\n')
                             except Exception as e:
                                 file.write(f'normalMap = \n')
-                                #questions.PrintError(f'Failed to access key "normalMapBlue" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
+                                #questions.print_error(f'Failed to access key "normalMapBlue" from the "OPTIMIZATION{i + 1}" section of {kwargs['advanced_texture_ini']}.', error_text = e, system_exit = True)
                 else:
                     # The optimization was not recognized.
-                    questions.PrintError(f'An unrecognized Alchemy optimization ({optimization}) was called.', contact_creator = True, system_exit = True)
+                    questions.print_error(f'An unrecognized Alchemy optimization ({optimization}) was called.', contact_creator = True, system_exit = True)

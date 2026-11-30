@@ -1,25 +1,24 @@
-# ####### #
-# IMPORTS #
-# ####### #
-# Internal modules
-import basic_xml_ops
-import questions
-# External modules
+'''
+This module is used to build igbFinisher.
+'''
+
+
 import configparser
 from datetime import datetime
 import xml.etree.ElementTree as ET
 from os import makedirs, remove
 from pathlib import Path
-import pyinstaller_versionfile
 from shutil import copy, copytree, make_archive, rmtree
 import subprocess
 
+import pyinstaller_versionfile
 
-# ######### #
-# FUNCTIONS #
-# ######### #
-# This function checks for the version number.
-def GetVersion(file_name):
+import basic_xml_ops
+import questions
+
+
+def get_version(file_name):
+    '''This function checks for the version number.'''
     with open(file_name, 'r', encoding='utf-8') as f:
         for line in f:
             if line.startswith('APP_VERSION') and '=' in line:
@@ -27,8 +26,9 @@ def GetVersion(file_name):
                 # Windows requires a 4-number version number.
                 return f'{version_str}.0', version_str
 
-# This function writes the release version of settings.ini.
-def WriteReleaseSettings(dist_folder):
+
+def write_release_settings(dist_folder):
+    '''This function writes the release version of settings.ini.'''
     # Set up the release version of settings.ini.
     config = configparser.ConfigParser()
     # This allows the keys to be capitalized.
@@ -50,8 +50,9 @@ def WriteReleaseSettings(dist_folder):
     with open((dist_folder / 'settings.ini'), 'w') as file:
         config.write(file)
 
-# This function writes a batch file that works with the exe.
-def WriteExeBatchFile(application_path, dist_folder):
+
+def write_exe_batch_file(application_path, dist_folder):
+    '''This function writes a batch file that works with the exe.'''
     # Parse the existing batch file.
     with open((application_path / 'igbFinisher.bat'), 'r') as file:
         batch_file_lines = []
@@ -67,8 +68,9 @@ def WriteExeBatchFile(application_path, dist_folder):
                     line = line.replace('py ', '')
                 file.write(line)
 
-# This function gathers the information from the forum release post.
-def GetReleasePostText(application_path):
+
+def get_release_post_text(application_path):
+    '''This function gathers the information from the forum release post.'''
     # Open the release post and read its contents.
     with open(application_path / 'Site Resources' / 'Release.bbcode', 'r') as file:
         all_lines = file.readlines()
@@ -92,13 +94,14 @@ def GetReleasePostText(application_path):
     lines_after = ['[/list]\n', '[/spoiler]\n', '\n', '\n'] + lines_after
     return lines_before, lines_after
 
-# This function writes the release documentation.
-def WriteReleaseDocs(application_path):
+ 
+def write_release_docs(application_path):
+    '''This function writes the release documentation.'''
     # Get the release post info and prepare other lists.
-    lines_before, lines_after = GetReleasePostText(application_path)
+    lines_before, lines_after = get_release_post_text(application_path)
     lines_changelog = []
     # Open the versions file and loop through the versions.
-    versions_root = basic_xml_ops.OpenGetTreeAndRoot(application_path / 'versions.xml')
+    versions_root = basic_xml_ops.open_get_tree_and_root(application_path / 'versions.xml')
     for version_elem in versions_root.findall('Version'):
         version_number_attr = version_elem.get('Number')
         # Prepare the version-specific files lines.
@@ -154,8 +157,9 @@ def WriteReleaseDocs(application_path):
             for line in lines_before + lines_changelog + lines_after:
                 file.write(line)
 
-# This function updates the .iss file with the latest version number.
-def UpdateISSVersion(application_path, app_version):
+
+def update_iss_version(application_path, app_version):
+    '''This function updates the .iss file with the latest version number.'''
     with open(application_path / 'igbFinisher-setup.iss', 'r') as file:
         lines = [line.rstrip("\n") for line in file]
     new_lines = []
@@ -169,27 +173,24 @@ def UpdateISSVersion(application_path, app_version):
             file.write(f'{line}\n')
 
 
-# ############## #
-# MAIN EXECUTION #
-# ############## #
 if __name__ == '__main__':
     # Get the folder that this is functioning in.
     application_path = Path(__file__).parent
     # Get the version number.
-    app_version_windows, app_version = GetVersion(application_path / 'info.py')
-    questions.PrintImportant(f'Building igbFinisher v{app_version} . . .')
+    app_version_windows, app_version = get_version(application_path / 'info.py')
+    questions.print_important(f'Building igbFinisher v{app_version} . . .')
     # Remove the dist and release folder if it exists and (re)make it.
     dist_folder = application_path / 'dist'
     release_folder = application_path / 'release'
     for subfolder in [dist_folder, release_folder]:
         if subfolder.exists():
-            questions.PrintImportant('Clearing existing folder . . .')
+            questions.print_important('Clearing existing folder . . .')
             rmtree(subfolder)
         makedirs(subfolder)
     # Determine which build is being done.
-    build_to_do = questions.Select('Which build are you compiling?', ['Personal Build', 'Release Build'])
+    build_to_do = questions.select('Which build are you compiling?', ['Personal Build', 'Release Build'])
     # Announce that resources are being copied.
-    questions.PrintImportant('Copying resources . . .')
+    questions.print_important('Copying resources . . .')
     # The personal build copies the main files. The release build gets specific files to show off.
     if build_to_do == 'Personal Build':
         copytree((application_path / 'Folder Detection'), (dist_folder / 'Folder Detection'))
@@ -198,9 +199,9 @@ if __name__ == '__main__':
     else:
         makedirs(dist_folder / 'Folder Detection')
         copy((application_path / 'Folder Detection' / 'Cyclops (Example).xml'), (dist_folder / 'Folder Detection' / 'Cyclops.xml'))
-        WriteReleaseSettings(dist_folder)
+        write_release_settings(dist_folder)
     # Set up a correct batch file to work with the exe.
-    WriteExeBatchFile(application_path, dist_folder)
+    write_exe_batch_file(application_path, dist_folder)
     # Create the Windows version file.
     pyinstaller_versionfile.create_versionfile(
         output_file='version_info.txt',
@@ -213,7 +214,7 @@ if __name__ == '__main__':
         product_name='igbFinisher Command Line'
     )
     # Run pyinstaller.
-    questions.PrintImportant('Running pyinstaller . . .')
+    questions.print_important('Running pyinstaller . . .')
     copy(application_path / 'design' / 'logo.ico', application_path)
     subprocess.run([
         'pyinstaller',
@@ -232,7 +233,7 @@ if __name__ == '__main__':
     copy(f'{zip_file_path}.zip', release_folder)
     remove(f'{zip_file_path}.zip')
     # Build the installer.
-    UpdateISSVersion(application_path, app_version)
+    update_iss_version(application_path, app_version)
     subprocess.run([
         str(Path('C:\\Program Files\\Inno Setup 7\\ISCC.exe')),
         '/dist',
@@ -244,5 +245,5 @@ if __name__ == '__main__':
         remove(application_path / 'version_info.txt')
     remove(application_path / 'logo.ico')
     # Write the release docs.
-    WriteReleaseDocs(application_path)
-    questions.PrintSuccess(f'Successfully built igbFinisher v{app_version}!')
+    write_release_docs(application_path)
+    questions.print_success(f'Successfully built igbFinisher v{app_version}!')

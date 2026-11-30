@@ -1,38 +1,19 @@
-# ########### #
-# INFORMATION #
-# ########### #
-# This module is used to implement the Questionary module into igbFinisher. It abbreviates many of the Questionary operations to keep styling consistent and limit options to needed ones only.
+'''
+This module is used to implement the Questionary module into igbFinisher. It abbreviates many of the Questionary operations to keep styling consistent and limit options to needed ones only.
+'''
 
 
-# ####### #
-# IMPORTS #
-# ####### #
-# External modules
-import questionary
-from questionary import prompt, Style, Validator, ValidationError
 from pathlib import Path
 
+import questionary
+from questionary import prompt, Style, Validator, ValidationError
 
-# ###### #
-# STYLES #
-# ###### #
-# This style is used with success messages.
-success_style = 'fg:#3a96dd'
-
-# This style is used with warning messages.
-warning_style = 'bold fg:#ffff00'
-
-# This style is used with error messages.
-error_style = 'bold fg:#ff0000'
-
-# This style is used for any important text.
-important_text_style = 'bold fg:#ffffff'
-
-# This style is used for plain text.
-plain_text_style = 'fg:#ffffff'
-
-# This style is used with any question that has choices.
-question_style = Style([
+SUCCESS_STYLE = 'fg:#3a96dd'
+WARNING_STYLE = 'bold fg:#ffff00'
+ERROR_STYLE = 'bold fg:#ff0000'
+IMPORTANT_TEXT_STYLE = 'bold fg:#ffffff'
+PLAIN_TEXT_STYLE = 'fg:#ffffff'
+QUESTION_STYLE = Style([
     ('qmark', 'fg:#3a96dd bold'),
     ('question', 'bold'),
     ('answer', 'fg:#3a96dd bold'),
@@ -44,33 +25,34 @@ question_style = Style([
 ])
 
 
-# ######### #
-# FUNCTIONS #
-# ######### #
-# This function prints plain text without formatting.
-def PrintPlain(message):
+def print_plain(message):
+    '''This function prints plain text without formatting.'''
     questionary.print(message, style = None)
 
-# This function prints important text, like a title.
-def PrintImportant(message):
-    questionary.print(message, style = plain_text_style)
 
-# This function prints a success message with an optional pause.
-def PrintSuccess(message, **kwargs):
-    questionary.print(message, style = success_style)
+def print_important(message):
+    '''This function prints important text, like a title.'''
+    questionary.print(message, style = PLAIN_TEXT_STYLE)
+
+
+def print_success(message, **kwargs):
+    '''This function prints a success message with an optional pause.'''
+    questionary.print(message, style = SUCCESS_STYLE)
     if kwargs.get('pause', False) == True:
-        PressAnyKey(None)
+        press_any_key(None)
 
-# This function prints a warning message with a default pause that can be skipped.
-def PrintWarning(message, **kwargs):
+
+def print_warning(message, **kwargs):
+    '''This function prints a warning message with a default pause that can be skipped.'''
     # Update the message string with a "Warning: " prefix so that I don't have to add this to every single warning prompt.
     message = f'Warning: {message}'
-    questionary.print(message, style = warning_style)
+    questionary.print(message, style = WARNING_STYLE)
     if kwargs.get('skip_pause', False) == False:
-        PressAnyKey('Press any key to acknowledge this warning and proceed')
+        press_any_key('Press any key to acknowledge this warning and proceed')
 
-# This function adds a period and space as needed to the end of a string.
-def AddPeriod(message):
+
+def add_period(message):
+    '''This function adds a period and space as needed to the end of a string.'''
     if ((message.endswith('. ')) or (message.endswith('\n'))):
         pass
     elif message.endswith('.'):
@@ -79,47 +61,53 @@ def AddPeriod(message):
         message += '. '
     return message
 
-# This function prints an error message.
-def PrintError(message, **kwargs):
+
+def print_error(message, **kwargs):
+    '''This function prints an error message.'''
     # Update the message string with an "ERROR: " prefix so that I don't have to add this to every single warning prompt.
     message = f'ERROR: {message}'
     # Show the error text if needed.
     if kwargs.get('error_text', None) is not None:
-        message = AddPeriod(message)
+        message = add_period(message)
         message += f'Error text:\n\n{kwargs['error_text']}\n\n'
     # Add information if I need to be contacted.
     if kwargs.get('contact_creator', False) == True:
-        message = AddPeriod(message)
+        message = add_period(message)
         message += 'Please contact the program creator to report this error.'
     # Set the exit information, but don't exit yet.
     if kwargs.get('system_exit', False) == True:
-        message = AddPeriod(message)
+        message = add_period(message)
         message += 'The program will now close.'
-    questionary.print(message, style = error_style)
+    questionary.print(message, style = ERROR_STYLE)
     # Determine if it's necessary to pause before proceeding. The default is that it is necessary.
     if kwargs.get('skip_pause', False) == False:
-        PressAnyKey('Press any key to acknowledge this error and proceed')
+        press_any_key('Press any key to acknowledge this error and proceed')
     # Exit if needed.
     if kwargs.get('system_exit', False) == True:
         raise SystemExit(1)
 
-# This function prints a debug statement.
-def PrintDebug(variable_name, variable_value, **kwargs):
-    if isinstance(variable_value, dict):
-        PrintPlain(f'DEBUG: {variable_name} = {{')
-        for key, value in variable_value.items():
-            PrintPlain(f'    {key}: {value} (type: {type(value)})')
-        PrintPlain('}')
-    elif isinstance(variable_value, list):
-        PrintPlain(f'DEBUG: {variable_name} = [')
-        for item in variable_value:
-            PrintPlain(f'    {item} (type: {type(item)})')
-        PrintPlain(']')
-    else:
-        PrintPlain(f'DEBUG: {variable_name}: {variable_value} (type: {type(variable_value)})')
 
-# This function gives the user a prompt to press any key to continue. "None" displays the default "Press any key to continue. . ."
-def PressAnyKey(message):
+def print_debug(variable_name, variable_value, **kwargs):
+    '''This function prints a debug statement.'''
+    if isinstance(variable_value, dict):
+        print_plain(f'DEBUG: {variable_name} = {{')
+        for key, value in variable_value.items():
+            print_plain(f'    {key}: {value} (type: {type(value)})')
+        print_plain('}')
+    elif isinstance(variable_value, list):
+        print_plain(f'DEBUG: {variable_name} = [')
+        for item in variable_value:
+            print_plain(f'    {item} (type: {type(item)})')
+        print_plain(']')
+    else:
+        print_plain(f'DEBUG: {variable_name}: {variable_value} (type: {type(variable_value)})')
+
+
+def press_any_key(message):
+    '''
+    This function gives the user a prompt to press any key to continue.
+    "None" displays the default "Press any key to continue. . ."
+    '''
     if message is not None:
         # Add the appropriate type of ellipses if needed.
         if not(message.endswith('. . .')):
@@ -130,49 +118,54 @@ def PressAnyKey(message):
             message += '. . .'
     questionary.press_any_key_to_continue(message).ask()
 
-# This function displays a question with choices.
-def Select(question, options, **kwargs):
+
+def select(question, options, **kwargs):
+    '''This function displays a question with choices.'''
     answer = questionary.select(
         question,
         choices = options,
         pointer = '>',
-        style = question_style,
+        style = QUESTION_STYLE,
         default = kwargs.get('default_choice', None)
     ).ask()
     return answer
 
-# This function allows the user to input text.
-def TextInput(question, **kwargs):
+
+def text_input(question, **kwargs):
+    '''This function allows the user to input text.'''
     answer = questionary.text(
         question,
-        style = question_style,
+        style = QUESTION_STYLE,
         default = kwargs.get('default_choice', ''),
         validate = kwargs.get('validator', None)
     ).ask()
     return answer
 
-# This function allows the user to input a file path.
-def PathInput(question, **kwargs):
+
+def path_input(question, **kwargs):
+    '''This function allows the user to input a file path.'''
     answer = questionary.path(
         question,
-        style = question_style,
+        style = QUESTION_STYLE,
         default = kwargs.get('default_choice', ''),
         validate = kwargs.get('validator', None)
     ).ask()
     # Convert to a pathlib Path.
     return Path(answer)
 
-# This function asks a confirmation question.
-def Confirm(question, **kwargs):
+
+def confirm(question, **kwargs):
+    '''This function asks a confirmation question.'''
     answer = questionary.confirm(
         question,
-        style = question_style,
+        style = QUESTION_STYLE,
         default = kwargs.get('default_choice', None)
     ).ask()
     return answer
 
-# This function validates a user entering a skin number.
-def SkinNumberValidator(number):
+
+def skin_number_validator(number):
+    '''This function validates a user entering a skin number.'''
     if len(number) == 0:
         return 'Please enter a number.'
     elif number.isnumeric() == False:
@@ -184,8 +177,9 @@ def SkinNumberValidator(number):
     else:
         return True
 
-# This function validates a user entering a file path.
-def PathValidator(path):
+
+def path_validator(path):
+    '''This function validates a user entering a file path.'''
     if len(path) == 0:
         return 'Please enter a file path.'
     elif Path(path).exists() == False:
@@ -193,8 +187,9 @@ def PathValidator(path):
     else:
         return True
 
-# This function validates a user entering a file path.
-def ValidateFileNameNoExt(name):
+
+def validate_file_name_no_ext(name):
+    '''This function validates a user entering a file path.'''
     if len(name) == 0:
         return 'Please enter a file name.'
     elif '/' in name:
