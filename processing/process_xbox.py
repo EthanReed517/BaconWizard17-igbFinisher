@@ -110,4 +110,4 @@ def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, setti
                 # When processing PC after a scaled Xbox asset, the scaling operation is no longer needed.
                 optimization_list.remove('igResizeImage')
             optimizations.write_optimization(optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-            alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+            alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)

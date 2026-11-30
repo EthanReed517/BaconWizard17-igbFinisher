@@ -5,7 +5,7 @@ This module is used to detect the output path for a file.
 
 from pathlib import Path
 
-import arguments
+from arguments import args
 import basic_xml_ops
 import questions
 
@@ -13,7 +13,7 @@ import questions
 def get_output_path(game, character, asset_type_folder, sub_folder, asset_type, settings_dict):
     '''This function is used to get the output path for folder detection.'''
     # Set up the path to the xml file.
-    xml_file_path = arguments.application_path / 'Folder Detection' / f'{character}.xml'
+    xml_file_path = args.output_path_detection_folder / f'{character}.xml'
     # Check if the file exists.
     if not(xml_file_path.exists()):
         questions.print_error(f'Folder detection detected that {character}.xml is the xml file for this asset, but this file does not exist.', system_exit = True)
@@ -73,7 +73,7 @@ def get_output_path(game, character, asset_type_folder, sub_folder, asset_type, 
         questions.print_error(f'Folder detection detected {output_path} as the output file path for {game}, but this folder does not exist.', system_exit = True)
     questions.print_success(f'Folder detection successfully detected {output_path} as the output file path for {game}.')
     # Determine if it's necessary to print the debug information.
-    if settings_dict.get('debug_mode', False) == True:
+    if args.debug_mode:
         questions.print_plain('\n\nDebug information from get_output_path in detection.py:')
         questions.print_debug('settings_dict', settings_dict)
         questions.print_plain('\n\n')

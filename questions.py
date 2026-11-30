@@ -4,7 +4,9 @@ This module is used to implement the Questionary module into igbFinisher. It abb
 
 
 from pathlib import Path
+import sys
 
+from arguments import args
 import questionary
 from questionary import prompt, Style, Validator, ValidationError
 
@@ -27,28 +29,38 @@ QUESTION_STYLE = Style([
 
 def print_plain(message):
     '''This function prints plain text without formatting.'''
-    questionary.print(message, style = None)
+    if not args.quiet_mode:
+        questionary.print(message, style = None)
 
 
 def print_important(message):
     '''This function prints important text, like a title.'''
-    questionary.print(message, style = PLAIN_TEXT_STYLE)
+    if args.quiet_mode:
+        print(message, flush=True)
+    else:
+        questionary.print(message, style = PLAIN_TEXT_STYLE)
 
 
 def print_success(message, **kwargs):
     '''This function prints a success message with an optional pause.'''
-    questionary.print(message, style = SUCCESS_STYLE)
-    if kwargs.get('pause', False) == True:
-        press_any_key(None)
+    if args.quiet_mode:
+        print(message, flush=True)
+    else:
+        questionary.print(message, style = SUCCESS_STYLE)
+        if kwargs.get('pause', False) == True:
+            press_any_key(None)
 
 
 def print_warning(message, **kwargs):
     '''This function prints a warning message with a default pause that can be skipped.'''
     # Update the message string with a "Warning: " prefix so that I don't have to add this to every single warning prompt.
     message = f'Warning: {message}'
-    questionary.print(message, style = WARNING_STYLE)
-    if kwargs.get('skip_pause', False) == False:
-        press_any_key('Press any key to acknowledge this warning and proceed')
+    if args.quiet_mode:
+        print(message, file=sys.stderr, flush=True)
+    else:
+        questionary.print(message, style = WARNING_STYLE)
+        if kwargs.get('skip_pause', False) == False:
+            press_any_key('Press any key to acknowledge this warning and proceed')
 
 
 def add_period(message):
@@ -77,8 +89,14 @@ def print_error(message, **kwargs):
     # Set the exit information, but don't exit yet.
     if kwargs.get('system_exit', False) == True:
         message = add_period(message)
-        message += 'The program will now close.'
-    questionary.print(message, style = ERROR_STYLE)
+        if args.quiet_mode:
+            message += 'The process was aborted.'
+        else:
+            message += 'The program will now close.'
+    if args.quiet_mode:
+        print(message, file=sys.stderr, flush=True)
+    else:
+        questionary.print(message, style = ERROR_STYLE)
     # Determine if it's necessary to pause before proceeding. The default is that it is necessary.
     if kwargs.get('skip_pause', False) == False:
         press_any_key('Press any key to acknowledge this error and proceed')

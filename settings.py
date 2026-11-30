@@ -20,7 +20,6 @@ ASSET_TYPE_LIST = ['Skin', 'Mannequin', '3D Head', 'Conversation Portrait', 'Cha
 def read_confirm_settings_structure():
     '''This function reads the settings file and verifies its integrity. It does not pull or verify values.'''
     config = ConfigParser()
-    questions.print_debug('args.settings_path', args.settings_path)
     # Read the settings file.
     try:
         config.read(args.settings_path)
@@ -159,17 +158,6 @@ def get_forced_asset_type(config):
     return setting_value
 
 
-def get_debug_status(settings_dict, config):
-    '''This function is used to get the debug status.'''
-    # Try to get the debug status.
-    try:
-        setting_value = config['SETTINGS']['debug_mode']
-        settings_dict['debug_mode'] = BOOL_DICT[setting_value]
-    except:
-        pass
-    return settings_dict
-
-
 def get_game_specific_settings(settings_dict, config):
     '''This function gets the game-specific settings.'''
     # Loop through the games in the series.
@@ -227,8 +215,6 @@ def get_settings(config):
     settings_dict = get_game_specific_settings(settings_dict, config)
     settings_dict = get_console_specific_settings(settings_dict, config)
     settings_dict = GetRemainingSettings(settings_dict, config)
-    # Set a temporary variable for the debug mode.
-    settings_dict = get_debug_status(settings_dict, config)
     return settings_dict
 
 
@@ -237,7 +223,7 @@ def parse_settings():
     config = read_confirm_settings_structure()
     settings_dict = get_settings(config)
     # Determine if it's necessary to print the debug information.
-    if settings_dict.get('debug_mode', False) == True:
+    if args.debug_mode:
         questions.print_plain('\n\nDebug information from settings.py:')
         questions.print_debug('settings_dict', settings_dict)
         questions.print_plain('\n\n')

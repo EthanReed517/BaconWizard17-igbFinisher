@@ -80,7 +80,7 @@ def process_psp_asset(asset_type, temp_file_hexed_path, output_file_name, settin
             alchemy_32_optimization_list.append('igConvertImage (PNG8)')
         optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
         temp_file_hexed_32_path = temp_file_hexed_path.with_name('temph2.igb')
-        alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+        alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
         if settings_dict['skip_subfolder'] == False:
             output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
         else:
@@ -93,5 +93,5 @@ def process_psp_asset(asset_type, temp_file_hexed_path, output_file_name, settin
         else:
             alchemy_5_optimizations_list.append('igConvertGeometryAttr')
         optimizations.write_optimization(alchemy_5_optimizations_list)
-        alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+        alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = output_folder_name)
         remove(temp_file_hexed_32_path)

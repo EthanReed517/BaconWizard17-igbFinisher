@@ -83,7 +83,7 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
                 alchemy_32_optimization_list.remove('igResizeImage')
             if not(alchemy_32_optimization_list == []):
                 optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-                alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+                alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
             else:
                 copy(temp_file_hexed_path, temp_file_hexed_32_path)
             # Add the global color optimization for skins only.
@@ -103,10 +103,10 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
                 else:
                     optimizations.write_optimization(alchemy_5_optimization_list, advanced_texture_ini = settings_dict['advanced_texture_ini'], normal_map_type = 'blue')
                     normal_map_suffix = '_n_b.png'
-                alchemy.call_alchemy(temp_file_hexed_32_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+                alchemy.call_alchemy(temp_file_hexed_32_path, console = output_folder_name)
                 makedirs(output_file_path.parent, exist_ok = True)
                 hex.hex_editor(temp_file_hexed_32_path, output_file_path, [[bytearray(normal_map_suffix, 'utf-8'), bytearray('_n.png', 'utf-8')]])
             else:
                 optimizations.write_optimization(alchemy_5_optimization_list)
-                alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, debug_mode = settings_dict.get('debug_mode', False), console = output_folder_name)
+                alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = output_folder_name)
             remove(temp_file_hexed_32_path)

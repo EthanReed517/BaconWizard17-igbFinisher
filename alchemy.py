@@ -157,7 +157,7 @@ def get_model_stats(asset_type, settings_dict):
                 if ' - No Cel' in settings_dict[f'{game}_special_name']:
                     settings_dict[f'{game}_special_name'].replace(' - No Cel', '')
     # Print the debug information if needed.
-    if settings_dict.get('debug_mode', False) == True:
+    if args.debug_mode:
         questions.print_plain('\n\nDebug information from get_model_stats in alchemy.py:')
         questions.print_debug('settings_dict', settings_dict)
         questions.print_debug('geometry_list', geometry_list)
@@ -225,7 +225,7 @@ def call_alchemy(input_file_path, **kwargs):
     cmd = f'"{optimizer_path}" "{input_file_path}" "{output_file_path}" "{optimization_path}"'
     subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL)
     # If debug mode is active, create copies of the files at the specific state. Otherwise, clean up.
-    if kwargs.get('debug_mode', False) == True:
+    if args.debug_mode:
         console = kwargs.get('console', 'none')
         time_stamp = str(datetime.now(timezone.utc)).replace(':', '-')
         rename(optimization_path, (Path(environ['temp']) / f'{optimization_path.stem} - {console} - {alchemy_version} - {time_stamp}.ini'))
@@ -244,7 +244,7 @@ def call_alchemy(input_file_path, **kwargs):
 
 def clean_up_debug_temp(settings_dict):
     '''This function cleans up the debug files in the temp directory.'''
-    if settings_dict.get('debug_mode', False) == True:
+    if args.debug_mode:
         delete_temp = questions.confirm('Delete the debug temp files?')
         # If the user wants to, delete all the debug temp files.
         if delete_temp == True:

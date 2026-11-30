@@ -30,10 +30,18 @@ def _validate_settings_path(value):
         raise argparse.ArgumentTypeError(f'The input settings file ({path}) is not a .ini file.')
     return path
 
+def _validate_folder(value):
+    '''This function validates the output path detection folder path.'''
+    path = Path(value).resolve()
+    if not path.is_dir():
+        raise argparse.ArgumentTypeError(f'The input value for the output path detection folder ({path}) does not exist.')
+    return path
+
 def parse_arguments():
     '''This function parses the arguments.'''
     # Set the default variables.
     default_settings_path = application_path / 'settings.ini'
+    default_detection_folder = application_path / 'Output Path Detection'
     # Parse the arguments.
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -43,9 +51,29 @@ def parse_arguments():
     )
     parser.add_argument(
         '-s',
-        '--settings_path',
+        '--settings-path',
         default=default_settings_path,
         type=_validate_settings_path,
         help=f'Path to the settings file (defaults to {application_path}\\settings.ini).'
+    )
+    parser.add_argument(
+        '-f',
+        '--output-path-detection-folder',
+        type=_validate_folder,
+        help=f'Path to a folder used for automatic output detection (defaults to {application_path}\\Output Path Detection).'
+    )
+    # -q and -d cannot be used together.
+    verbosity_group = parser.add_mutually_exclusive_group()
+    verbosity_group.add_argument(
+        '-q',
+        '--quiet-mode',
+        action='store_true',
+        help='Only output essential messages in simple text (used with UI).'
+    )
+    verbosity_group.add_argument(
+        '-d',
+        '--debug-mode',
+        action='store_true',
+        help='Run in debug mode.'
     )
     parser.parse_args(namespace=args)
