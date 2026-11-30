@@ -29,7 +29,7 @@ def display_info():
     questions.print_plain('╚═╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝')
     questions.print_plain(f'\nVersion v{info.APP_VERSION}')
     questions.print_plain(f'{info.APP_URL}\n')
-    questions.print_important(f"Welcome to BaconWizard17's {info.APP_NAME}!\n")
+    questions.print_important(f"Welcome to {info.APP_AUTHOR}'s {info.APP_NAME}!\n")
 
 
 if __name__ == '__main__':
@@ -70,7 +70,7 @@ if __name__ == '__main__':
         temp_file_path = alchemy.set_up_temp_file()
     # Begin processing for each game if it is in use.
     questions.print_important(f'Processing {args.input_file_path.name} . . .')
-    for game in settings.GAMES_LIST:
+    for game in info.GAMES_LIST:
         if ((settings_dict[f'{game}_num'] is not None) and (settings_dict[f'{game}_path'] is not None)):
             questions.print_important(f'Processing for {game} . . .')
             # Set up the output file name. Anything that gets its full name from the special name uses the same function.

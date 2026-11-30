@@ -9,7 +9,7 @@ from natsort import os_sorted
 
 import alchemy
 from arguments import args
-import basic_xml_ops
+import info
 import questions
 import settings
 
@@ -18,7 +18,7 @@ def get_texture_type(textures_list, settings_dict, asset_type):
     '''This function is used to get the texture type.'''
     # Check if there are any textures.
     if len(textures_list) == 0:
-        if asset_type in ['Skin', 'Mannequin', '3D Head', 'Other']:
+        if asset_type in info.ASSET_TYPES_3D:
             if settings_dict['untextured_okay'] == True:
                 texture_type = 'None'
             else:
@@ -28,7 +28,7 @@ def get_texture_type(textures_list, settings_dict, asset_type):
     else:
         # Only 3D assets allow more than 1 texture.
         if len(textures_list) > 1:
-            if not(asset_type in ['Skin', 'Mannequin', '3D Head', 'Other']):
+            if not(asset_type in info.ASSET_TYPES_3D):
                 questions.print_error(f'{args.input_file_path.name} model has more than 1 texture. Models of type {asset_type} must always have 1 texture.', system_exit = True)
         # Assume that the texture type will be opaque.
         texture_type = 'Opaque'
@@ -55,10 +55,8 @@ def get_max_texture_size(textures_list):
     max_texture_size = 0
     # Set the max size to the largest width or height.
     for texture_dict in textures_list:
-        if texture_dict['Width'] > max_texture_size:
-            max_texture_size = texture_dict['Width']
-        if texture_dict['Height'] > max_texture_size:
-            max_texture_size = texture_dict['Height']
+        if max(texture_dict['Width'], texture_dict['Height']) > max_texture_size:
+            max_texture_size = max(texture_dict['Width'], texture_dict['Height'])
     return max_texture_size
 
 
@@ -66,7 +64,7 @@ def folder_detection(textures_list, settings_dict, asset_type):
     '''This function is used to check the texture path for folder detection.'''
     # Assume that detection is not needed.
     need_to_detect = False
-    for game in settings.GAMES_LIST:
+    for game in info.GAMES_LIST:
         if settings_dict[f'{game}_path'] == 'Detect':
             need_to_detect = True
         # Determine if it's necessary to detect.
@@ -111,17 +109,17 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
     '''This function is used to set the list of hex editing values and also get the output file names for 2D assets.'''
     # Initialize a list of things to hex out.
     hex_out_list = []
-    # Most 2D assets get their file name from the texture name.
-    if asset_type in ['Conversation Portrait', 'Character Select Portrait', 'Power Icons', 'Comic Cover', 'Concept Art', 'Loading Screen']:
+    # 2D assets get their file name from the texture name.
+    if asset_type in info.ASSET_TYPES_2D:
         texture_name = textures_list[0]['Name'].stem
         # Filter by asset type.
-        if asset_type in ['Conversation Portrait', 'Character Select Portrait']:
+        if asset_type in info.ASSET_TYPES_2D_PORTRAITS:
             # Set up a dictionary to match the prefixes to descriptors; prefixes are hex edited, descriptors are added as special names.
             descriptor_dict = {'b': 'Hero', 'g': 'Villain - Green Outline', 'r': 'Villain', 'ng': 'Next-Gen Style', 'x1c': 'XML1', 'x2c': 'XML2'}
             for prefix in descriptor_dict.keys():
                 if texture_name.startswith(f'{prefix}_'):
                     hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, texture_name[(len(prefix) + 1):])])
-                    for game in settings.GAMES_LIST:
+                    for game in info.GAMES_LIST:
                         if settings_dict[f'{game}_special_name'] is None:
                             settings_dict[f'{game}_special_name'] = descriptor_dict[prefix]
                     # A CSP will only be used with XML1 or XML2; filter game by prefix.
@@ -131,7 +129,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                         settings_dict[f'{game_to_skip_dict[prefix]}_path'] = None
         elif asset_type == 'Power Icons':
             texture_prefix = texture_name.split('_')[0]
-            for game in settings.GAMES_LIST:
+            for game in info.GAMES_LIST:
                 if game == texture_prefix:
                     if settings_dict[f'{game}_special_name'] is None:
                         settings_dict[f'{game}_special_name'] = texture_name[5:]
@@ -265,7 +263,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                 settings_dict['MUA2_num'] = None
                 settings_dict['MUA2_path'] = None
                 # Set up remaining info for concept art.
-                for game in settings.GAMES_LIST:
+                for game in info.GAMES_LIST:
                     if settings_dict[f'{game}_special_name'] is None:
                         settings_dict[f'{game}_special_name'] = texture_name
                 hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, ('_').join(texture_name.split('_')[1:]))])
@@ -273,7 +271,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                 # Set up the remaining infor for loading screens.
                 if texture_name.split('_')[1] == 'v':
                     # Villain loading screens are a custom descriptor that I use.
-                    for game in settings.GAMES_LIST:
+                    for game in info.GAMES_LIST:
                         if settings_dict[f'{game}_special_name'] is None:
                             settings_dict[f'{game}_special_name'] = 'Villain'
                     hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, ('_').join(texture_name.split('_')[2:]))])
@@ -292,7 +290,7 @@ def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list,
                 env_size = max(texture_dict['Width'], texture_dict['Height'])
     if env_size > 0:
         # Only 3D assets can use environment maps.
-        if not(asset_type in ['Skin', 'Mannequin', '3D Head', 'Other']):
+        if not(asset_type in info.ASSET_TYPES_3D):
             questions.print_error(f'Environment maps were found in {args.input_file_path.name}, but assets of type {asset_type} cannot have environment maps.', system_exit = True)
         # If this is a PC size, set the size to 128 (standard size for PC).
         if env_size > 32:
