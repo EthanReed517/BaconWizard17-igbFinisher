@@ -1,0 +1,10 @@
+- Process flow:
+  - The existing command-line exe is now called `igbFinisher-cmd.exe` (136cb11).
+- Created a new logo to use as the icon (852967c).
+- Installation options:
+  - Added an option for an installer (028695a).
+- Under the hood code improvements:
+  - Improved formatting to follow PEP 8 requirements (a75716c).
+  - Global variables are now referenced in a separate module (3cca5f8).
+  - Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).
+- Other misc. improvements.
