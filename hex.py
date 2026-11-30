@@ -7,6 +7,9 @@ import os
 from pathlib import Path
 from shutil import copy
 
+from arguments import args
+import questions
+
 
 def update_hex_out_list(hex_out_list, asset_type, texture_info_dict, geometry_list, game, settings_dict):
     '''This function updates the hex out list and adds game-specific information.'''
@@ -90,3 +93,20 @@ def hex_edit(temp_file_path, asset_type, hex_out_list, texture_info_dict, geomet
     # Perform the hex editing.
     hex_editor(temp_file_path, temp_file_hexed_path, hex_out_list_byte)
     return temp_file_hexed_path
+
+
+def check_hex_version():
+    '''This function verifies that the input file is an Alchemy 2.5 file.'''
+    with open(args.input_file_path, "rb") as f:
+        f.seek(0x2C)
+        byte = f.read(1)
+        if byte == b"\x04":
+            questions.print_success(f'{args.input_file_path.name} was confirmed to be an Alchemy 2.5 file.')
+        elif byte == b'x06':
+            questions.print_error(f'{args.input_file_path.name} is an Alchemy 3.2 file. igbFinisher requires an Alchemy 2.5 file exported directly from 3ds Max 5.', system_exit=True)
+        elif byte == b'x08':
+            questions.print_error(f'{args.input_file_path.name} is an Alchemy 3.5/4/5 file. igbFinisher requires an Alchemy 2.5 file exported directly from 3ds Max 5.', system_exit=True)
+        elif not byte:
+            questions.print_error(f'{args.input_file_path.name} is too small to be a proper igb file.', system_exit=True)
+        else:
+            questions.print_error(f'The Alchemy version of {args.input_file_path.name} could not be determined. igbFinisher requires an Alchemy 2.5 file exported directly from 3ds Max 5.', system_exit=True)

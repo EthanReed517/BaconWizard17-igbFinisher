@@ -41,6 +41,7 @@ if __name__ == '__main__':
     # Perform initial checks and gather information.
     alchemy.check_alchemy_status()
     settings_dict = settings.parse_settings()
+    hex.check_hex_version()
     # Get the asset type.
     asset_type, settings_dict = asset_recognition.asset_recognition(settings_dict)
     # Get information from the model.
