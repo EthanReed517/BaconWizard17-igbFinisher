@@ -9,7 +9,8 @@ import sys
 from time import sleep
 
 import alchemy
-from arguments import args
+import arguments
+from arguments import args, application_path
 import asset_recognition
 import hex
 import info
@@ -32,6 +33,8 @@ def display_info():
 
 
 if __name__ == '__main__':
+    # Get the arguments.
+    arguments.parse_arguments()
     # Set the window title and display welcome info.
     system('title igb Finisher')
     display_info()

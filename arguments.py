@@ -8,13 +8,8 @@ import sys
 from pathlib import Path
 
 
-def _get_application_path():
-    '''This function gets the application path to check if it's running as a .exe or .py.'''
-    if getattr(sys, 'frozen', False):
-        # There is a frozen attribute, so this is running as the compiled exe.
-        return Path(sys.executable).resolve().parent
-    else:
-        return Path(sys.argv[0]).resolve().parent
+application_path = Path(sys.executable if getattr(sys, 'frozen', False) else sys.argv[0]).resolve().parent
+args = argparse.Namespace()
 
 
 def _validate_input_path(value):
@@ -35,7 +30,7 @@ def _validate_settings_path(value):
         raise argparse.ArgumentTypeError(f'The input settings file ({path}) is not a .ini file.')
     return path
 
-def _parse_arguments(application_path):
+def parse_arguments():
     '''This function parses the arguments.'''
     # Set the default variables.
     default_settings_path = application_path / 'settings.ini'
@@ -53,8 +48,4 @@ def _parse_arguments(application_path):
         type=_validate_settings_path,
         help=f'Path to the settings file (defaults to {application_path}\\settings.ini).'
     )
-    return parser.parse_args()
-
-
-application_path = _get_application_path()
-args = _parse_arguments(application_path)
+    parser.parse_args(namespace=args)
