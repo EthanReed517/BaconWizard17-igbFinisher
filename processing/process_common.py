@@ -7,6 +7,7 @@ from os import environ
 from pathlib import Path
 
 import alchemy
+from arguments import args
 
 
 def transparent_texture_names(temp_file_hexed_path):
@@ -136,10 +137,10 @@ def set_up_loading_name(settings_dict, game, has_cel):
     return output_file_name
 
 
-def set_up_special_name(input_file_path, settings_dict, game, has_cel):
+def set_up_special_name(settings_dict, game, has_cel):
     '''This function is used to set up the output file name for any file that does not use a character number.'''
     if settings_dict[f'{game}_special_name'] is None:
-        output_file_name = input_file_path.name
+        output_file_name = args.input_file_path.name
     else:
         output_file_name = settings_dict[f'{game}_special_name']
         if not(output_file_name.endswith('.igb')):

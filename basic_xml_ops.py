@@ -6,6 +6,7 @@ This module is used to open and process XML files.
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+import arguments
 import questions
 
 
@@ -21,10 +22,10 @@ def open_get_tree_and_root(file):
     return root
 
 
-def get_output_path(game, application_path, character, asset_type_folder, sub_folder, asset_type, settings_dict):
+def get_output_path(game, character, asset_type_folder, sub_folder, asset_type, settings_dict):
     '''This function is used to get the output path for folder detection.'''
     # Set up the path to the xml file.
-    xml_file_path = application_path / 'Folder Detection' / f'{character}.xml'
+    xml_file_path = arguments.application_path / 'Folder Detection' / f'{character}.xml'
     # Check if the file exists.
     if not(xml_file_path.exists()):
         questions.print_error(f'Folder detection detected that {character}.xml is the xml file for this asset, but this file does not exist.', system_exit = True)

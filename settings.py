@@ -3,12 +3,11 @@ This module is used to get the settings from the settings.ini file.
 '''
 
 
-import argparse
 from configparser import ConfigParser
-import os.path
 from pathlib import Path
 import sys
 
+from arguments import args
 import questions
 
 
@@ -18,50 +17,13 @@ BOOL_DICT = {'True': True, 'False': False}
 ASSET_TYPE_LIST = ['Skin', 'Mannequin', '3D Head', 'Conversation Portrait', 'Character Select Portrait', 'Power Icons', 'Comic Cover', 'Concept Art', 'Loading Screen', 'Other']
 
 
-def process_arguments(application_path):
-    '''This function processes the arguments.'''
-    # Create an argument parser.
-    parser = argparse.ArgumentParser()
-    parser.add_argument('input_file_path')
-    parser.add_argument('-s', '--settings')
-    args = parser.parse_args()
-    # Validate the input file path.
-    try:
-        input_file_path = Path(args.input_file_path)
-        if not(input_file_path.exists()):
-            questions.print_error(f'The input file ({args.input_file_path}) does not exist.', system_exit = True)
-        elif not(input_file_path.suffix == '.igb'):
-            questions.print_error(f'The input file ({args.input_file_path}) is not a .igb file.', system_exit = True)
-    except Exception as e:
-        questions.print_error(f'The input file ({args.input_file_path}) could not be processed as a path.', error_text = e, system_exit = True)
-    # Validate the settings path.
-    try:
-        args.settings_file_path
-        try:
-            settings_file_path = Path(args.settings_file_path)
-            if not(settings_file_path.exists()):
-                questions.print_error(f'The input settings file ({args.settings_file_path}) does not exist.', system_exit = True)
-        except Exception as e:
-            questions.print_error(f'The input settings file ({args.settings_file_path}) could not be processed as a path.', error_text = e, system_exit = True)
-    except AttributeError:
-        settings_file_path = application_path / 'settings.ini'
-    except Exception as e:
-        questions.print_error(f'An unexpected error occurred when attempting to parse the argument for the settings file path.', error_text = e, contact_creator = True, system_exit = True)
-    return input_file_path, settings_file_path
-
-
-def verify_settings_existence(settings_file_path):
-    '''This function determines if the settings.ini file exists.'''
-    if not(settings_file_path.exists()):
-        questions.print_error(f'{settings_file_path} does not exist. Restore the file and try again.', system_exit = True)
-
-
-def read_confirm_settings_structure(settings_file_path):
+def read_confirm_settings_structure():
     '''This function reads the settings file and verifies its integrity. It does not pull or verify values.'''
     config = ConfigParser()
+    questions.print_debug('args.settings_path', args.settings_path)
     # Read the settings file.
     try:
-        config.read(settings_file_path)
+        config.read(args.settings_path)
     except Exception as e:
         questions.print_error(f'Failed to open settings.ini. Address the error and try again.', error_text = e, system_exit = True)
     # Set up the disctionary of sections and keys.
@@ -258,7 +220,7 @@ def GetRemainingSettings(settings_dict, config):
     return settings_dict
 
 
-def get_settings(settings_file_path, config):
+def get_settings(config):
     '''This function gets all of the settings from the config file or user.'''
     # Initialize a dictionary to store the settings.
     settings_dict = {}
@@ -270,11 +232,10 @@ def get_settings(settings_file_path, config):
     return settings_dict
 
 
-def parse_settings(settings_file_path):
+def parse_settings():
     '''This function gets the settings for the program.'''
-    verify_settings_existence(settings_file_path)
-    config = read_confirm_settings_structure(settings_file_path)
-    settings_dict = get_settings(settings_file_path, config)
+    config = read_confirm_settings_structure()
+    settings_dict = get_settings(config)
     # Determine if it's necessary to print the debug information.
     if settings_dict.get('debug_mode', False) == True:
         questions.print_plain('\n\nDebug information from settings.py:')

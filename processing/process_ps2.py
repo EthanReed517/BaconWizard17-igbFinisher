@@ -47,7 +47,7 @@ def check_ps2_scaling(settings_dict, asset_type, texture_info_dict, game):
             scale_factor *= 0.5
     # MUA2 PS2 textures are typically half the resolution of other PS2 textures.
     if game == 'MUA2':
-        if not(asset_type in ['Conversation Portrait', 'Character Select Portrait', 'Other']):.
+        if not(asset_type in ['Conversation Portrait', 'Character Select Portrait', 'Other']):
             scale_factor *= 0.5
     return scale_factor
 

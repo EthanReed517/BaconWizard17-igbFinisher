@@ -10,6 +10,7 @@ from shutil import copy
 import subprocess
 from winreg import ConnectRegistry, CreateKeyEx, DeleteKey, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, OpenKey, QueryValueEx, REG_SZ, SetValueEx
 
+from arguments import args
 import optimizations
 import questions
 
@@ -99,11 +100,11 @@ def check_alchemy_status():
     check_alchemy_reset()
 
 
-def get_texture_info(file_name) -> list:
+def get_texture_info() -> list:
     '''This function gets information about the model's textures.'''
     # Write the optimization and the command and call it.
     optimizations.write_optimization(['igStatisticsTexture'])
-    cmd = f'"{SG_OPTIMIZER}" "{file_name}" "%temp%\\tex_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
+    cmd = f'"{SG_OPTIMIZER}" "{args.input_file_path}" "%temp%\\tex_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
     output = popen(cmd).read()
     # Initialize a list of textures.
     textures_list = []
@@ -123,11 +124,11 @@ def get_texture_info(file_name) -> list:
     return textures_list
 
 
-def get_model_stats(input_file_path, asset_type, settings_dict):
+def get_model_stats(asset_type, settings_dict):
     '''This function gets information about the model's geometry.'''
     # Write the optimization and the command and call it.
     optimizations.write_optimization(['igStatisticsGeometry'])
-    cmd = f'"{SG_OPTIMIZER}" "{input_file_path}" "%temp%\\model_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
+    cmd = f'"{SG_OPTIMIZER}" "{args.input_file_path}" "%temp%\\model_out.igb" "{Path(environ['temp']) / 'opt.ini'}"'
     output = popen(cmd).read()
     # Initialize a list to store the geometry information.
     geometry_list = []
@@ -168,7 +169,7 @@ def get_model_stats(input_file_path, asset_type, settings_dict):
     return geometry_list, has_cel, settings_dict
 
 
-def create_anim_db(input_file_path):
+def create_anim_db():
     '''This function is used to create a proper anim DB for a skin.'''
     # Set up the paths to the animation producer.
     animation_producer_folder = Path(environ['IG_ROOT']) / 'bin32'
@@ -176,7 +177,7 @@ def create_anim_db(input_file_path):
     animation_producer_txt_path = animation_producer_folder / 'temp.txt'
     temp_skin_path = Path(environ['TEMP']) / 'temp.igb'
     # Copy the input file to the animation producer folder.
-    copy(input_file_path, temp_anim_producer_file)
+    copy(args.input_file_path, temp_anim_producer_file)
     # Write the text file.
     with open(animation_producer_txt_path, 'w') as file:
         file.write('create_animation_database 12301\nload_actor temp.igb\nextract_skeleton igActor01Skeleton\nextract_skin igActor01Appearance\nsave_external_animation_database temp.igb')
@@ -190,13 +191,13 @@ def create_anim_db(input_file_path):
     return temp_skin_path
 
 
-def set_up_temp_file(input_file_path):
+def set_up_temp_file():
     '''This function is used to set up a non-skin asset as a temp file.'''
     # Set up a dummy optimization so that the asset is processed through Alchemy 3.2. This slightly reduces the file size.
     optimizations.write_optimization(['igResizeImage'], alchemy_version = 'Alchemy 3.2', scale_to = 1.0)
     # Set up the output path as the temp folder and perform the optimization.
     temp_file_path = Path(environ['TEMP']) / 'temp.igb'
-    call_alchemy(input_file_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_path)
+    call_alchemy(args.input_file_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_path)
     return temp_file_path
 
 

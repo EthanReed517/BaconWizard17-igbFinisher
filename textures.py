@@ -8,12 +8,13 @@ from pathlib import Path
 from natsort import os_sorted
 
 import alchemy
+from arguments import args
 import basic_xml_ops
 import questions
 import settings
 
 
-def get_texture_type(textures_list, settings_dict, asset_type, input_file_path):
+def get_texture_type(textures_list, settings_dict, asset_type):
     '''This function is used to get the texture type.'''
     # Check if there are any textures.
     if len(textures_list) == 0:
@@ -21,14 +22,14 @@ def get_texture_type(textures_list, settings_dict, asset_type, input_file_path):
             if settings_dict['untextured_okay'] == True:
                 texture_type = 'None'
             else:
-                questions.print_error(f'{input_file_path.name} model has no textures. The settings have been configured to not allow models without textures.', system_exit = True)
+                questions.print_error(f'{args.input_file_path.name} model has no textures. The settings have been configured to not allow models without textures.', system_exit = True)
         else:
-            questions.print_error(f'{input_file_path.name} model has no textures. Models of asset type {asset_type} must always have textures.', system_exit = True)
+            questions.print_error(f'{args.input_file_path.name} model has no textures. Models of asset type {asset_type} must always have textures.', system_exit = True)
     else:
         # Only 3D assets allow more than 1 texture.
         if len(textures_list) > 1:
             if not(asset_type in ['Skin', 'Mannequin', '3D Head', 'Other']):
-                questions.print_error(f'{input_file_path.name} model has more than 1 texture. Models of type {asset_type} must always have 1 texture.', system_exit = True)
+                questions.print_error(f'{args.input_file_path.name} model has more than 1 texture. Models of type {asset_type} must always have 1 texture.', system_exit = True)
         # Assume that the texture type will be opaque.
         texture_type = 'Opaque'
         # Get the texture format.
@@ -40,11 +41,11 @@ def get_texture_type(textures_list, settings_dict, asset_type, input_file_path):
             else:
                 questions.print_error(f'Texture {texture_dict['Name']} uses format {texture_dict['Format']}, which is not supported. The supported texture formats are IG_GFX_TEXTURE_FORMAT_RGB_888_24 (5) (for opaque textures) or IG_GFX_TEXTURE_FORMAT_RGBA_8888_32 (7) (for textures with transparency).', system_exit = True)
     if texture_type == 'None':
-        questions.print_success(f'{input_file_path.name} has no textures.')
+        questions.print_success(f'{args.input_file_path.name} has no textures.')
     elif texture_type == 'Opaque':
-        questions.print_success(f'{input_file_path.name} has only opaque textures.')
+        questions.print_success(f'{args.input_file_path.name} has only opaque textures.')
     else:
-        questions.print_success(f'{input_file_path.name} has at least one transparent texture.')
+        questions.print_success(f'{args.input_file_path.name} has at least one transparent texture.')
     return texture_type
 
 
@@ -61,7 +62,7 @@ def get_max_texture_size(textures_list):
     return max_texture_size
 
 
-def folder_detection(textures_list, settings_dict, application_path, asset_type):
+def folder_detection(textures_list, settings_dict, asset_type):
     '''This function is used to check the texture path for folder detection.'''
     # Assume that detection is not needed.
     need_to_detect = False
@@ -102,7 +103,7 @@ def folder_detection(textures_list, settings_dict, application_path, asset_type)
             asset_type_folder = texture_folder_choice.parts[-2]
             sub_folder = texture_folder_choice.parts[-1]
             if settings_dict[f'{game}_path'] == 'Detect':
-                settings_dict[f'{game}_path'] = basic_xml_ops.get_output_path(game, application_path, character, asset_type_folder, sub_folder, asset_type, settings_dict)
+                settings_dict[f'{game}_path'] = basic_xml_ops.get_output_path(game, character, asset_type_folder, sub_folder, asset_type, settings_dict)
     return settings_dict
 
 
@@ -281,7 +282,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
     return settings_dict, hex_out_list
 
 
-def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list, input_file_path, texture_type):
+def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list, texture_type):
     '''This function is used to determine the environment map type.'''
     # Set the size based on the size of the biggest environment map.
     env_size = 0
@@ -292,7 +293,7 @@ def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list,
     if env_size > 0:
         # Only 3D assets can use environment maps.
         if not(asset_type in ['Skin', 'Mannequin', '3D Head', 'Other']):
-            questions.print_error(f'Environment maps were found in {input_file_path.name}, but assets of type {asset_type} cannot have environment maps.', system_exit = True)
+            questions.print_error(f'Environment maps were found in {args.input_file_path.name}, but assets of type {asset_type} cannot have environment maps.', system_exit = True)
         # If this is a PC size, set the size to 128 (standard size for PC).
         if env_size > 32:
             env_size = 128
@@ -308,14 +309,14 @@ def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list,
     return settings_dict, hex_out_list, texture_type
 
 
-def get_texture_info(application_path, input_file_path, settings_dict, asset_type):
+def get_texture_info(settings_dict, asset_type):
     '''This function is used to get the texture information from the model.'''
-    textures_list = alchemy.get_texture_info(input_file_path)
-    texture_type = get_texture_type(textures_list, settings_dict, asset_type, input_file_path)
+    textures_list = alchemy.get_texture_info()
+    texture_type = get_texture_type(textures_list, settings_dict, asset_type)
     max_texture_size = get_max_texture_size(textures_list)
-    settings_dict = folder_detection(textures_list, settings_dict, application_path, asset_type)
+    settings_dict = folder_detection(textures_list, settings_dict, asset_type)
     settings_dict, hex_out_list = get_hex_out_list(settings_dict, asset_type, textures_list)
-    settings_dict, hex_out_list, texture_type = get_environment_type(textures_list, settings_dict, asset_type, hex_out_list, input_file_path, texture_type)
+    settings_dict, hex_out_list, texture_type = get_environment_type(textures_list, settings_dict, asset_type, hex_out_list, texture_type)
     # Build a dictionary of texture info.
     texture_info_dict = {'texture_type': texture_type, 'max_texture_size': max_texture_size, 'textures_list': textures_list}
     # Determine if it's necessary to print the debug information.
