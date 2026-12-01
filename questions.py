@@ -6,9 +6,11 @@ This module is used to implement the Questionary module into igbFinisher. It abb
 from pathlib import Path
 import sys
 
-from arguments import args
 import questionary
 from questionary import prompt, Style, Validator, ValidationError
+
+from arguments import args
+import info
 
 SUCCESS_STYLE = 'fg:#3a96dd'
 WARNING_STYLE = 'bold fg:#ffff00'
@@ -85,7 +87,7 @@ def print_error(message, **kwargs):
     # Add information if I need to be contacted.
     if kwargs.get('contact_creator', False) == True:
         message = add_period(message)
-        message += 'Please contact the program creator to report this error.'
+        message += f'Please contact {info.APP_AUTHOR} to report this error.'
     # Set the exit information, but don't exit yet.
     if kwargs.get('system_exit', False) == True:
         message = add_period(message)

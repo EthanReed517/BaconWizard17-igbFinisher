@@ -20,7 +20,7 @@ def can_process_wii(settings_dict, texture_info_dict, game, output_file_name):
         if ' Env' in texture_info_dict['texture_type']:
             if not(texture_info_dict['texture_type'].endswith(' Env32')):
                 can_process = False
-        if ((settings_dict['MUA1_num'] == settings_dict['MUA2_num']) and (settings_dict['MUA1_path'] == settings_dict['MUA2_path'])):
+        if ((settings_dict['MUA1_num'] == settings_dict['MUA2_num']) and (settings_dict['MUA1_path'] == settings_dict['MUA2_path']) and (settings_dict['MUA1_num_XX'] == settings_dict['MUA2_num_XX']) and (settings_dict['MUA1_special_name'] == settings_dict['MUA2_special_name'])):
             # MUA1 and MUA2 can be processed together if the outputs are the same; processing only needs to be done once.
             if game == 'MUA1':
                 output_folder_name = 'for MUA1 (Wii) and MUA2 (Wii)'

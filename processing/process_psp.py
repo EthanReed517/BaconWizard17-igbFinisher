@@ -31,7 +31,7 @@ def can_process_psp(settings_dict, texture_info_dict, game, has_cel, output_file
                     output_file_name = output_file_name.replace(' (No Cel)', '')
         else:
             # MUA1 and MUA2 can be processed together if the outputs are the same; processing only needs to be done once.
-            if ((settings_dict['MUA1_num'] == settings_dict['MUA2_num']) and (settings_dict['MUA1_path'] == settings_dict['MUA2_path'])):
+            if ((settings_dict['MUA1_num'] == settings_dict['MUA2_num']) and (settings_dict['MUA1_path'] == settings_dict['MUA2_path']) and (settings_dict['MUA1_num_XX'] == settings_dict['MUA2_num_XX']) and (settings_dict['MUA1_special_name'] == settings_dict['MUA2_special_name'])):
                 if game == 'MUA1':
                     output_folder_name = 'for MUA1 (PSP) and MUA2 (PSP)'
                 else:

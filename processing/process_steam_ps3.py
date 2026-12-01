@@ -62,6 +62,12 @@ def process_steam_ps3_asset(asset_type, temp_file_hexed_path, output_file_name, 
         alchemy_32_optimization_list, output_folder_list, scale_factor = check_ps3_scaling(asset_type, game, alchemy_32_optimization_list, output_folder_list, texture_info_dict['max_texture_size'])
         if settings_dict['advanced_texture_ini'] is not None:
             alchemy_5_optimization_list.extend(['igRavenSetupMUAMaterial', 'igConvertImage (DXT1)', 'igConvertImage (DXT5)'])
+        else:
+            alchemy_5_optimization_list.append('igConvertImage (DXT1)')
+        # Add the global color optimization for skins only.
+        if ((asset_type == 'Skin') and not('igGenerateGlobalColor' in alchemy_5_optimization_list)):
+            alchemy_5_optimization_list.append('igGenerateGlobalColor')
+        alchemy_5_optimization_list.append('igConvertGeometryAttr')
         for output_folder_name in output_folder_list:
             # When processing Steam after a scaled PS3 asset, the scaling operation is no longer needed.
             if ((output_folder_list == ['for MUA1 (PS3)', 'for MUA1 (Steam)']) and (output_folder_name == 'for MUA1 (Steam)')):
@@ -71,12 +77,6 @@ def process_steam_ps3_asset(asset_type, temp_file_hexed_path, output_file_name, 
                 alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path)
             else:
                 copy(temp_file_hexed_path, temp_file_hexed_32_path)
-            alchemy_5_optimization_list.append('igConvertImage (DXT1)')
-            # Add the global color optimization for skins only.
-            if ((asset_type == 'Skin') and not('igGenerateGlobalColor' in alchemy_5_optimization_list)):
-                alchemy_5_optimization_list.append('igGenerateGlobalColor')
-            if not('igConvertGeometryAttr' in alchemy_5_optimization_list):
-                alchemy_5_optimization_list.append('igConvertGeometryAttr')
             if settings_dict['skip_subfolder'] == False:
                 output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
             else:

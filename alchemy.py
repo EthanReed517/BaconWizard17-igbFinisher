@@ -34,10 +34,9 @@ def check_alchemy_date(last_reset_date):
     diff = datetime.now(timezone.utc) - last_reset_datetime
     # The evaluation period is still valid if it's been less than 60 days.
     if diff.days >= 60:
-        valid_date = False
+        return False
     else:
-        valid_date = True
-    return valid_date
+        return True
 
 
 def reset_alchemy():

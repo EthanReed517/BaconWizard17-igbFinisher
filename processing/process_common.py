@@ -24,9 +24,25 @@ def transparent_texture_names(temp_file_hexed_path):
             file.write(f'{transparent_texture_name}\n')
 
 
-def set_up_skin_name(settings_dict, game, has_cel):
-    '''This function is used to set up the skin's output file name.'''
-    output_file_name = settings_dict[f'{game}_num'][0:-2]
+def get_max_png8_size(asset_type):
+    '''This function determines the cutoff size for PNG8 vs DXT1.'''
+    if asset_type in ['Conversation Portrait', 'Character Select Portrait']:
+        max_png8_size = 128
+    elif asset_type in ['Comic Cover', 'Concept Art', 'Loading Screen']:
+        max_png8_size = 0
+    else:
+        max_png8_size = 256
+    return max_png8_size
+
+
+def set_up_file_name(settings_dict, game, has_cel, asset_type):
+    '''This function is used to set up the output file name for the asset.'''
+    # Always start with the character number except for HUDs.
+    if asset_type == 'Conversation Portrait':
+        output_file_name = f'hud_head_{settings_dict[f'{game}_num'][0:-2]}'
+    else:
+        output_file_name = settings_dict[f'{game}_num'][0:-2]
+    # Add either the full number or XX to end the character number.
     if settings_dict[f'{game}_num_XX'] == True:
         output_file_name += 'XX'
     else:
@@ -35,106 +51,20 @@ def set_up_skin_name(settings_dict, game, has_cel):
     if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
         output_file_name += ' ('
         if settings_dict[f'{game}_special_name'] is None:
-            output_file_name += 'Skin'
+            if not(asset_type == 'Conversation Portrait'):
+                output_file_name += asset_type
         else:
-            output_file_name += settings_dict[f'{game}_special_name']
+            if asset_type == 'Mannequin':
+                output_file_name += f'Mannequin - {settings_dict[f'{game}_special_name']}'
+            elif asset_type == 'Conversation Portrait':
+                output_file_name += f' ({settings_dict[f'{game}_special_name']}'
+            else:
+                output_file_name += settings_dict[f'{game}_special_name']
         # XML1/XML2 skins without cel shading need that descriptor.
-        if ((game in ['XML1', 'XML2']) and (has_cel == False)):
+        if ((asset_type == 'Skin') and (game in ['XML1', 'XML2']) and (has_cel == False)):
             output_file_name += ' - No Cel'
         output_file_name += ')'
-    output_file_name += '.igb'
-    return output_file_name
-
-
-def set_up_mannequin_name(settings_dict, game, has_cel):
-    '''This function is used to set up the mannequin's output file name.'''
-    output_file_name = settings_dict[f'{game}_num'][0:-2]
-    if settings_dict[f'{game}_num_XX'] == True:
-        output_file_name += 'XX'
-    else:
-        output_file_name += settings_dict[f'{game}_num'][-2:]
-    # Add the descriptor only if needed.
-    if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
-        output_file_name += ' ('
-        if settings_dict[f'{game}_special_name'] is None:
-            output_file_name += 'Mannequin'
-        else:
-            output_file_name += f'Mannequin - {settings_dict[f'{game}_special_name']}'
-        output_file_name += ')'
-    output_file_name += '.igb'
-    return output_file_name
-
-
-def set_up_3d_head_name(settings_dict, game, has_cel):
-    '''This function is used to set up the 3D head's output file name.'''
-    output_file_name = settings_dict[f'{game}_num'][0:-2]
-    if settings_dict[f'{game}_num_XX'] == True:
-        output_file_name += 'XX'
-    else:
-        output_file_name += settings_dict[f'{game}_num'][-2:]
-    # Add the descriptor only if needed.
-    if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
-        output_file_name += ' ('
-        if settings_dict[f'{game}_special_name'] is None:
-            output_file_name += '3D Head'
-        else:
-            output_file_name += settings_dict[f'{game}_special_name']
-        output_file_name += ')'
-    output_file_name += '.igb'
-    return output_file_name
-
-
-def set_up_hud_name(settings_dict, game, has_cel):
-    '''This function is used to set up the HUD's output file name.'''
-    output_file_name = f'hud_head_{settings_dict[f'{game}_num'][0:-2]}'
-    if settings_dict[f'{game}_num_XX'] == True:
-        output_file_name += 'XX'
-    else:
-        output_file_name += settings_dict[f'{game}_num'][-2:]
-    # Add the descriptor only if needed.
-    if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
-        if settings_dict[f'{game}_special_name'] is not None:
-            output_file_name += f' ({settings_dict[f'{game}_special_name']})'
-    output_file_name += '.igb'
-    return output_file_name
-
-
-def set_up_csp_name(settings_dict, game, has_cel):
-    '''This function is used to set up the CSP's output file name.'''
-    output_file_name = settings_dict[f'{game}_num'][0:-2]
-    if settings_dict[f'{game}_num_XX'] == True:
-        output_file_name += 'XX'
-    else:
-        output_file_name += settings_dict[f'{game}_num'][-2:]
-    # Add the descriptor only if needed.
-    if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
-        output_file_name += ' ('
-        if settings_dict[f'{game}_special_name'] is None:
-            output_file_name += 'Character Select Portrait'
-        else:
-            output_file_name += f'Character Select Portrait - {settings_dict[f'{game}_special_name']}'
-        output_file_name += ')'
-    output_file_name += '.igb'
-    return output_file_name
-
-
-def set_up_loading_name(settings_dict, game, has_cel):
-    '''This function is used to set up the loading screen's output file name.'''
-    output_file_name = settings_dict[f'{game}_num'][0:-2]
-    if settings_dict[f'{game}_num_XX'] == True:
-        output_file_name += 'XX'
-    else:
-        output_file_name += settings_dict[f'{game}_num'][-2:]
-    # Add the descriptor only if needed.
-    if not(settings_dict[f'{game}_special_name'] == 'NumberOnly'):
-        output_file_name += ' ('
-        if settings_dict[f'{game}_special_name'] is None:
-            output_file_name += 'Loading Screen'
-        else:
-            output_file_name += f'Loading Screen - {settings_dict[f'{game}_special_name']}'
-        output_file_name += ')'
-    output_file_name += '.igb'
-    return output_file_name
+    return output_file_name + '.igb'
 
 
 def set_up_special_name(settings_dict, game, has_cel):

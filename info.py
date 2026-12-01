@@ -14,5 +14,6 @@ ASSET_TYPES_2D_PORTRAITS = ['Conversation Portrait', 'Character Select Portrait'
 ASSET_TYPES_2D_BIG = ['Comic Cover', 'Concept Art', 'Loading Screen']
 ASSET_TYPES_2D = [*ASSET_TYPES_2D_PORTRAITS, 'Power Icons', *ASSET_TYPES_2D_BIG]
 ASSET_TYPES = [*ASSET_TYPES_3D[0:-1], *ASSET_TYPES_2D, ASSET_TYPES_3D[-1]]
+ASSET_TYPES_NAMED_TEXTURES = ['Power Icons', 'Comic Cover', 'Concept Art', 'Other']
 GAMES_LIST = ['XML1', 'XML2', 'MUA1', 'MUA2']
 CONSOLES_LIST = ['PC', 'Steam', 'GameCube', 'PS2', 'PS3', 'PSP', 'Wii', 'Xbox', 'Xbox 360']

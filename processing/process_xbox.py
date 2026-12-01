@@ -67,17 +67,6 @@ def check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, 
     return optimization_list, output_folder_list, scale_factor
 
 
-def get_xbox_max_png8_size(asset_type):
-    '''This function determines the cutoff size for PNG8 vs DXT1.'''
-    if asset_type in ['Conversation Portrait', 'Character Select Portrait']:
-        max_png8_size = 128
-    elif asset_type in ['Comic Cover', 'Concept Art', 'Loading Screen']:
-        max_png8_size = 0
-    else:
-        max_png8_size = 256
-    return max_png8_size
-
-
 def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process Xbox and XML2 PC Assets.'''
     can_process, output_folder_list = can_process_xbox(game, settings_dict, texture_info_dict)
@@ -87,7 +76,7 @@ def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, setti
         if ((asset_type == 'Other') and (settings_dict['generate_collision'] == True)):
             optimization_list.append('igCollideHullRaven')
         optimization_list, output_folder_list, scale_factor = check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, texture_info_dict['max_texture_size'])
-        max_png8_size = get_xbox_max_png8_size(asset_type)
+        max_png8_size = processing.get_max_png8_size(asset_type)
         # Opaque textures at or below target size should be PNG8. Over that size, they should be DXT1.
         if texture_info_dict['max_texture_size'] > max_png8_size:
             # DXT1 conversion automatically preserves transparency

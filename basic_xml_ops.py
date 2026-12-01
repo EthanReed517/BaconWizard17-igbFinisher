@@ -16,5 +16,4 @@ def open_get_tree_and_root(file):
     except Exception as e:
         questions.print_error(f'Failed to open {file} due to a formatting error.', error_text = e, system_exit = True)
     # Get the root from the tree.
-    root = tree.getroot()
-    return root
+    return tree.getroot()

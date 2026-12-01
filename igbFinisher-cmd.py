@@ -54,15 +54,6 @@ if __name__ == '__main__':
         'MUA1': [processing.process_pc_360_asset, processing.process_steam_ps3_asset, processing.process_wii_asset, processing.process_xbox_asset, processing.process_ps2_asset, processing.process_psp_asset],
         'MUA2': [processing.process_wii_asset, processing.process_ps2_asset, processing.process_psp_asset]
     }
-    # Set up the dictionary of operations for getting the output name by asset type.
-    output_name_process_dict = {
-        'Skin': processing.set_up_skin_name,
-        'Mannequin': processing.set_up_mannequin_name,
-        '3D Head': processing.set_up_3d_head_name,
-        'Conversation Portrait': processing.set_up_hud_name,
-        'Character Select Portrait': processing.set_up_csp_name,
-        'Loading Screen': processing.set_up_loading_name
-    }
     # Set up temp files. Skins need their temp file set up as an animation DB, otherwise it's a copy.
     if asset_type == 'Skin':
         temp_file_path = alchemy.create_anim_db()
@@ -74,10 +65,10 @@ if __name__ == '__main__':
         if ((settings_dict[f'{game}_num'] is not None) and (settings_dict[f'{game}_path'] is not None)):
             questions.print_important(f'Processing for {game} . . .')
             # Set up the output file name. Anything that gets its full name from the special name uses the same function.
-            try:
-                output_file_name = output_name_process_dict[asset_type](settings_dict, game, has_cel)
-            except KeyError:
+            if asset_type in info.ASSET_TYPES_NAMED_TEXTURES:
                 output_file_name = processing.set_up_special_name(settings_dict, game, has_cel)
+            else:
+                output_file_name = processing.set_up_file_name(settings_dict, game, has_cel)
             # Hex edit and process the file.
             temp_file_hexed_path = hex.hex_edit(temp_file_path, 'Skin', hex_out_list, texture_info_dict, geometry_list, game, settings_dict)
             for console_process in game_console_process_dict[game]:

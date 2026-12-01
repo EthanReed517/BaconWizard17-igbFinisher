@@ -60,8 +60,9 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
         if ((asset_type == 'Other') and (settings_dict['generate_collision'] == True)):
             alchemy_32_optimization_list.append('igCollideHullRaven')
         alchemy_32_optimization_list, output_folder_list, scale_factor = check_360_scaling(asset_type, game, alchemy_32_optimization_list, output_folder_list, texture_info_dict['max_texture_size'])
-        # Opaque textures 256x256 or below should be PNG8. Over that size, they should be DXT1.
-        if texture_info_dict['max_texture_size'] <= 256:
+        # Opaque textures at a set size or below should be PNG8. Over that size, they should be DXT1.
+        max_png8_size = processing.get_max_png8_size(asset_type)
+        if texture_info_dict['max_texture_size'] <= max_png8_size:
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 alchemy_32_optimization_list.append('igQuantizeRaven')
             else:
@@ -73,10 +74,14 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
         # Advanced textures follow the same logic for texture format.
         if settings_dict['advanced_texture_ini'] is not None:
             alchemy_5_optimization_list.append('igRavenSetupMUAMaterial')
-            if texture_info_dict['max_texture_size'] <= 256:
+            if texture_info_dict['max_texture_size'] <= max_png8_size:
                 alchemy_5_optimization_list.append('igConvertImage (PNG8)')
             else:
                 alchemy_5_optimization_list.extend(['igConvertImage (DXT1)', 'igConvertImage (DXT5)'])
+        # Add the global color optimization for skins only.
+        if ((asset_type == 'Skin') and not('igGenerateGlobalColor' in alchemy_5_optimization_list)):
+            alchemy_5_optimization_list.append('igGenerateGlobalColor')
+        alchemy_5_optimization_list.append('igConvertGeometryAttr')
         for output_folder_name in output_folder_list:
             # When processing PC after a scaled 360 asset, the scaling operation is no longer needed.
             if ((output_folder_list == ['for MUA1 (360)', 'for MUA1 (PC)']) and (output_folder_name == 'for MUA1 (PC)')):
@@ -86,11 +91,6 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
                 alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
             else:
                 copy(temp_file_hexed_path, temp_file_hexed_32_path)
-            # Add the global color optimization for skins only.
-            if ((asset_type == 'Skin') and not('igGenerateGlobalColor' in alchemy_5_optimization_list)):
-                alchemy_5_optimization_list.append('igGenerateGlobalColor')
-            if not('igConvertGeometryAttr' in alchemy_5_optimization_list):
-                alchemy_5_optimization_list.append('igConvertGeometryAttr')
             if settings_dict['skip_subfolder'] == False:
                 output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
             else:

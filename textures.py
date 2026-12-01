@@ -63,13 +63,8 @@ def get_max_texture_size(textures_list):
 def folder_detection(textures_list, settings_dict, asset_type):
     '''This function is used to check the texture path for folder detection.'''
     # Assume that detection is not needed.
-    need_to_detect = False
     for game in info.GAMES_LIST:
         if settings_dict[f'{game}_path'] == 'Detect':
-            need_to_detect = True
-        # Determine if it's necessary to detect.
-        if need_to_detect == True:
-            detectable_textures_list = []
             # Anything to do with environment maps should be ignored for detection.
             for texture_dict in textures_list:
                 if not(texture_dict['Name'] == Path('sphereImage')):
@@ -134,12 +129,11 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                     if settings_dict[f'{game}_special_name'] is None:
                         settings_dict[f'{game}_special_name'] = texture_name[5:]
                         hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, texture_name[5:])])
-                        if asset_type == 'Power Icons':
-                            # icons2 files are only used on specific consoles.
-                            if 'icons2' in texture_name:
-                                settings_dict['GameCube'] = False
-                                settings_dict['PS2'] = False
-                                settings_dict['PSP'] = False
+                        # icons2 files are only used on specific consoles.
+                        if 'icons2' in texture_name:
+                            settings_dict['GameCube'] = False
+                            settings_dict['PS2'] = False
+                            settings_dict['PSP'] = False
                 else:
                     # Skip any games that this icon file is not used with.
                     settings_dict[f'{game}_num'] = None
