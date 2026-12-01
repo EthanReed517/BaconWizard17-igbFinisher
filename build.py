@@ -226,7 +226,7 @@ if __name__ == '__main__':
     copy(f'{zip_file_path}.zip', release_folder)
     remove(f'{zip_file_path}.zip')
     # Build the installer.
-    update_iss_version(application_path, info.APP_VERSION)
+    update_iss_version(application_path)
     subprocess.run([
         str(Path('C:\\Program Files\\Inno Setup 7\\ISCC.exe')),
         '/dist',
