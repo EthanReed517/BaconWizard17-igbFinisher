@@ -214,7 +214,7 @@ if __name__ == '__main__':
         'igbFinisher-cmd.py',
         '--onefile',
         '--icon=logo.ico',
-        '--version-file=version_global_variables.txt'
+        '--version-file=version_info.txt'
     ], check=True)
     # Create the zip file. It is made in the main folder to avoid self-referencing.
     zip_file_path = application_path / f'igbFinisher-v{global_variables.APP_VERSION}-portable'
