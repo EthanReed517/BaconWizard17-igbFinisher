@@ -55,7 +55,7 @@ def check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, 
     '''This function checks if Xbox assets need to be scaled.'''
     scale_factor = 1.0
     if not(output_folder_list == ['for XML2 (PC)']):
-        if asset_type in ['Comic Cover', 'Concept Art', 'Loading Screen']:
+        if asset_type in info.ASSET_TYPES_2D_BIG:
             if max_texture_size > 1024:
                 scale_factor = 1024 / max_texture_size
                 optimization_list.append('igResizeImage')
@@ -76,9 +76,9 @@ def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, setti
         if ((asset_type == 'Other') and (settings_dict['generate_collision'] == True)):
             optimization_list.append('igCollideHullRaven')
         optimization_list, output_folder_list, scale_factor = check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, texture_info_dict['max_texture_size'])
-        max_png8_size = processing.get_max_png8_size(asset_type)
         # Opaque textures at or below target size should be PNG8. Over that size, they should be DXT1.
-        if texture_info_dict['max_texture_size'] > max_png8_size:
+        needed_texture_format = processing.get_max_png8_size(asset_type, texture_info_dict['max_texture_size'], settings_dict)
+        if needed_texture_format == 'DXT1':
             # DXT1 conversion automatically preserves transparency
             optimization_list.append('igConvertImage (DXT1)')
         else:

@@ -28,7 +28,7 @@ def read_confirm_settings_structure():
         'CHARACTER': ['XML1_num', 'XML2_num', 'MUA1_num', 'MUA2_num', 'XML1_path', 'XML2_path', 'MUA1_path', 'MUA2_path'],
         'ASSET': ['XML1_num_xx', 'XML2_num_XX', 'MUA1_num_XX', 'MUA2_num_XX', 'XML1_special_name', 'XML2_special_name', 'MUA1_special_name', 'MUA2_special_name'],
         'CONSOLES': info.CONSOLES_LIST,
-        'SETTINGS': ['big_texture', 'secondary_skin', 'untextured_okay', 'generate_collision', 'igBlend_to_igAlpha_transparency', 'skip_subfolder', 'force_adv_tex_folders', 'advanced_texture_ini', 'forced_asset_type']
+        'SETTINGS': ['big_texture', 'secondary_skin', 'untextured_okay', 'generate_collision', 'igBlend_to_igAlpha_transparency', 'skip_subfolder', 'force_adv_tex_folders', 'advanced_texture_ini', 'forced_asset_type', 'forced_texture_type']
     }
     # Loop through the sections (the sections of the ini file are the keys of the dictionary, and the keys of the ini file make up a list that's the value of the dictionary).
     for section, key_list in section_key_dict.items():
@@ -156,6 +156,21 @@ def get_forced_asset_type(config):
     return setting_value
 
 
+def get_forced_texture_type(config):
+    '''This function is used to get a forced texture type.'''
+    # Get the setting value.
+    setting_value = config['SETTINGS']['forced_texture_type']
+    if setting_value == 'None':
+        setting_value = None
+    elif setting_value == 'Ask':
+        setting_value = questions.select(f'For consoles that support both texture types, what texture type should be forced?', ['DXT1', 'PNG8'])
+    else:
+        # The setting is either an asset type or not an allowed value.
+        if not(setting_value in ['DXT1', 'PNG8']):
+            questions.print_error('The value for the forced texture type ("forced_texture_type" in settings.ini) is not a recognized value.', system_exit = True)
+    return setting_value
+
+
 def get_game_specific_settings(settings_dict, config):
     '''This function gets the game-specific settings.'''
     # Loop through the games in the series.
@@ -203,6 +218,7 @@ def GetRemainingSettings(settings_dict, config):
     settings_dict['force_adv_tex_folders'] = get_true_false_ask_setting(config, 'SETTINGS', 'force_adv_tex_folders', 'if the advanced texture folder structure should be forced', 'For the advanced texture folder structure?', False)
     settings_dict['advanced_texture_ini'] = get_advanced_texture_ini_path(config)
     settings_dict['forced_asset_type'] = get_forced_asset_type(config)
+    settings_dict['forced_texture_type'] = get_forced_texture_type(config)
     return settings_dict
 
 

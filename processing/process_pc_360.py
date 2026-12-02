@@ -37,7 +37,7 @@ def check_360_scaling(asset_type, game, alchemy_32_optimization_list, output_fol
     '''This function checks if 360 assets need to be scaled.'''
     scale_factor = 1.0
     if not(output_folder_list == ['for MUA1 (PC)']):
-        if asset_type in ['Comic Cover', 'Concept Art', 'Loading Screen']:
+        if asset_type in info.ASSET_TYPES_2D_BIG:
             if max_texture_size > 2048:
                 scale_factor = 2048 / max_texture_size
                 alchemy_32_optimization_list.append('igResizeImage')
@@ -61,8 +61,8 @@ def process_pc_360_asset(asset_type, temp_file_hexed_path, output_file_name, set
             alchemy_32_optimization_list.append('igCollideHullRaven')
         alchemy_32_optimization_list, output_folder_list, scale_factor = check_360_scaling(asset_type, game, alchemy_32_optimization_list, output_folder_list, texture_info_dict['max_texture_size'])
         # Opaque textures at a set size or below should be PNG8. Over that size, they should be DXT1.
-        max_png8_size = processing.get_max_png8_size(asset_type)
-        if texture_info_dict['max_texture_size'] <= max_png8_size:
+        needed_texture_format = processing.get_max_png8_size(asset_type, texture_info_dict['max_texture_size'], settings_dict)
+        if needed_texture_format == 'PNG8':
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 alchemy_32_optimization_list.append('igQuantizeRaven')
             else:

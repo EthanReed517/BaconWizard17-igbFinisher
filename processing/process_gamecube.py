@@ -53,9 +53,21 @@ def process_gc_asset(asset_type, temp_file_hexed_path, output_file_name, setting
         if ((asset_type == 'Other') and (settings_dict['generate_collision'] == True)):
             optimization_list.append('igCollideHullRaven')
         scale_factor = check_gc_scaling(settings_dict, asset_type, texture_info_dict)
-        optimization_list.extend(['igResizeImage', 'igQuantizeRaven'])
-        # The traditional conversion works on environment maps and is done after igQuantizeRaven to skip diffuse maps.
-        optimization_list.append('igConvertImage (PNG8)')
+        optimization_list.append('igResizeImage')
+        # Opaque textures at or below target size should be PNG8. Over that size, they should be DXT1.
+        needed_texture_format = processing.get_max_png8_size(asset_type, texture_info_dict['max_texture_size'] * scale_factor, settings_dict)
+        if needed_texture_format == 'DXT1':
+            # DXT1 conversion automatically preserves transparency
+            optimization_list.append('igConvertImage (DXT1)')
+        else:
+            if texture_info_dict['texture_type'].startswith('Opaque'):
+                optimization_list.append('igQuantizeRaven')
+            else:
+                processing.transparent_texture_names(temp_file_hexed_path)
+                optimization_list.append('igQuantizeRaven (exclude)')
+            if ' Env' in texture_info_dict['texture_type']:
+                # Add the conversion to PNG8 the default way, which will convert the environment maps. Also preserves transparent textures.
+                optimization_list.append('igConvertImage (PNG8) (exclude)')
         optimizations.write_optimization(optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
         if settings_dict['skip_subfolder'] == False:
             output_file_path = settings_dict[f'{game}_path'] / f'for {game} (GC)' / output_file_name

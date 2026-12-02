@@ -8,6 +8,7 @@ from pathlib import Path
 
 import alchemy
 from arguments import args
+import info
 
 
 def transparent_texture_names(temp_file_hexed_path):
@@ -24,15 +25,23 @@ def transparent_texture_names(temp_file_hexed_path):
             file.write(f'{transparent_texture_name}\n')
 
 
-def get_max_png8_size(asset_type):
-    '''This function determines the cutoff size for PNG8 vs DXT1.'''
-    if asset_type in ['Conversation Portrait', 'Character Select Portrait']:
-        max_png8_size = 128
-    elif asset_type in ['Comic Cover', 'Concept Art', 'Loading Screen']:
-        max_png8_size = 0
+def get_max_png8_size(asset_type, max_texture_size, settings_dict):
+    '''This function determines if PNG8 or DXT1 should be used.'''
+    if settings_dict['forced_texture_type'] == 'DXT1':
+        return 'DXT1'
+    elif settings_dict['forced_texture_type'] == 'PNG8':
+        return 'PNG8'
     else:
-        max_png8_size = 256
-    return max_png8_size
+        if asset_type in info.ASSET_TYPES_2D_PORTRAITS:
+            max_png8_size = 128
+        elif asset_type in info.ASSET_TYPES_2D_BIG:
+            max_png8_size = 0
+        else:
+            max_png8_size = 256
+        if max_texture_size > max_png8_size:
+            return 'DXT1'
+        else:
+            return 'PNG8'
 
 
 def set_up_file_name(settings_dict, game, has_cel, asset_type):
