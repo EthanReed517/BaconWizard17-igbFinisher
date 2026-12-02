@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 
 from arguments import args
-import info
+import global_variables
 import questions
 
 
@@ -27,7 +27,7 @@ def read_confirm_settings_structure():
     section_key_dict = {
         'CHARACTER': ['XML1_num', 'XML2_num', 'MUA1_num', 'MUA2_num', 'XML1_path', 'XML2_path', 'MUA1_path', 'MUA2_path'],
         'ASSET': ['XML1_num_xx', 'XML2_num_XX', 'MUA1_num_XX', 'MUA2_num_XX', 'XML1_special_name', 'XML2_special_name', 'MUA1_special_name', 'MUA2_special_name'],
-        'CONSOLES': info.CONSOLES_LIST,
+        'CONSOLES': global_variables.CONSOLES_LIST,
         'SETTINGS': ['big_texture', 'secondary_skin', 'untextured_okay', 'generate_collision', 'igBlend_to_igAlpha_transparency', 'skip_subfolder', 'force_adv_tex_folders', 'advanced_texture_ini', 'forced_asset_type', 'forced_texture_type']
     }
     # Loop through the sections (the sections of the ini file are the keys of the dictionary, and the keys of the ini file make up a list that's the value of the dictionary).
@@ -148,10 +148,10 @@ def get_forced_asset_type(config):
     if setting_value == 'None':
         setting_value = None
     elif setting_value == 'Ask':
-        setting_value = questions.select(f'What asset type should the file be forced to?', info.ASSET_TYPES)
+        setting_value = questions.select(f'What asset type should the file be forced to?', global_variables.ASSET_TYPES)
     else:
         # The setting is either an asset type or not an allowed value.
-        if not(setting_value in info.ASSET_TYPES):
+        if not(setting_value in global_variables.ASSET_TYPES):
             questions.print_error('The value for the forced asset type ("forced_asset_type" in settings.ini) is not a recognized value.', system_exit = True)
     return setting_value
 
@@ -174,7 +174,7 @@ def get_forced_texture_type(config):
 def get_game_specific_settings(settings_dict, config):
     '''This function gets the game-specific settings.'''
     # Loop through the games in the series.
-    for game in info.GAMES_LIST:
+    for game in global_variables.GAMES_LIST:
         game_number = skin_number_getter(config, game)
         # Check if a number was set for this game.
         if game_number is None:
@@ -200,7 +200,7 @@ def get_game_specific_settings(settings_dict, config):
 
 def get_console_specific_settings(settings_dict, config):
     '''This function gets the console-specific settings.'''
-    for console in info.CONSOLES_LIST:
+    for console in global_variables.CONSOLES_LIST:
         console_status = get_true_false_ask_setting(config, 'CONSOLES', console.replace(' ', '_'), f'if assets should be exported for {console}', f'Should assets be exported for {console}?', True)
         settings_dict[console.replace(' ', '_')] = console_status
     return settings_dict

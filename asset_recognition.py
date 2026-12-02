@@ -4,7 +4,7 @@ This module is used to recognize the asset type from the file name.
 
 
 from arguments import args
-import info
+import global_variables
 import questions
 
 
@@ -15,7 +15,7 @@ def get_mannequin_special_name(settings_dict):
         # The name should have a dash if there is a descriptor.
         if args.input_file_path.name.startswith('123XX (Mannequin - '):
             # Set the descriptor only if there is not already a special name.
-            for game in info.GAMES_LIST:
+            for game in global_variables.GAMES_LIST:
                 if settings_dict[f'{game}_special_name'] is None:
                     settings_dict[f'{game}_special_name'] = args.input_file_path.name.split(' - ')[1].replace(').igb', '')
         else:
@@ -28,7 +28,7 @@ def get_mannequin_special_name(settings_dict):
 def get_other_special_name(settings_dict):
     '''This function is used to get the special name of an Other model.'''
     # The special name is set as the setting or as the file name if no setting is given.
-    for game in info.GAMES_LIST:
+    for game in global_variables.GAMES_LIST:
         if settings_dict[f'{game}_special_name'] is None:
             settings_dict[f'{game}_special_name'] = args.input_file_path.stem
     return settings_dict
@@ -52,7 +52,7 @@ def user_picks_asset(settings_dict, detection_failed):
     if detection_failed == True:
         questions.print_warning(f'The asset type of {args.input_file_path.name} could not be detected from the file name.', skip_pause = True)
     # Ask the user what the asset type is.
-    asset_type = questions.select(f'What type of asset is {args.input_file_path.name}?', info.ASSET_TYPES, default_choice = 'Other')
+    asset_type = questions.select(f'What type of asset is {args.input_file_path.name}?', global_variables.ASSET_TYPES, default_choice = 'Other')
     # Get the special name for mannequins and other models.
     if asset_type == 'Mannequin':
         settings_dict = get_mannequin_special_name(settings_dict)

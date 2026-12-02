@@ -10,7 +10,7 @@
 # Internal modules
 from .func_About import AboutWindow
 from .ui_Main import Ui_MainWindow
-import info
+import global_variables
 # External modules
 from PySide6 import QtWidgets, QtCore
 import configparser
@@ -266,7 +266,7 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
     def RefreshForcedAssets(self):
         self.comboBox_forced_assets.blockSignals(True)
         self.comboBox_forced_assets.clear()
-        self.comboBox_forced_assets.addItems(['None', *info.ASSET_TYPES])
+        self.comboBox_forced_assets.addItems(['None', *global_variables.ASSET_TYPES])
         self.comboBox_forced_assets.setCurrentIndex(0)
         self.comboBox_forced_assets.blockSignals(False)
     

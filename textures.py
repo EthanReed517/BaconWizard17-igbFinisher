@@ -9,7 +9,7 @@ from natsort import os_sorted
 
 import alchemy
 from arguments import args
-import info
+import global_variables
 import questions
 import settings
 
@@ -18,7 +18,7 @@ def get_texture_type(textures_list, settings_dict, asset_type):
     '''This function is used to get the texture type.'''
     # Check if there are any textures.
     if len(textures_list) == 0:
-        if asset_type in info.ASSET_TYPES_3D:
+        if asset_type in global_variables.ASSET_TYPES_3D:
             if settings_dict['untextured_okay'] == True:
                 texture_type = 'None'
             else:
@@ -28,7 +28,7 @@ def get_texture_type(textures_list, settings_dict, asset_type):
     else:
         # Only 3D assets allow more than 1 texture.
         if len(textures_list) > 1:
-            if not(asset_type in info.ASSET_TYPES_3D):
+            if not(asset_type in global_variables.ASSET_TYPES_3D):
                 questions.print_error(f'{args.input_file_path.name} model has more than 1 texture. Models of type {asset_type} must always have 1 texture.', system_exit = True)
         # Assume that the texture type will be opaque.
         texture_type = 'Opaque'
@@ -63,7 +63,7 @@ def get_max_texture_size(textures_list):
 def folder_detection(textures_list, settings_dict, asset_type):
     '''This function is used to check the texture path for folder detection.'''
     # Assume that detection is not needed.
-    for game in info.GAMES_LIST:
+    for game in global_variables.GAMES_LIST:
         if settings_dict[f'{game}_path'] == 'Detect':
             # Anything to do with environment maps should be ignored for detection.
             for texture_dict in textures_list:
@@ -105,16 +105,16 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
     # Initialize a list of things to hex out.
     hex_out_list = []
     # 2D assets get their file name from the texture name.
-    if asset_type in info.ASSET_TYPES_2D:
+    if asset_type in global_variables.ASSET_TYPES_2D:
         texture_name = textures_list[0]['Name'].stem
         # Filter by asset type.
-        if asset_type in info.ASSET_TYPES_2D_PORTRAITS:
+        if asset_type in global_variables.ASSET_TYPES_2D_PORTRAITS:
             # Set up a dictionary to match the prefixes to descriptors; prefixes are hex edited, descriptors are added as special names.
             descriptor_dict = {'b': 'Hero', 'g': 'Villain - Green Outline', 'r': 'Villain', 'ng': 'Next-Gen Style', 'x1c': 'XML1', 'x2c': 'XML2'}
             for prefix in descriptor_dict.keys():
                 if texture_name.startswith(f'{prefix}_'):
                     hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, texture_name[(len(prefix) + 1):])])
-                    for game in info.GAMES_LIST:
+                    for game in global_variables.GAMES_LIST:
                         if settings_dict[f'{game}_special_name'] is None:
                             settings_dict[f'{game}_special_name'] = descriptor_dict[prefix]
                     # A CSP will only be used with XML1 or XML2; filter game by prefix.
@@ -124,7 +124,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                         settings_dict[f'{game_to_skip_dict[prefix]}_path'] = None
         elif asset_type == 'Power Icons':
             texture_prefix = texture_name.split('_')[0]
-            for game in info.GAMES_LIST:
+            for game in global_variables.GAMES_LIST:
                 if game == texture_prefix:
                     if settings_dict[f'{game}_special_name'] is None:
                         settings_dict[f'{game}_special_name'] = texture_name[5:]
@@ -257,7 +257,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                 settings_dict['MUA2_num'] = None
                 settings_dict['MUA2_path'] = None
                 # Set up remaining info for concept art.
-                for game in info.GAMES_LIST:
+                for game in global_variables.GAMES_LIST:
                     if settings_dict[f'{game}_special_name'] is None:
                         settings_dict[f'{game}_special_name'] = texture_name
                 hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, ('_').join(texture_name.split('_')[1:]))])
@@ -265,7 +265,7 @@ def get_hex_out_list(settings_dict, asset_type, textures_list):
                 # Set up the remaining infor for loading screens.
                 if texture_name.split('_')[1] == 'v':
                     # Villain loading screens are a custom descriptor that I use.
-                    for game in info.GAMES_LIST:
+                    for game in global_variables.GAMES_LIST:
                         if settings_dict[f'{game}_special_name'] is None:
                             settings_dict[f'{game}_special_name'] = 'Villain'
                     hex_out_list.append([str(textures_list[0]['Name']), str(textures_list[0]['Name']).replace(texture_name, ('_').join(texture_name.split('_')[2:]))])
@@ -284,7 +284,7 @@ def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list,
                 env_size = max(texture_dict['Width'], texture_dict['Height'])
     if env_size > 0:
         # Only 3D assets can use environment maps.
-        if not(asset_type in info.ASSET_TYPES_3D):
+        if not(asset_type in global_variables.ASSET_TYPES_3D):
             questions.print_error(f'Environment maps were found in {args.input_file_path.name}, but assets of type {asset_type} cannot have environment maps.', system_exit = True)
         # If this is a PC size, set the size to 128 (standard size for PC).
         if env_size > 32:
@@ -309,7 +309,7 @@ def get_texture_info(settings_dict, asset_type):
     settings_dict = folder_detection(textures_list, settings_dict, asset_type)
     settings_dict, hex_out_list = get_hex_out_list(settings_dict, asset_type, textures_list)
     settings_dict, hex_out_list, texture_type = get_environment_type(textures_list, settings_dict, asset_type, hex_out_list, texture_type)
-    # Build a dictionary of texture info.
+    # Build a dictionary of texture global_variables.
     texture_info_dict = {'texture_type': texture_type, 'max_texture_size': max_texture_size, 'textures_list': textures_list}
     # Determine if it's necessary to print the debug information.
     if args.debug_mode:
