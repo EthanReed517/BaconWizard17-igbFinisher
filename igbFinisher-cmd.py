@@ -42,6 +42,7 @@ if __name__ == '__main__':
     alchemy.check_alchemy_status()
     settings_dict = settings.parse_settings()
     hex.check_hex_version()
+    global_variables.TEMP_FOLDER.mkdir(parents=True, exist_ok=True)
     # Get the asset type.
     asset_type, settings_dict = asset_recognition.asset_recognition(settings_dict)
     # Get information from the model.

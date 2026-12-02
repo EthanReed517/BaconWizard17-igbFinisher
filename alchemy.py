@@ -6,7 +6,7 @@ This module is used to automate the various alchemy processes.
 from datetime import datetime, timezone
 from os import environ, listdir, makedirs, popen, remove, rename, system
 from pathlib import Path
-from shutil import copy
+from shutil import copy, rmtree
 import subprocess
 from winreg import ConnectRegistry, CreateKeyEx, DeleteKey, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, OpenKey, QueryValueEx, REG_SZ, SetValueEx
 
@@ -244,9 +244,8 @@ def clean_up_debug_temp(settings_dict):
         delete_temp = questions.confirm('Delete the debug temp files?')
         # If the user wants to, delete all the debug temp files.
         if delete_temp == True:
-            for file in listdir(global_variables.TEMP_FOLDER):
-                if ((file.startswith('opt')) or (file.startswith('temp - ')) or (file.endswith('.igb'))):
-                    if (global_variables.TEMP_FOLDER / file).is_file():
-                        remove(global_variables.TEMP_FOLDER / file)
+            rmtree(global_variables.TEMP_FOLDER)
         # Pause the program.
         questions.press_any_key(None)
+    else:
+        rmtree(global_variables.TEMP_FOLDER)
