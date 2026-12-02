@@ -8,6 +8,7 @@ from os import environ, remove, rename
 from pathlib import Path
 
 import alchemy
+import global_variables
 import optimizations
 import processing
 
@@ -67,7 +68,7 @@ def check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, 
     return optimization_list, output_folder_list, scale_factor
 
 
-def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_xbox_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process Xbox and XML2 PC Assets.'''
     can_process, output_folder_list = can_process_xbox(game, settings_dict, texture_info_dict)
     if can_process == True:
@@ -85,7 +86,7 @@ def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, setti
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 optimization_list.append('igQuantizeRaven')
             else:
-                processing.transparent_texture_names(temp_file_hexed_path)
+                processing.transparent_texture_names(global_variables.TEMP_IGB_HEXED_PATH)
                 optimization_list.append('igQuantizeRaven (exclude)')
             if ' Env' in texture_info_dict['texture_type']:
                 # Add the conversion to PNG8 the default way, which will convert the environment maps. Also preserves transparent textures.
@@ -99,4 +100,4 @@ def process_xbox_asset(asset_type, temp_file_hexed_path, output_file_name, setti
                 # When processing PC after a scaled Xbox asset, the scaling operation is no longer needed.
                 optimization_list.remove('igResizeImage')
             optimizations.write_optimization(optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-            alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)
+            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)

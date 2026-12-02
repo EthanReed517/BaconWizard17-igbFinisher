@@ -7,6 +7,7 @@ from os import environ, remove
 from pathlib import Path
 
 import alchemy
+import global_variables
 import optimizations
 
 
@@ -64,7 +65,7 @@ def check_psp_scaling(settings_dict, asset_type, texture_info_dict):
     return scale_factor
 
 
-def process_psp_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_psp_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process PSP Assets.'''
     can_process, output_folder_name, output_file_name = can_process_psp(settings_dict, texture_info_dict, game, has_cel, output_file_name)
     if can_process == True:
@@ -79,8 +80,8 @@ def process_psp_asset(asset_type, temp_file_hexed_path, output_file_name, settin
             # Add the conversion to PNG8 the default way, which will convert the environment maps.
             alchemy_32_optimization_list.append('igConvertImage (PNG8)')
         optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-        temp_file_hexed_32_path = temp_file_hexed_path.with_name('temph2.igb')
-        alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
+        temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
+        alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
         if settings_dict['skip_subfolder'] == False:
             output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
         else:
@@ -89,7 +90,7 @@ def process_psp_asset(asset_type, temp_file_hexed_path, output_file_name, settin
             # XML2 PSP skins need special optimizations.
             alchemy_5_optimizations_list.append('igOptimizeActorSkinsInScenes')
             secondary_optimization_list = ['igConvertGeometryAttr (PSP)', 'igConvertTransform', 'igCollapseAllHierarchies', 'igPromoteAllAttrs', 'igCollapseAllHierarchies', 'igPromoteAllAttrs', 'igCollapseAllHierarchies', 'igCollapseGeometry', 'igCollapseHierarchy (igGeometry)', 'igLimitActorBlendPalettes', 'igCollapseHierarchy (igBlendMatrixSelect)', 'igMSStripTriangles', 'igSetVertexStreamAccessMode', 'igBuildNativeGeometry']
-            optimizations.write_optimization(secondary_optimization_list, optimization_path = (Path(environ['temp']) / 'opt2.ini'))
+            optimizations.write_optimization(secondary_optimization_list, optimization_path = (global_variables.TEMP_OPT2_PATH))
         else:
             alchemy_5_optimizations_list.append('igConvertGeometryAttr')
         optimizations.write_optimization(alchemy_5_optimizations_list)

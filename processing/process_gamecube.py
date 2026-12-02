@@ -4,6 +4,7 @@ This module is used to process GameCube assets.
 
 
 import alchemy
+import global_variables
 import optimizations
 
 
@@ -44,7 +45,7 @@ def check_gc_scaling(settings_dict, asset_type, texture_info_dict):
     return scale_factor
 
 
-def process_gc_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_gc_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process GameCube assets.'''
     can_process = can_process_gc(settings_dict, texture_info_dict)
     if can_process == True:
@@ -63,7 +64,7 @@ def process_gc_asset(asset_type, temp_file_hexed_path, output_file_name, setting
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 optimization_list.append('igQuantizeRaven')
             else:
-                processing.transparent_texture_names(temp_file_hexed_path)
+                processing.transparent_texture_names()
                 optimization_list.append('igQuantizeRaven (exclude)')
             if ' Env' in texture_info_dict['texture_type']:
                 # Add the conversion to PNG8 the default way, which will convert the environment maps. Also preserves transparent textures.
@@ -73,4 +74,4 @@ def process_gc_asset(asset_type, temp_file_hexed_path, output_file_name, setting
             output_file_path = settings_dict[f'{game}_path'] / f'for {game} (GC)' / output_file_name
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
-        alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
+        alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)

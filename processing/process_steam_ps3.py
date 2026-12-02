@@ -7,6 +7,7 @@ from os import makedirs, remove
 from shutil import copy
 
 import alchemy
+import global_variables
 import hex
 import optimizations
 import processing
@@ -49,11 +50,11 @@ def check_ps3_scaling(asset_type, game, alchemy_32_optimization_list, output_fol
     return alchemy_32_optimization_list, output_folder_list, scale_factor
 
 
-def process_steam_ps3_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_steam_ps3_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process MUA1 Steam/PS3 assets.'''
     can_process, output_folder_list = can_process_steam_ps3(settings_dict, texture_info_dict)
     if can_process == True:
-        temp_file_hexed_32_path = temp_file_hexed_path.with_name('temph2.igb')
+        temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
         alchemy_32_optimization_list = []
         alchemy_5_optimization_list = []
         # For other models, add the collision generation if required.
@@ -74,9 +75,9 @@ def process_steam_ps3_asset(asset_type, temp_file_hexed_path, output_file_name, 
                 alchemy_32_optimization_list.remove('igResizeImage')
             if not(alchemy_32_optimization_list == []):
                 optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-                alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path)
+                alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path)
             else:
-                copy(temp_file_hexed_path, temp_file_hexed_32_path)
+                copy(global_variables.TEMP_IGB_HEXED_PATH, temp_file_hexed_32_path)
             if settings_dict['skip_subfolder'] == False:
                 output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
             else:

@@ -6,6 +6,7 @@ This module is used to process PS2 assets.
 from os import remove
 
 import alchemy
+import global_variables
 import optimizations
 
 
@@ -52,7 +53,7 @@ def check_ps2_scaling(settings_dict, asset_type, texture_info_dict, game):
     return scale_factor
 
 
-def process_ps2_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_ps2_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function processes PS2 assets.'''
     can_process = can_process_ps2(settings_dict, texture_info_dict, game)
     if can_process == True:
@@ -71,10 +72,10 @@ def process_ps2_asset(asset_type, temp_file_hexed_path, output_file_name, settin
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
         if game == 'MUA2':
-            temp_file_hexed_32_path = temp_file_hexed_path.with_name('temph2.igb')
-            alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = f'for {game} (PS2)')
+            temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
+            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = f'for {game} (PS2)')
             optimizations.write_optimization(['igConvertGeometryAttr'])
             alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = f'for {game} (PS2)')
             remove(temp_file_hexed_32_path)
         else:
-            alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = f'for {game} (PS2)')
+            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = f'for {game} (PS2)')

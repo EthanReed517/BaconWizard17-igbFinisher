@@ -8,6 +8,7 @@ from pathlib import Path
 from shutil import copy
 
 from arguments import args
+import global_variables
 import questions
 
 
@@ -65,10 +66,10 @@ def update_hex_out_list(hex_out_list, asset_type, texture_info_dict, geometry_li
     return hex_out_list_byte
 
 
-def hex_editor(temp_file_path, temp_file_hexed_path, hex_out_list_byte):
+def hex_editor(hex_out_list_byte):
     '''This function hex edits files.'''
     # Read the file in byte mode
-    with open(temp_file_path, 'rb') as f:
+    with open(global_variables.TEMP_IGB_PATH, 'rb') as f:
         byte = f.read()
     # Loop through the entries in the hex out list.
     for hex_out_pair in hex_out_list_byte:
@@ -80,19 +81,16 @@ def hex_editor(temp_file_path, temp_file_hexed_path, hex_out_list_byte):
             hex_out_adjusted = hex_out + bytearray(([0] * (len(hex_in) - len(hex_out))))
             byte = byte.replace(hex_in, hex_out_adjusted)
     # Replace the same file with the new byte data
-    with open(temp_file_hexed_path, 'wb') as f:
+    with open(global_variables.TEMP_IGB_HEXED_PATH, 'wb') as f:
         f.write(byte)
 
 
-def hex_edit(temp_file_path, asset_type, hex_out_list, texture_info_dict, geometry_list, game, settings_dict):
+def hex_edit(asset_type, hex_out_list, texture_info_dict, geometry_list, game, settings_dict):
     '''This function coordinates the hex editing.'''
     # Add the game-specific information to the hex out list.
     hex_out_list_byte = update_hex_out_list(hex_out_list, asset_type, texture_info_dict, geometry_list, game, settings_dict)
-    # Set up the path to the hex edited file.
-    temp_file_hexed_path = Path(os.environ['TEMP']) / 'temph.igb'
     # Perform the hex editing.
-    hex_editor(temp_file_path, temp_file_hexed_path, hex_out_list_byte)
-    return temp_file_hexed_path
+    hex_editor(hex_out_list_byte)
 
 
 def check_hex_version():

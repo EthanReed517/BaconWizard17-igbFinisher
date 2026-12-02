@@ -3,6 +3,10 @@ This module holds important global variables for igbFinisher.
 '''
 
 
+from os import environ
+from pathlib import Path
+
+
 APP_NAME = 'igbFinisher'
 APP_VERSION = '5.0.0'
 APP_AUTHOR = 'BaconWizard17'
@@ -17,3 +21,9 @@ ASSET_TYPES = [*ASSET_TYPES_3D[0:-1], *ASSET_TYPES_2D, ASSET_TYPES_3D[-1]]
 ASSET_TYPES_NAMED_TEXTURES = ['Power Icons', 'Comic Cover', 'Concept Art', 'Other']
 GAMES_LIST = ['XML1', 'XML2', 'MUA1', 'MUA2']
 CONSOLES_LIST = ['PC', 'Steam', 'GameCube', 'PS2', 'PS3', 'PSP', 'Wii', 'Xbox', 'Xbox 360']
+TEMP_FOLDER = Path(environ['TEMP'])
+TEMP_IGB_PATH = TEMP_FOLDER / 'temp.igb'
+TEMP_IGB_HEXED_PATH = TEMP_FOLDER / 'temph.igb'
+TEMP_TXT_PATH = TEMP_FOLDER / 'temp.txt'
+TEMP_OPT_PATH = TEMP_FOLDER / 'opt.ini'
+TEMP_OPT2_PATH = TEMP_FOLDER / 'opt2.ini'

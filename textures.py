@@ -303,7 +303,7 @@ def get_environment_type(textures_list, settings_dict, asset_type, hex_out_list,
 
 def get_texture_info(settings_dict, asset_type):
     '''This function is used to get the texture information from the model.'''
-    textures_list = alchemy.get_texture_info()
+    textures_list = alchemy.get_texture_info(args.input_file_path)
     texture_type = get_texture_type(textures_list, settings_dict, asset_type)
     max_texture_size = get_max_texture_size(textures_list)
     settings_dict = folder_detection(textures_list, settings_dict, asset_type)

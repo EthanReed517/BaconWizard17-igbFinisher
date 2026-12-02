@@ -56,9 +56,9 @@ if __name__ == '__main__':
     }
     # Set up temp files. Skins need their temp file set up as an animation DB, otherwise it's a copy.
     if asset_type == 'Skin':
-        temp_file_path = alchemy.create_anim_db()
+        alchemy.create_anim_db()
     else:
-        temp_file_path = alchemy.set_up_temp_file()
+        alchemy.set_up_temp_file()
     # Begin processing for each game if it is in use.
     questions.print_important(f'Processing {args.input_file_path.name} . . .')
     for game in global_variables.GAMES_LIST:
@@ -70,13 +70,13 @@ if __name__ == '__main__':
             else:
                 output_file_name = processing.set_up_file_name(settings_dict, game, has_cel)
             # Hex edit and process the file.
-            temp_file_hexed_path = hex.hex_edit(temp_file_path, 'Skin', hex_out_list, texture_info_dict, geometry_list, game, settings_dict)
+            hex.hex_edit(asset_type, hex_out_list, texture_info_dict, geometry_list, game, settings_dict)
             for console_process in game_console_process_dict[game]:
-                console_process(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel)
+                console_process(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel)
             # Delete the hex edited file.
-            remove(temp_file_hexed_path)
+            remove(global_variables.TEMP_IGB_HEXED_PATH)
     # Announce completion and clean up.
-    remove(temp_file_path)
+    remove(global_variables.TEMP_IGB_PATH)
     questions.print_success(f'{args.input_file_path.name} processed successfully.')
     sleep(1)
     alchemy.clean_up_debug_temp(settings_dict)

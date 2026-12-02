@@ -7,6 +7,7 @@ from os import environ, remove
 from pathlib import Path
 
 import alchemy
+import global_variables
 import optimizations
 
 
@@ -42,7 +43,7 @@ def check_wii_scaling(settings_dict, asset_type, texture_info_dict, optimization
     return scale_factor, optimizations_list
 
 
-def process_wii_asset(asset_type, temp_file_hexed_path, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_wii_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process Wii assets.'''
     can_process, output_folder_name = can_process_wii(settings_dict, texture_info_dict, game, output_file_name)
     if can_process == True:
@@ -57,4 +58,4 @@ def process_wii_asset(asset_type, temp_file_hexed_path, output_file_name, settin
             output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
-        alchemy.call_alchemy(temp_file_hexed_path, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
+        alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
