@@ -93,12 +93,13 @@
 		<Change Desc='New features:' />
 		<Change Desc='The program now verifies that the input file is an Alchemy 2.5 file.' Desc_GH='The program now verifies that the file is an Alchemy 2.5 file (f5c0544).' Indent='2' />
 		<Change Desc='For consoles that support both PNG8 and DXT1 textures, added a setting to force one or the the other.' Desc_GH='For consoles that support both PNG8 and DXT1 textures, added a setting to force one or the the other (3bc18d8).' Indent='2' />
+		<Change Desc='Temp files are now stored in a dedicated subfolder of the temp directory.' Desc_GH='Temp files are now stored in a dedicated subfolder of the temp directory (977bf4f).' Indent='2' />
 		<Change Desc='Created a new logo to use as the icon.' Desc_GH='Created a new logo to use as the icon (852967c).'/>
 		<Change Desc='Installation options:' />
 		<Change Desc='Added an option for an installer.' Desc_GH='Added an option for an installer (028695a).' Indent='2' />
 		<Change Desc='Under the hood code improvements:' />
 		<Change Desc='Improved code formatting for legibility.' Desc_GH='Improved formatting to follow PEP 8 requirements (a75716c).' Indent='2' />
-		<Change Desc='Improved use of global variables.' Desc_GH='Global variables are now referenced in a separate module (3cca5f8).' Indent='2' />
+		<Change Desc='Improved use of global variables.' Desc_GH='Global variables are now referenced in a separate module (3cca5f8), and more variables are global variables (188210a, d47af59).' Indent='2' />
 		<Change Desc='Improved handling of arguments.' Desc_GH='Arguments are now collected in their own module, validated using standard methods, and imported as a class into other modules where they are needed (1236297, 5dfb430).' Indent='2' />
 		<Change Desc='Improved the build script.' Desc_GH='Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).' Indent='2' />
 		<Change Desc='Other misc. improvements.' Desc_GH='Other misc. improvements (a256dc1).' />

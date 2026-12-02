@@ -5,12 +5,13 @@
 - New features:
   - The program now verifies that the file is an Alchemy 2.5 file (f5c0544).
   - For consoles that support both PNG8 and DXT1 textures, added a setting to force one or the the other (3bc18d8).
+  - Temp files are now stored in a dedicated subfolder of the temp directory (977bf4f).
 - Created a new logo to use as the icon (852967c).
 - Installation options:
   - Added an option for an installer (028695a).
 - Under the hood code improvements:
   - Improved formatting to follow PEP 8 requirements (a75716c).
-  - Global variables are now referenced in a separate module (3cca5f8).
+  - Global variables are now referenced in a separate module (3cca5f8), and more variables are global variables (188210a, d47af59).
   - Arguments are now collected in their own module, validated using standard methods, and imported as a class into other modules where they are needed (1236297, 5dfb430).
   - Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).
 - Other misc. improvements (a256dc1).
