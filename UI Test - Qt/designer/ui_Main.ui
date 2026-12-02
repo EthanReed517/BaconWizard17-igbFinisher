@@ -93,19 +93,27 @@
                   <height>16</height>
                  </size>
                 </property>
+                <property name="cursor">
+                 <cursorShape>PointingHandCursor</cursorShape>
+                </property>
                 <property name="toolTip">
-                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;Enter a 4- or 5- digit skin number for each game. Skin numbers are not used by &amp;quot;other&amp;quot; assets. If &amp;quot;None&amp;quot; is selected, the game will be skipped.&lt;/body&gt;&lt;/html&gt;</string>
+                 <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enter a 4- or 5- digit skin number for each game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700; font-style:italic;&quot;&gt;Click for more information.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
                 </property>
                 <property name="toolTipDuration">
                  <number>-1</number>
                 </property>
                 <property name="text">
-                 <string/>
+                 <string>&lt;a href=&quot;https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#skin-numbers&quot;&gt;
+&lt;img src=&quot;:/ui/info_icon.png&quot; width=&quot;16&quot; height=&quot;16&quot;&gt;
+&lt;/a&gt;</string>
                 </property>
-                <property name="pixmap">
-                 <pixmap resource="ui_resources.qrc">:/ui/info_icon.png</pixmap>
+                <property name="textFormat">
+                 <enum>Qt::TextFormat::RichText</enum>
                 </property>
                 <property name="scaledContents">
+                 <bool>true</bool>
+                </property>
+                <property name="openExternalLinks">
                  <bool>true</bool>
                 </property>
                </widget>

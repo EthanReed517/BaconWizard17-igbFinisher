@@ -76,9 +76,11 @@ class Ui_MainWindow(object):
         self.label_3.setObjectName(u"label_3")
         self.label_3.setMinimumSize(QSize(0, 0))
         self.label_3.setMaximumSize(QSize(16, 16))
+        self.label_3.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
         self.label_3.setToolTipDuration(-1)
-        self.label_3.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_3.setTextFormat(Qt.TextFormat.RichText)
         self.label_3.setScaledContents(True)
+        self.label_3.setOpenExternalLinks(True)
 
         self.horizontalLayout_2.addWidget(self.label_3)
 
@@ -1246,9 +1248,11 @@ class Ui_MainWindow(object):
         self.label.setText(QCoreApplication.translate("MainWindow", u"Processing Settings:", None))
         self.label_2.setText(QCoreApplication.translate("MainWindow", u"Skin Numbers:", None))
 #if QT_CONFIG(tooltip)
-        self.label_3.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body>Enter a 4- or 5- digit skin number for each game. Skin numbers are not used by &quot;other&quot; assets. If &quot;None&quot; is selected, the game will be skipped.</body></html>", None))
+        self.label_3.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter a 4- or 5- digit skin number for each game.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_3.setText("")
+        self.label_3.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#skin-numbers\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.label_4.setText(QCoreApplication.translate("MainWindow", u"XML1:", None))
         self.radioButton_xml1_num_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
         self.radioButton_xml1_num.setText(QCoreApplication.translate("MainWindow", u"Number:", None))
