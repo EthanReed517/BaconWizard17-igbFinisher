@@ -65,7 +65,7 @@ def check_psp_scaling(settings_dict, asset_type, texture_info_dict):
     return scale_factor
 
 
-def process_psp_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_psp_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process PSP Assets.'''
     can_process, output_folder_name, output_file_name = can_process_psp(settings_dict, texture_info_dict, game, has_cel, output_file_name)
     if can_process == True:

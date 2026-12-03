@@ -50,10 +50,10 @@ if __name__ == '__main__':
     geometry_list, has_cel, settings_dict = alchemy.get_model_stats(asset_type, settings_dict)
     # Set up the dictionary of processes by game.
     game_console_process_dict = {
-        'XML1': [processing.process_xbox_asset, processing.process_ps2_asset, processing.process_gc_asset],
-        'XML2': [processing.process_xbox_asset, processing.process_ps2_asset, processing.process_gc_asset, processing.process_psp_asset],
-        'MUA1': [processing.process_pc_360_asset, processing.process_steam_ps3_asset, processing.process_wii_asset, processing.process_xbox_asset, processing.process_ps2_asset, processing.process_psp_asset],
-        'MUA2': [processing.process_wii_asset, processing.process_ps2_asset, processing.process_psp_asset]
+        'XML1': (processing.process_xbox_asset, processing.process_ps2_asset, processing.process_gc_asset),
+        'XML2': (processing.process_xbox_asset, processing.process_ps2_asset, processing.process_gc_asset, processing.process_psp_asset),
+        'MUA1': (processing.process_pc_360_asset, processing.process_steam_ps3_asset, processing.process_wii_asset, processing.process_xbox_asset, processing.process_ps2_asset, processing.process_psp_asset),
+        'MUA2': (processing.process_wii_asset, processing.process_ps2_asset, processing.process_psp_asset)
     }
     # Set up temp files. Skins need their temp file set up as an animation DB, otherwise it's a copy.
     if asset_type == 'Skin':
@@ -69,7 +69,7 @@ if __name__ == '__main__':
             if asset_type in global_variables.ASSET_TYPES_NAMED_TEXTURES:
                 output_file_name = processing.set_up_special_name(settings_dict, game, has_cel)
             else:
-                output_file_name = processing.set_up_file_name(settings_dict, game, has_cel)
+                output_file_name = processing.set_up_file_name(settings_dict, game, has_cel, asset_type)
             # Hex edit and process the file.
             hex.hex_edit(asset_type, hex_out_list, texture_info_dict, geometry_list, game, settings_dict)
             for console_process in game_console_process_dict[game]:

@@ -6,6 +6,7 @@ This module is used to process GameCube assets.
 import alchemy
 import global_variables
 import optimizations
+import processing
 
 
 def can_process_gc(settings_dict, texture_info_dict):

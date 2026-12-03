@@ -19,13 +19,13 @@ import questions
 SG_OPTIMIZER_32 = '%IG_ROOT%\\bin32\\sgOptimizer.exe'
 SG_OPTIMIZER = '%IG_ROOT%\\bin\\sgOptimizer.exe'
 MARVEL_MODS_KEY_PATH = 'Software\\Vicarious Visions\\Marvel Mods'
-ALCHEMY_32_FILES_LIST = [
+ALCHEMY_32_FILES_LIST = (
     'plugins\\optimizations\\libIGOptExtension.dll',
     'plugins\\optimizations\\libIGOptExtensionRaven.dll',
     'alchemy.ini',
     'animationProducer.exe',
     'sgOptimizer.exe'
-]
+)
 
 
 def check_alchemy_date(last_reset_date):
@@ -148,7 +148,7 @@ def get_model_stats(asset_type, settings_dict):
             settings_dict['MUA1_path'] = None
             settings_dict['MUA2_path'] = None
     # Make sure this is an asset that can have cel shading and give an error if not.
-    if ((asset_type in ['Conversation Portrait', 'Character Select Portrait', 'Power Icons', 'Comic Cover', 'Concept Art', 'Loading Screen']) and (has_cel == True)):
+    if ((asset_type in global_variables.ASSET_TYPES_2D) and (has_cel == True)):
         questions.print_error(f'Assets of type {asset_type} cannot use cel shading, but cel shading was detected.', system_exit = True)
     # Determine if this is an other model and update the name to remove the no cel descriptor for MUA.
     if asset_type == 'Other':

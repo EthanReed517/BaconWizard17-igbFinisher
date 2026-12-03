@@ -68,7 +68,7 @@ def folder_detection(textures_list, settings_dict, asset_type):
             # Anything to do with environment maps should be ignored for detection.
             for texture_dict in textures_list:
                 if not(texture_dict['Name'] == Path('sphereImage')):
-                    if not(texture_dict['Type'] in ['CubeNEG_X', 'CubePOS_X', 'CubeNEG_Y', 'CubePOS_Y', 'CubeNEG_Z', 'CubePOS_Z']):
+                    if not(texture_dict['Type'] in ('CubeNEG_X', 'CubePOS_X', 'CubeNEG_Y', 'CubePOS_Y', 'CubeNEG_Z', 'CubePOS_Z')):
                         detectable_textures_list.append(texture_dict)
             # Check if any textures were found.
             if detectable_textures_list == []:

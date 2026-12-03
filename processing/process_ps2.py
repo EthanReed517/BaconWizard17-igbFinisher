@@ -53,7 +53,7 @@ def check_ps2_scaling(settings_dict, asset_type, texture_info_dict, game):
     return scale_factor
 
 
-def process_ps2_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_ps2_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function processes PS2 assets.'''
     can_process = can_process_ps2(settings_dict, texture_info_dict, game)
     if can_process == True:

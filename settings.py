@@ -25,10 +25,10 @@ def read_confirm_settings_structure():
         questions.print_error(f'Failed to open settings.ini. Address the error and try again.', error_text = e, system_exit = True)
     # Set up the disctionary of sections and keys.
     section_key_dict = {
-        'CHARACTER': ['XML1_num', 'XML2_num', 'MUA1_num', 'MUA2_num', 'XML1_path', 'XML2_path', 'MUA1_path', 'MUA2_path'],
-        'ASSET': ['XML1_num_xx', 'XML2_num_XX', 'MUA1_num_XX', 'MUA2_num_XX', 'XML1_special_name', 'XML2_special_name', 'MUA1_special_name', 'MUA2_special_name'],
+        'CHARACTER': ('XML1_num', 'XML2_num', 'MUA1_num', 'MUA2_num', 'XML1_path', 'XML2_path', 'MUA1_path', 'MUA2_path'),
+        'ASSET': ('XML1_num_xx', 'XML2_num_XX', 'MUA1_num_XX', 'MUA2_num_XX', 'XML1_special_name', 'XML2_special_name', 'MUA1_special_name', 'MUA2_special_name'),
         'CONSOLES': global_variables.CONSOLES_LIST,
-        'SETTINGS': ['big_texture', 'secondary_skin', 'untextured_okay', 'generate_collision', 'igBlend_to_igAlpha_transparency', 'skip_subfolder', 'force_adv_tex_folders', 'advanced_texture_ini', 'forced_asset_type', 'forced_texture_type']
+        'SETTINGS': ('big_texture', 'secondary_skin', 'untextured_okay', 'generate_collision', 'igBlend_to_igAlpha_transparency', 'skip_subfolder', 'force_adv_tex_folders', 'advanced_texture_ini', 'forced_asset_type', 'forced_texture_type')
     }
     # Loop through the sections (the sections of the ini file are the keys of the dictionary, and the keys of the ini file make up a list that's the value of the dictionary).
     for section, key_list in section_key_dict.items():
@@ -166,7 +166,7 @@ def get_forced_texture_type(config):
         setting_value = questions.select(f'For consoles that support both texture types, what texture type should be forced?', ['DXT1', 'PNG8'])
     else:
         # The setting is either an asset type or not an allowed value.
-        if not(setting_value in ['DXT1', 'PNG8']):
+        if not(setting_value in ('DXT1', 'PNG8')):
             questions.print_error('The value for the forced texture type ("forced_texture_type" in settings.ini) is not a recognized value.', system_exit = True)
     return setting_value
 

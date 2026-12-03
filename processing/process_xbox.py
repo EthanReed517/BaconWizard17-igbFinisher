@@ -68,7 +68,7 @@ def check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, 
     return optimization_list, output_folder_list, scale_factor
 
 
-def process_xbox_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_xbox_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process Xbox and XML2 PC Assets.'''
     can_process, output_folder_list = can_process_xbox(game, settings_dict, texture_info_dict)
     if can_process == True:

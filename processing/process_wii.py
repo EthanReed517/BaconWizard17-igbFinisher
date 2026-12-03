@@ -43,7 +43,7 @@ def check_wii_scaling(settings_dict, asset_type, texture_info_dict, optimization
     return scale_factor, optimizations_list
 
 
-def process_wii_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_wii_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process Wii assets.'''
     can_process, output_folder_name = can_process_wii(settings_dict, texture_info_dict, game, output_file_name)
     if can_process == True:

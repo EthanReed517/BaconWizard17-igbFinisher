@@ -7,7 +7,9 @@ from configparser import ConfigParser
 from os import environ
 from pathlib import Path
 
+import global_variables
 import questions
+
 
 OPTIMIZATION_DICT = {
     'Alchemy 3.2': {
@@ -72,7 +74,7 @@ def write_optimization(optimization_list, **kwargs):
     # Open the optimization path to begin writing the file.
     with open(optimization_path, 'w') as file:
         # Write the opening lines.
-        for line in ['[OPTIMIZE]', f'optimizationCount = {len(optimization_list)}', 'hierarchyCheck = true']:
+        for line in ('[OPTIMIZE]', f'optimizationCount = {len(optimization_list)}', 'hierarchyCheck = true'):
             file.write(f'{line}\n')
         # Start a counter for the current optimization.
         optimization_count = 0
@@ -94,7 +96,7 @@ def write_optimization(optimization_list, **kwargs):
                     optimization_count += 1
                     file.write(f'[OPTIMIZATION{optimization_count}]\n')
                     scale_factor = kwargs.get('scale_to', 1.0)
-                    for line in ['name = igResizeImage', f'widthFactor = {scale_factor}', f'heightFactor = {scale_factor}', 'minHeight = 1', 'minWidth = 1', 'maxHeight = -1', 'maxWidth = -1', 'resizeMipmap = false', 'useNextPowerOfTwo = true', 'filterType = 6']:
+                    for line in ('name = igResizeImage', f'widthFactor = {scale_factor}', f'heightFactor = {scale_factor}', 'minHeight = 1', 'minWidth = 1', 'maxHeight = -1', 'maxWidth = -1', 'resizeMipmap = false', 'useNextPowerOfTwo = true', 'filterType = 6'):
                         # Write the line.
                         file.write(f'{line}\n')
                 elif optimization == 'igRavenSetupMUAMaterial':
@@ -117,7 +119,7 @@ def write_optimization(optimization_list, **kwargs):
                         optimization_count += 1
                         file.write(f'[OPTIMIZATION{optimization_count}]\n')
                         file.write('name = igRavenSetupMUAMaterial\n')
-                        for key in ['diffuseMapName', 'specularMap', 'reflectionMapRight', 'reflectionMapLeft', 'reflectionMapBack', 'reflectionMapFront', 'reflectionMapUp', 'reflectionMapDown', 'reflectance', 'reflectionMaskMap', 'emissiveMap', 'generateTangentBinormals']:
+                        for key in ('diffuseMapName', 'specularMap', 'reflectionMapRight', 'reflectionMapLeft', 'reflectionMapBack', 'reflectionMapFront', 'reflectionMapUp', 'reflectionMapDown', 'reflectance', 'reflectionMaskMap', 'emissiveMap', 'generateTangentBinormals'):
                             try:
                                 file.write(f'{key} = {config[f'OPTIMIZATION{i + 1}'][key]}\n')
                             except Exception as e:

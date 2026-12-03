@@ -50,7 +50,7 @@ def check_ps3_scaling(asset_type, game, alchemy_32_optimization_list, output_fol
     return alchemy_32_optimization_list, output_folder_list, scale_factor
 
 
-def process_steam_ps3_asset(asset_type, global_variables.TEMP_IGB_HEXED_PATH, output_file_name, settings_dict, texture_info_dict, game, has_cel):
+def process_steam_ps3_asset(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel):
     '''This function process MUA1 Steam/PS3 assets.'''
     can_process, output_folder_list = can_process_steam_ps3(settings_dict, texture_info_dict)
     if can_process == True:
