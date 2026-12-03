@@ -38,7 +38,7 @@ def check_360_scaling(asset_type, game, alchemy_32_optimization_list, output_fol
     '''This function checks if 360 assets need to be scaled.'''
     scale_factor = 1.0
     if not(output_folder_list == ['for MUA1 (PC)']):
-        if asset_type in global_variables.ASSET_TYPES_2D_BIG:
+        if asset_type in global_variables.AssetType2DBig:
             if max_texture_size > 2048:
                 scale_factor = 2048 / max_texture_size
                 alchemy_32_optimization_list.append('igResizeImage')

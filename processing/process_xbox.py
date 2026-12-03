@@ -56,7 +56,7 @@ def check_xbox_scaling(asset_type, game, optimization_list, output_folder_list, 
     '''This function checks if Xbox assets need to be scaled.'''
     scale_factor = 1.0
     if not(output_folder_list == ['for XML2 (PC)']):
-        if asset_type in global_variables.ASSET_TYPES_2D_BIG:
+        if asset_type in global_variables.AssetType2DBig:
             if max_texture_size > 1024:
                 scale_factor = 1024 / max_texture_size
                 optimization_list.append('igResizeImage')

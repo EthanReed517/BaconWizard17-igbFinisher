@@ -62,11 +62,11 @@ if __name__ == '__main__':
         alchemy.set_up_temp_file()
     # Begin processing for each game if it is in use.
     questions.print_important(f'Processing {args.input_file_path.name} . . .')
-    for game in global_variables.GAMES_LIST:
+    for game in global_variables.Game:
         if ((settings_dict[f'{game}_num'] is not None) and (settings_dict[f'{game}_path'] is not None)):
             questions.print_important(f'Processing for {game} . . .')
             # Set up the output file name. Anything that gets its full name from the special name uses the same function.
-            if asset_type in global_variables.ASSET_TYPES_NAMED_TEXTURES:
+            if asset_type in global_variables.AssetTypeNamedTextures:
                 output_file_name = processing.set_up_special_name(settings_dict, game, has_cel)
             else:
                 output_file_name = processing.set_up_file_name(settings_dict, game, has_cel, asset_type)

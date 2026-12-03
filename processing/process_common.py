@@ -32,9 +32,9 @@ def get_max_png8_size(asset_type, max_texture_size, settings_dict):
     elif settings_dict['forced_texture_type'] == 'PNG8':
         return 'PNG8'
     else:
-        if asset_type in global_variables.ASSET_TYPES_2D_PORTRAITS:
+        if asset_type in global_variables.AssetType2DPortraits:
             max_png8_size = 128
-        elif asset_type in global_variables.ASSET_TYPES_2D_BIG:
+        elif asset_type in global_variables.AssetType2DBig:
             max_png8_size = 0
         else:
             max_png8_size = 256
