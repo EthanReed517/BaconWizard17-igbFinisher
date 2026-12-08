@@ -3,11 +3,12 @@ This module is used for common operations in processing as well as to set up fil
 '''
 
 
+from datetime import datetime
 from os import environ
 from pathlib import Path
 
 import alchemy
-from arguments import args
+from arguments import args, application_path
 import global_variables
 
 
@@ -85,3 +86,20 @@ def set_up_special_name(settings_dict, game, has_cel):
         if not(output_file_name.endswith('.igb')):
             output_file_name += '.igb'
     return output_file_name
+
+
+def log_output(output_file_path):
+    '''This function adds information to the log file.'''
+    if args.logging:
+        textures_list = alchemy.get_texture_info(output_file_path)
+        geometry_list = alchemy.read_model_stats(output_file_path)
+        with open(application_path / 'output.log', 'a') as file:
+            file.write(f'{datetime.now().strftime('%Y-%m-%d-%H:%M:%S')}\n')
+            file.write(f'    {output_file_path}\n')
+            file.write('    Textures:\n')
+            for texture_dict in textures_list:
+                for key, value in texture_dict.items():
+                    file.write(f'        {key}: {value}\n')
+            file.write('    Geometry:\n')
+            for geometry in geometry_list:
+                file.write(f'        {geometry}\n')

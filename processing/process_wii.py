@@ -9,6 +9,7 @@ from pathlib import Path
 import alchemy
 import global_variables
 import optimizations
+import processing
 
 
 def can_process_wii(settings_dict, texture_info_dict, game, output_file_name):
@@ -59,3 +60,4 @@ def process_wii_asset(asset_type, output_file_name, settings_dict, texture_info_
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
         alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
+        processing.log_output(output_file_path)

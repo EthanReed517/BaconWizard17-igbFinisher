@@ -8,6 +8,7 @@ from os import remove
 import alchemy
 import global_variables
 import optimizations
+import processing
 
 
 def can_process_ps2(settings_dict, texture_info_dict, game):
@@ -77,5 +78,7 @@ def process_ps2_asset(asset_type, output_file_name, settings_dict, texture_info_
             optimizations.write_optimization(['igConvertGeometryAttr'])
             alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = f'for {game} (PS2)')
             remove(temp_file_hexed_32_path)
+            processing.log_output(output_file_path)
         else:
             alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = f'for {game} (PS2)')
+            processing.log_output(output_file_path)

@@ -65,6 +65,12 @@ def parse_arguments():
         type=_validate_folder,
         help=f'Path to a folder used for automatic output detection (defaults to {application_path}\\Output Path Detection).'
     )
+    parser.add_argument(
+        '-l',
+        '--logging',
+        action='store_true',
+        help='Log output information about processed files.'
+    )
     # -q and -d cannot be used together.
     verbosity_group = parser.add_mutually_exclusive_group()
     verbosity_group.add_argument(

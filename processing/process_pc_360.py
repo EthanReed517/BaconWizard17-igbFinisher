@@ -111,3 +111,4 @@ def process_pc_360_asset(asset_type, output_file_name, settings_dict, texture_in
                 optimizations.write_optimization(alchemy_5_optimization_list)
                 alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = output_folder_name)
             remove(temp_file_hexed_32_path)
+            processing.log_output(output_file_path)

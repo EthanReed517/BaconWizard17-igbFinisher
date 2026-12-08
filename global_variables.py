@@ -8,6 +8,9 @@ from os import environ
 from pathlib import Path
 
 
+from arguments import application_path
+
+
 APP_NAME = 'igbFinisher'
 APP_VERSION = '5.0.0'
 APP_AUTHOR = 'BaconWizard17'
@@ -20,6 +23,7 @@ TEMP_IGB_HEXED_PATH = TEMP_FOLDER / 'temph.igb'
 TEMP_TXT_PATH = TEMP_FOLDER / 'temp.txt'
 TEMP_OPT_PATH = TEMP_FOLDER / 'opt.ini'
 TEMP_OPT2_PATH = TEMP_FOLDER / 'opt2.ini'
+LOG_PATH = application_path / 'output.log'
 
 
 def merge_strenums(class_name: str, *sources: type[StrEnum] | tuple[str, str]) -> type[StrEnum]:

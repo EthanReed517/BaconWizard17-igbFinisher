@@ -9,6 +9,7 @@ from pathlib import Path
 import alchemy
 import global_variables
 import optimizations
+import processing
 
 
 def can_process_psp(settings_dict, texture_info_dict, game, has_cel, output_file_name):
@@ -96,3 +97,4 @@ def process_psp_asset(asset_type, output_file_name, settings_dict, texture_info_
         optimizations.write_optimization(alchemy_5_optimizations_list)
         alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = output_folder_name)
         remove(temp_file_hexed_32_path)
+        processing.log_output(output_file_path)

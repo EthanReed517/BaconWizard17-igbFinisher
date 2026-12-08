@@ -101,3 +101,4 @@ def process_xbox_asset(asset_type, output_file_name, settings_dict, texture_info
                 optimization_list.remove('igResizeImage')
             optimizations.write_optimization(optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
             alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)
+            processing.log_output(output_file_path)

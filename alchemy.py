@@ -124,11 +124,11 @@ def get_texture_info(file) -> list:
     return textures_list
 
 
-def get_model_stats(asset_type, settings_dict):
-    '''This function gets information about the model's geometry.'''
+def read_model_stats(file) -> list:
+    '''This function retrieves the geometry info via Alchemy.'''
     # Write the optimization and the command and call it.
     optimizations.write_optimization(['igStatisticsGeometry'])
-    cmd = f'"{SG_OPTIMIZER}" "{args.input_file_path}" "{global_variables.TEMP_FOLDER / 'model_out.igb'}" "{global_variables.TEMP_OPT_PATH}"'
+    cmd = f'"{SG_OPTIMIZER}" "{file}" "{global_variables.TEMP_FOLDER / 'model_out.igb'}" "{global_variables.TEMP_OPT_PATH}"'
     output = popen(cmd).read()
     # Initialize a list to store the geometry information.
     geometry_list = []
@@ -136,6 +136,12 @@ def get_model_stats(asset_type, settings_dict):
     for geometry in output.split('\n'):
         if geometry.find('igGeometryAttr') > 0:
             geometry_list.append((geometry.split('^|'))[0].rstrip())
+    return geometry_list
+
+
+def get_model_stats(asset_type, settings_dict):
+    '''This function gets information about the model's geometry.'''
+    geometry_list = read_model_stats(args.input_file_path)
     # Initialize a variable to check for cel shading (assume none).
     has_cel = False
     # Loop through the geometry entries to check for cel shading.

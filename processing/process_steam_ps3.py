@@ -97,3 +97,4 @@ def process_steam_ps3_asset(asset_type, output_file_name, settings_dict, texture
                 optimizations.write_optimization(alchemy_5_optimization_list)
                 alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path)
             remove(temp_file_hexed_32_path)
+            processing.log_output(output_file_path)
