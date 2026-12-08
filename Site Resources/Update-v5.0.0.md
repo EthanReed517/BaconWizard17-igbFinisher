@@ -1,7 +1,10 @@
 - Process flow:
   - The existing command-line exe is now called `igbFinisher-cmd.exe` (136cb11).
-  - Added 3 new optional arguments: `-f / --output-path-detection-folder`, which is used to specify a folder location where .xml path detection files can be found; `-q / --quiet-mode`, which suppresses outputs (to properly communicate with the UI); and `-d / --debug-mode`, which is used to help test for errors (a436aa1).
-    - Call `igbFinisher-cmd.exe -h` for more information.
+  - Added 4 new optional arguments (a436aa1, 5daf2d1). Call `igbFinisher-cmd.exe -h` for more information.
+    - `-f / --output-path-detection-folder`, which is used to specify a folder location where .xml path detection files can be found.
+    - `-l / --logging`, which writes a log of output files.
+    - `-q / --quiet-mode`, which suppresses outputs (to properly communicate with the UI).
+    - `-d / --debug-mode`, which is used to help test for errors.
 - New features:
   - The program now verifies that the file is an Alchemy 2.5 file (f5c0544).
   - For consoles that support both PNG8 and DXT1 textures, added a setting to force one or the the other (3bc18d8).
@@ -11,7 +14,7 @@
   - Added an option for an installer (028695a).
 - Under the hood code improvements:
   - Improved formatting to follow PEP 8 requirements (a75716c).
-  - Global variables are now referenced in a separate module (3cca5f8), and more variables are global variables (188210a, d47af59).
+  - Global variables are now referenced in a separate module (3cca5f8), with many of them stored as StrEnum classes (4713ad5), and more variables are global variables (188210a, d47af59).
   - Arguments are now collected in their own module, validated using standard methods, and imported as a class into other modules where they are needed (1236297, 5dfb430).
   - Improved the build script (e78469a, c6c0b1b). The build script now also writes release materials automatically (b2a8a7f).
-- Other misc. improvements (a256dc1).
+- Other misc. improvements (a256dc1, 808efcb).
