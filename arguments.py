@@ -21,6 +21,7 @@ def _validate_input_path(value):
         raise argparse.ArgumentTypeError(f'The input file ({path}) is not a .igb file.')
     return path
 
+
 def _validate_settings_path(value):
     '''This function validates the settings file path.'''
     path = Path(value).resolve()
@@ -30,12 +31,14 @@ def _validate_settings_path(value):
         raise argparse.ArgumentTypeError(f'The input settings file ({path}) is not a .ini file.')
     return path
 
+
 def _validate_folder(value):
     '''This function validates the output path detection folder path.'''
     path = Path(value).resolve()
     if not path.is_dir():
         raise argparse.ArgumentTypeError(f'The input value for the output path detection folder ({path}) does not exist.')
     return path
+
 
 def parse_arguments():
     '''This function parses the arguments.'''

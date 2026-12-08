@@ -23,7 +23,7 @@ TEMP_OPT2_PATH = TEMP_FOLDER / 'opt2.ini'
 
 
 def merge_strenums(class_name: str, *sources: type[StrEnum] | tuple[str, str]) -> type[StrEnum]:
-    """Combines multiple StrEnums and/or (NAME, 'value') pairs into a new StrEnum."""
+    '''Combines multiple StrEnums and/or (NAME, 'value') pairs into a new StrEnum.'''
     members: dict[str, str] = {}
     for source in sources:
         if isinstance(source, type) and issubclass(source, StrEnum):
