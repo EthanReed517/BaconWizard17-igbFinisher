@@ -27,7 +27,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(911, 504)
+        MainWindow.resize(982, 522)
         icon = QIcon()
         icon.addFile(u":/icons/logo.ico", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         MainWindow.setWindowIcon(icon)
@@ -106,20 +106,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_3 = QHBoxLayout(self.frame_7)
         self.horizontalLayout_3.setObjectName(u"horizontalLayout_3")
         self.horizontalLayout_3.setContentsMargins(-1, 4, -1, 4)
-        self.label_4 = QLabel(self.frame_7)
-        self.label_4.setObjectName(u"label_4")
+        self.checkBox_xml1_num = QCheckBox(self.frame_7)
+        self.checkBox_xml1_num.setObjectName(u"checkBox_xml1_num")
 
-        self.horizontalLayout_3.addWidget(self.label_4)
-
-        self.radioButton_xml1_num_none = QRadioButton(self.frame_7)
-        self.radioButton_xml1_num_none.setObjectName(u"radioButton_xml1_num_none")
-
-        self.horizontalLayout_3.addWidget(self.radioButton_xml1_num_none)
-
-        self.radioButton_xml1_num = QRadioButton(self.frame_7)
-        self.radioButton_xml1_num.setObjectName(u"radioButton_xml1_num")
-
-        self.horizontalLayout_3.addWidget(self.radioButton_xml1_num)
+        self.horizontalLayout_3.addWidget(self.checkBox_xml1_num)
 
         self.lineEdit_xml1_num = QLineEdit(self.frame_7)
         self.lineEdit_xml1_num.setObjectName(u"lineEdit_xml1_num")
@@ -141,20 +131,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_4 = QHBoxLayout(self.frame_10)
         self.horizontalLayout_4.setObjectName(u"horizontalLayout_4")
         self.horizontalLayout_4.setContentsMargins(-1, 4, -1, 4)
-        self.label_5 = QLabel(self.frame_10)
-        self.label_5.setObjectName(u"label_5")
+        self.checkBox_xml2_num = QCheckBox(self.frame_10)
+        self.checkBox_xml2_num.setObjectName(u"checkBox_xml2_num")
 
-        self.horizontalLayout_4.addWidget(self.label_5)
-
-        self.radioButton_xml2_num_none = QRadioButton(self.frame_10)
-        self.radioButton_xml2_num_none.setObjectName(u"radioButton_xml2_num_none")
-
-        self.horizontalLayout_4.addWidget(self.radioButton_xml2_num_none)
-
-        self.radioButton_xml2_num = QRadioButton(self.frame_10)
-        self.radioButton_xml2_num.setObjectName(u"radioButton_xml2_num")
-
-        self.horizontalLayout_4.addWidget(self.radioButton_xml2_num)
+        self.horizontalLayout_4.addWidget(self.checkBox_xml2_num)
 
         self.lineEdit_xml2_num = QLineEdit(self.frame_10)
         self.lineEdit_xml2_num.setObjectName(u"lineEdit_xml2_num")
@@ -176,20 +156,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_5 = QHBoxLayout(self.frame_9)
         self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
         self.horizontalLayout_5.setContentsMargins(-1, 4, -1, 4)
-        self.label_6 = QLabel(self.frame_9)
-        self.label_6.setObjectName(u"label_6")
+        self.checkBox_mua1_num = QCheckBox(self.frame_9)
+        self.checkBox_mua1_num.setObjectName(u"checkBox_mua1_num")
 
-        self.horizontalLayout_5.addWidget(self.label_6)
-
-        self.radioButton_mua1_num_none = QRadioButton(self.frame_9)
-        self.radioButton_mua1_num_none.setObjectName(u"radioButton_mua1_num_none")
-
-        self.horizontalLayout_5.addWidget(self.radioButton_mua1_num_none)
-
-        self.radioButton_mua1_num = QRadioButton(self.frame_9)
-        self.radioButton_mua1_num.setObjectName(u"radioButton_mua1_num")
-
-        self.horizontalLayout_5.addWidget(self.radioButton_mua1_num)
+        self.horizontalLayout_5.addWidget(self.checkBox_mua1_num)
 
         self.lineEdit_mua1_num = QLineEdit(self.frame_9)
         self.lineEdit_mua1_num.setObjectName(u"lineEdit_mua1_num")
@@ -211,20 +181,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_6 = QHBoxLayout(self.frame_8)
         self.horizontalLayout_6.setObjectName(u"horizontalLayout_6")
         self.horizontalLayout_6.setContentsMargins(-1, 4, -1, 4)
-        self.label_7 = QLabel(self.frame_8)
-        self.label_7.setObjectName(u"label_7")
+        self.checkBox_mua2_num = QCheckBox(self.frame_8)
+        self.checkBox_mua2_num.setObjectName(u"checkBox_mua2_num")
 
-        self.horizontalLayout_6.addWidget(self.label_7)
-
-        self.radioButton_mua2_num_none = QRadioButton(self.frame_8)
-        self.radioButton_mua2_num_none.setObjectName(u"radioButton_mua2_num_none")
-
-        self.horizontalLayout_6.addWidget(self.radioButton_mua2_num_none)
-
-        self.radioButton_mua2_num = QRadioButton(self.frame_8)
-        self.radioButton_mua2_num.setObjectName(u"radioButton_mua2_num")
-
-        self.horizontalLayout_6.addWidget(self.radioButton_mua2_num)
+        self.horizontalLayout_6.addWidget(self.checkBox_mua2_num)
 
         self.lineEdit_mua2_num = QLineEdit(self.frame_8)
         self.lineEdit_mua2_num.setObjectName(u"lineEdit_mua2_num")
@@ -287,15 +247,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_8 = QHBoxLayout(self.frame_14)
         self.horizontalLayout_8.setObjectName(u"horizontalLayout_8")
         self.horizontalLayout_8.setContentsMargins(-1, 4, -1, 4)
-        self.label_10 = QLabel(self.frame_14)
-        self.label_10.setObjectName(u"label_10")
+        self.checkBox_xml1_path = QCheckBox(self.frame_14)
+        self.checkBox_xml1_path.setObjectName(u"checkBox_xml1_path")
 
-        self.horizontalLayout_8.addWidget(self.label_10)
-
-        self.radioButton_xml1_path_none = QRadioButton(self.frame_14)
-        self.radioButton_xml1_path_none.setObjectName(u"radioButton_xml1_path_none")
-
-        self.horizontalLayout_8.addWidget(self.radioButton_xml1_path_none)
+        self.horizontalLayout_8.addWidget(self.checkBox_xml1_path)
 
         self.radioButton_xml1_path_detect = QRadioButton(self.frame_14)
         self.radioButton_xml1_path_detect.setObjectName(u"radioButton_xml1_path_detect")
@@ -332,15 +287,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_9 = QHBoxLayout(self.frame_13)
         self.horizontalLayout_9.setObjectName(u"horizontalLayout_9")
         self.horizontalLayout_9.setContentsMargins(-1, 4, -1, 4)
-        self.label_11 = QLabel(self.frame_13)
-        self.label_11.setObjectName(u"label_11")
+        self.checkBox_xml2_path = QCheckBox(self.frame_13)
+        self.checkBox_xml2_path.setObjectName(u"checkBox_xml2_path")
 
-        self.horizontalLayout_9.addWidget(self.label_11)
-
-        self.radioButton_xml2_path_none = QRadioButton(self.frame_13)
-        self.radioButton_xml2_path_none.setObjectName(u"radioButton_xml2_path_none")
-
-        self.horizontalLayout_9.addWidget(self.radioButton_xml2_path_none)
+        self.horizontalLayout_9.addWidget(self.checkBox_xml2_path)
 
         self.radioButton_xml2_path_detect = QRadioButton(self.frame_13)
         self.radioButton_xml2_path_detect.setObjectName(u"radioButton_xml2_path_detect")
@@ -375,15 +325,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_10 = QHBoxLayout(self.frame_12)
         self.horizontalLayout_10.setObjectName(u"horizontalLayout_10")
         self.horizontalLayout_10.setContentsMargins(-1, 4, -1, 4)
-        self.label_12 = QLabel(self.frame_12)
-        self.label_12.setObjectName(u"label_12")
+        self.checkBox_mua1_path = QCheckBox(self.frame_12)
+        self.checkBox_mua1_path.setObjectName(u"checkBox_mua1_path")
 
-        self.horizontalLayout_10.addWidget(self.label_12)
-
-        self.radioButton_mua1_path_none = QRadioButton(self.frame_12)
-        self.radioButton_mua1_path_none.setObjectName(u"radioButton_mua1_path_none")
-
-        self.horizontalLayout_10.addWidget(self.radioButton_mua1_path_none)
+        self.horizontalLayout_10.addWidget(self.checkBox_mua1_path)
 
         self.radioButton_mua1_path_detect = QRadioButton(self.frame_12)
         self.radioButton_mua1_path_detect.setObjectName(u"radioButton_mua1_path_detect")
@@ -418,15 +363,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_11 = QHBoxLayout(self.frame_11)
         self.horizontalLayout_11.setObjectName(u"horizontalLayout_11")
         self.horizontalLayout_11.setContentsMargins(-1, 4, -1, 4)
-        self.label_13 = QLabel(self.frame_11)
-        self.label_13.setObjectName(u"label_13")
+        self.checkBox_mua2_path = QCheckBox(self.frame_11)
+        self.checkBox_mua2_path.setObjectName(u"checkBox_mua2_path")
 
-        self.horizontalLayout_11.addWidget(self.label_13)
-
-        self.radioButton_mua2_path_none = QRadioButton(self.frame_11)
-        self.radioButton_mua2_path_none.setObjectName(u"radioButton_mua2_path_none")
-
-        self.horizontalLayout_11.addWidget(self.radioButton_mua2_path_none)
+        self.horizontalLayout_11.addWidget(self.checkBox_mua2_path)
 
         self.radioButton_mua2_path_detect = QRadioButton(self.frame_11)
         self.radioButton_mua2_path_detect.setObjectName(u"radioButton_mua2_path_detect")
@@ -513,20 +453,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_21 = QHBoxLayout(self.frame_23)
         self.horizontalLayout_21.setObjectName(u"horizontalLayout_21")
         self.horizontalLayout_21.setContentsMargins(-1, 4, -1, 4)
-        self.label_29 = QLabel(self.frame_23)
-        self.label_29.setObjectName(u"label_29")
+        self.checkBox_29 = QCheckBox(self.frame_23)
+        self.checkBox_29.setObjectName(u"checkBox_29")
 
-        self.horizontalLayout_21.addWidget(self.label_29)
-
-        self.radioButton_35 = QRadioButton(self.frame_23)
-        self.radioButton_35.setObjectName(u"radioButton_35")
-
-        self.horizontalLayout_21.addWidget(self.radioButton_35)
-
-        self.radioButton_36 = QRadioButton(self.frame_23)
-        self.radioButton_36.setObjectName(u"radioButton_36")
-
-        self.horizontalLayout_21.addWidget(self.radioButton_36)
+        self.horizontalLayout_21.addWidget(self.checkBox_29)
 
         self.lineEdit_14 = QLineEdit(self.frame_23)
         self.lineEdit_14.setObjectName(u"lineEdit_14")
@@ -544,20 +474,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_22 = QHBoxLayout(self.frame_24)
         self.horizontalLayout_22.setObjectName(u"horizontalLayout_22")
         self.horizontalLayout_22.setContentsMargins(-1, 4, -1, 4)
-        self.label_30 = QLabel(self.frame_24)
-        self.label_30.setObjectName(u"label_30")
+        self.checkBox_30 = QCheckBox(self.frame_24)
+        self.checkBox_30.setObjectName(u"checkBox_30")
 
-        self.horizontalLayout_22.addWidget(self.label_30)
-
-        self.radioButton_37 = QRadioButton(self.frame_24)
-        self.radioButton_37.setObjectName(u"radioButton_37")
-
-        self.horizontalLayout_22.addWidget(self.radioButton_37)
-
-        self.radioButton_38 = QRadioButton(self.frame_24)
-        self.radioButton_38.setObjectName(u"radioButton_38")
-
-        self.horizontalLayout_22.addWidget(self.radioButton_38)
+        self.horizontalLayout_22.addWidget(self.checkBox_30)
 
         self.lineEdit_15 = QLineEdit(self.frame_24)
         self.lineEdit_15.setObjectName(u"lineEdit_15")
@@ -575,20 +495,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_23 = QHBoxLayout(self.frame_25)
         self.horizontalLayout_23.setObjectName(u"horizontalLayout_23")
         self.horizontalLayout_23.setContentsMargins(-1, 4, -1, 4)
-        self.label_31 = QLabel(self.frame_25)
-        self.label_31.setObjectName(u"label_31")
+        self.checkBox_31 = QCheckBox(self.frame_25)
+        self.checkBox_31.setObjectName(u"checkBox_31")
 
-        self.horizontalLayout_23.addWidget(self.label_31)
-
-        self.radioButton_39 = QRadioButton(self.frame_25)
-        self.radioButton_39.setObjectName(u"radioButton_39")
-
-        self.horizontalLayout_23.addWidget(self.radioButton_39)
-
-        self.radioButton_40 = QRadioButton(self.frame_25)
-        self.radioButton_40.setObjectName(u"radioButton_40")
-
-        self.horizontalLayout_23.addWidget(self.radioButton_40)
+        self.horizontalLayout_23.addWidget(self.checkBox_31)
 
         self.lineEdit_16 = QLineEdit(self.frame_25)
         self.lineEdit_16.setObjectName(u"lineEdit_16")
@@ -606,20 +516,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_24 = QHBoxLayout(self.frame_26)
         self.horizontalLayout_24.setObjectName(u"horizontalLayout_24")
         self.horizontalLayout_24.setContentsMargins(-1, 4, -1, 4)
-        self.label_32 = QLabel(self.frame_26)
-        self.label_32.setObjectName(u"label_32")
+        self.checkBox_32 = QCheckBox(self.frame_26)
+        self.checkBox_32.setObjectName(u"checkBox_32")
 
-        self.horizontalLayout_24.addWidget(self.label_32)
-
-        self.radioButton_41 = QRadioButton(self.frame_26)
-        self.radioButton_41.setObjectName(u"radioButton_41")
-
-        self.horizontalLayout_24.addWidget(self.radioButton_41)
-
-        self.radioButton_42 = QRadioButton(self.frame_26)
-        self.radioButton_42.setObjectName(u"radioButton_42")
-
-        self.horizontalLayout_24.addWidget(self.radioButton_42)
+        self.horizontalLayout_24.addWidget(self.checkBox_32)
 
         self.lineEdit_17 = QLineEdit(self.frame_26)
         self.lineEdit_17.setObjectName(u"lineEdit_17")
@@ -673,25 +573,27 @@ class Ui_MainWindow(object):
         self.verticalLayout_10.setContentsMargins(9, 4, 9, 4)
         self.checkBox_10 = QCheckBox(self.frame_28)
         self.checkBox_10.setObjectName(u"checkBox_10")
-        self.checkBox_10.setChecked(True)
+        self.checkBox_10.setEnabled(True)
+        self.checkBox_10.setChecked(False)
 
         self.verticalLayout_10.addWidget(self.checkBox_10)
 
         self.checkBox_11 = QCheckBox(self.frame_28)
         self.checkBox_11.setObjectName(u"checkBox_11")
-        self.checkBox_11.setChecked(True)
+        self.checkBox_11.setEnabled(True)
+        self.checkBox_11.setChecked(False)
 
         self.verticalLayout_10.addWidget(self.checkBox_11)
 
         self.checkBox_12 = QCheckBox(self.frame_28)
         self.checkBox_12.setObjectName(u"checkBox_12")
-        self.checkBox_12.setChecked(True)
+        self.checkBox_12.setChecked(False)
 
         self.verticalLayout_10.addWidget(self.checkBox_12)
 
         self.checkBox_13 = QCheckBox(self.frame_28)
         self.checkBox_13.setObjectName(u"checkBox_13")
-        self.checkBox_13.setChecked(True)
+        self.checkBox_13.setChecked(False)
 
         self.verticalLayout_10.addWidget(self.checkBox_13)
 
@@ -745,55 +647,55 @@ class Ui_MainWindow(object):
         self.verticalLayout_7.setContentsMargins(-1, 4, -1, 4)
         self.checkBox = QCheckBox(self.frame_16)
         self.checkBox.setObjectName(u"checkBox")
-        self.checkBox.setChecked(True)
+        self.checkBox.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox)
 
         self.checkBox_2 = QCheckBox(self.frame_16)
         self.checkBox_2.setObjectName(u"checkBox_2")
-        self.checkBox_2.setChecked(True)
+        self.checkBox_2.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_2)
 
         self.checkBox_3 = QCheckBox(self.frame_16)
         self.checkBox_3.setObjectName(u"checkBox_3")
-        self.checkBox_3.setChecked(True)
+        self.checkBox_3.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_3)
 
         self.checkBox_4 = QCheckBox(self.frame_16)
         self.checkBox_4.setObjectName(u"checkBox_4")
-        self.checkBox_4.setChecked(True)
+        self.checkBox_4.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_4)
 
         self.checkBox_6 = QCheckBox(self.frame_16)
         self.checkBox_6.setObjectName(u"checkBox_6")
-        self.checkBox_6.setChecked(True)
+        self.checkBox_6.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_6)
 
         self.checkBox_5 = QCheckBox(self.frame_16)
         self.checkBox_5.setObjectName(u"checkBox_5")
-        self.checkBox_5.setChecked(True)
+        self.checkBox_5.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_5)
 
         self.checkBox_7 = QCheckBox(self.frame_16)
         self.checkBox_7.setObjectName(u"checkBox_7")
-        self.checkBox_7.setChecked(True)
+        self.checkBox_7.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_7)
 
         self.checkBox_8 = QCheckBox(self.frame_16)
         self.checkBox_8.setObjectName(u"checkBox_8")
-        self.checkBox_8.setChecked(True)
+        self.checkBox_8.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_8)
 
         self.checkBox_9 = QCheckBox(self.frame_16)
         self.checkBox_9.setObjectName(u"checkBox_9")
-        self.checkBox_9.setChecked(True)
+        self.checkBox_9.setChecked(False)
 
         self.verticalLayout_7.addWidget(self.checkBox_9)
 
@@ -993,6 +895,13 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_12.addWidget(self.frame_32)
 
+        self.line_2 = QFrame(self.frame_19)
+        self.line_2.setObjectName(u"line_2")
+        self.line_2.setFrameShape(QFrame.Shape.HLine)
+        self.line_2.setFrameShadow(QFrame.Shadow.Sunken)
+
+        self.verticalLayout_12.addWidget(self.line_2)
+
         self.frame_34 = QFrame(self.frame_19)
         self.frame_34.setObjectName(u"frame_34")
         self.frame_34.setFrameShape(QFrame.Shape.NoFrame)
@@ -1026,13 +935,6 @@ class Ui_MainWindow(object):
 
         self.verticalLayout_12.addWidget(self.frame_34)
 
-        self.line_2 = QFrame(self.frame_19)
-        self.line_2.setObjectName(u"line_2")
-        self.line_2.setFrameShape(QFrame.Shape.HLine)
-        self.line_2.setFrameShadow(QFrame.Shadow.Sunken)
-
-        self.verticalLayout_12.addWidget(self.line_2)
-
         self.frame_33 = QFrame(self.frame_19)
         self.frame_33.setObjectName(u"frame_33")
         self.frame_33.setFrameShape(QFrame.Shape.NoFrame)
@@ -1040,14 +942,12 @@ class Ui_MainWindow(object):
         self.horizontalLayout_26 = QHBoxLayout(self.frame_33)
         self.horizontalLayout_26.setObjectName(u"horizontalLayout_26")
         self.horizontalLayout_26.setContentsMargins(0, 0, 0, 0)
-        self.label_26 = QLabel(self.frame_33)
-        self.label_26.setObjectName(u"label_26")
+        self.checkBox_35 = QCheckBox(self.frame_33)
+        self.checkBox_35.setObjectName(u"checkBox_35")
 
-        self.horizontalLayout_26.addWidget(self.label_26)
+        self.horizontalLayout_26.addWidget(self.checkBox_35)
 
         self.comboBox = QComboBox(self.frame_33)
-        self.comboBox.addItem("")
-        self.comboBox.addItem("")
         self.comboBox.addItem("")
         self.comboBox.setObjectName(u"comboBox")
         self.comboBox.setEditable(True)
@@ -1075,10 +975,10 @@ class Ui_MainWindow(object):
         self.horizontalLayout_27 = QHBoxLayout(self.frame_35)
         self.horizontalLayout_27.setObjectName(u"horizontalLayout_27")
         self.horizontalLayout_27.setContentsMargins(0, 0, 0, 0)
-        self.label_36 = QLabel(self.frame_35)
-        self.label_36.setObjectName(u"label_36")
+        self.checkBox_33 = QCheckBox(self.frame_35)
+        self.checkBox_33.setObjectName(u"checkBox_33")
 
-        self.horizontalLayout_27.addWidget(self.label_36)
+        self.horizontalLayout_27.addWidget(self.checkBox_33)
 
         self.comboBox_forced_assets = QComboBox(self.frame_35)
         self.comboBox_forced_assets.addItem("")
@@ -1104,6 +1004,37 @@ class Ui_MainWindow(object):
 
 
         self.verticalLayout_12.addWidget(self.frame_35)
+
+        self.frame_38 = QFrame(self.frame_19)
+        self.frame_38.setObjectName(u"frame_38")
+        self.frame_38.setFrameShape(QFrame.Shape.NoFrame)
+        self.frame_38.setFrameShadow(QFrame.Shadow.Raised)
+        self.horizontalLayout_29 = QHBoxLayout(self.frame_38)
+        self.horizontalLayout_29.setObjectName(u"horizontalLayout_29")
+        self.horizontalLayout_29.setContentsMargins(0, 0, 0, 0)
+        self.checkBox_34 = QCheckBox(self.frame_38)
+        self.checkBox_34.setObjectName(u"checkBox_34")
+
+        self.horizontalLayout_29.addWidget(self.checkBox_34)
+
+        self.comboBox_2 = QComboBox(self.frame_38)
+        self.comboBox_2.addItem("")
+        self.comboBox_2.addItem("")
+        self.comboBox_2.setObjectName(u"comboBox_2")
+
+        self.horizontalLayout_29.addWidget(self.comboBox_2)
+
+        self.label_4 = QLabel(self.frame_38)
+        self.label_4.setObjectName(u"label_4")
+
+        self.horizontalLayout_29.addWidget(self.label_4)
+
+        self.horizontalSpacer_19 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayout_29.addItem(self.horizontalSpacer_19)
+
+
+        self.verticalLayout_12.addWidget(self.frame_38)
 
 
         self.verticalLayout_8.addWidget(self.frame_19)
@@ -1182,7 +1113,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 911, 33))
+        self.menubar.setGeometry(QRect(0, 0, 982, 33))
         self.menuFile = QMenu(self.menubar)
         self.menuFile.setObjectName(u"menuFile")
         self.menuHelp = QMenu(self.menubar)
@@ -1191,34 +1122,22 @@ class Ui_MainWindow(object):
         self.statusbar = QStatusBar(MainWindow)
         self.statusbar.setObjectName(u"statusbar")
         MainWindow.setStatusBar(self.statusbar)
-        QWidget.setTabOrder(self.tabWidget, self.radioButton_xml1_num_none)
-        QWidget.setTabOrder(self.radioButton_xml1_num_none, self.radioButton_xml1_num)
-        QWidget.setTabOrder(self.radioButton_xml1_num, self.lineEdit_xml1_num)
-        QWidget.setTabOrder(self.lineEdit_xml1_num, self.radioButton_xml2_num_none)
-        QWidget.setTabOrder(self.radioButton_xml2_num_none, self.radioButton_xml2_num)
-        QWidget.setTabOrder(self.radioButton_xml2_num, self.lineEdit_xml2_num)
-        QWidget.setTabOrder(self.lineEdit_xml2_num, self.radioButton_mua1_num_none)
-        QWidget.setTabOrder(self.radioButton_mua1_num_none, self.radioButton_mua1_num)
-        QWidget.setTabOrder(self.radioButton_mua1_num, self.lineEdit_mua1_num)
-        QWidget.setTabOrder(self.lineEdit_mua1_num, self.radioButton_mua2_num_none)
-        QWidget.setTabOrder(self.radioButton_mua2_num_none, self.radioButton_mua2_num)
-        QWidget.setTabOrder(self.radioButton_mua2_num, self.lineEdit_mua2_num)
-        QWidget.setTabOrder(self.lineEdit_mua2_num, self.radioButton_xml1_path_none)
-        QWidget.setTabOrder(self.radioButton_xml1_path_none, self.radioButton_xml1_path_detect)
+        QWidget.setTabOrder(self.tabWidget, self.lineEdit_xml1_num)
+        QWidget.setTabOrder(self.lineEdit_xml1_num, self.lineEdit_xml2_num)
+        QWidget.setTabOrder(self.lineEdit_xml2_num, self.lineEdit_mua1_num)
+        QWidget.setTabOrder(self.lineEdit_mua1_num, self.lineEdit_mua2_num)
+        QWidget.setTabOrder(self.lineEdit_mua2_num, self.radioButton_xml1_path_detect)
         QWidget.setTabOrder(self.radioButton_xml1_path_detect, self.radioButton_xml1_path)
         QWidget.setTabOrder(self.radioButton_xml1_path, self.lineEdit_xml1_path)
-        QWidget.setTabOrder(self.lineEdit_xml1_path, self.radioButton_xml2_path_none)
-        QWidget.setTabOrder(self.radioButton_xml2_path_none, self.radioButton_xml2_path_detect)
+        QWidget.setTabOrder(self.lineEdit_xml1_path, self.radioButton_xml2_path_detect)
         QWidget.setTabOrder(self.radioButton_xml2_path_detect, self.radioButton_xml2_path)
         QWidget.setTabOrder(self.radioButton_xml2_path, self.lineEdit_xml2_path)
         QWidget.setTabOrder(self.lineEdit_xml2_path, self.toolButton_xml2_path)
-        QWidget.setTabOrder(self.toolButton_xml2_path, self.radioButton_mua1_path_none)
-        QWidget.setTabOrder(self.radioButton_mua1_path_none, self.radioButton_mua1_path_detect)
+        QWidget.setTabOrder(self.toolButton_xml2_path, self.radioButton_mua1_path_detect)
         QWidget.setTabOrder(self.radioButton_mua1_path_detect, self.radioButton_mua1_path)
         QWidget.setTabOrder(self.radioButton_mua1_path, self.lineEdit_mua1_path)
         QWidget.setTabOrder(self.lineEdit_mua1_path, self.toolButton_mua1_path)
-        QWidget.setTabOrder(self.toolButton_mua1_path, self.radioButton_mua2_path_none)
-        QWidget.setTabOrder(self.radioButton_mua2_path_none, self.radioButton_mua2_path_detect)
+        QWidget.setTabOrder(self.toolButton_mua1_path, self.radioButton_mua2_path_detect)
         QWidget.setTabOrder(self.radioButton_mua2_path_detect, self.radioButton_mua2_path)
         QWidget.setTabOrder(self.radioButton_mua2_path, self.lineEdit_mua2_path)
         QWidget.setTabOrder(self.lineEdit_mua2_path, self.toolButton_mua2_path)
@@ -1253,41 +1172,29 @@ class Ui_MainWindow(object):
         self.label_3.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#skin-numbers\">\n"
 "<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
 "</a>", None))
-        self.label_4.setText(QCoreApplication.translate("MainWindow", u"XML1:", None))
-        self.radioButton_xml1_num_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_xml1_num.setText(QCoreApplication.translate("MainWindow", u"Number:", None))
+        self.checkBox_xml1_num.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.lineEdit_xml1_num.setText("")
-        self.label_5.setText(QCoreApplication.translate("MainWindow", u"XML2:", None))
-        self.radioButton_xml2_num_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_xml2_num.setText(QCoreApplication.translate("MainWindow", u"Number:", None))
-        self.label_6.setText(QCoreApplication.translate("MainWindow", u"MUA1:", None))
-        self.radioButton_mua1_num_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_mua1_num.setText(QCoreApplication.translate("MainWindow", u"Number:", None))
-        self.label_7.setText(QCoreApplication.translate("MainWindow", u"MUA2:", None))
-        self.radioButton_mua2_num_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_mua2_num.setText(QCoreApplication.translate("MainWindow", u"Number:", None))
+        self.checkBox_xml2_num.setText(QCoreApplication.translate("MainWindow", u"XML2", None))
+        self.checkBox_mua1_num.setText(QCoreApplication.translate("MainWindow", u"MUA1", None))
+        self.checkBox_mua2_num.setText(QCoreApplication.translate("MainWindow", u"MUA2", None))
         self.label_8.setText(QCoreApplication.translate("MainWindow", u"Output Folder Paths:", None))
 #if QT_CONFIG(tooltip)
         self.label_9.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter the output folder for each game. If &quot;Detect&quot; is selected, output folder detection will be used. If &quot;None&quot; is selected, the game will be skipped.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.label_9.setText("")
-        self.label_10.setText(QCoreApplication.translate("MainWindow", u"XML1:", None))
-        self.radioButton_xml1_path_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
+        self.checkBox_xml1_path.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.radioButton_xml1_path_detect.setText(QCoreApplication.translate("MainWindow", u"Detect", None))
         self.radioButton_xml1_path.setText(QCoreApplication.translate("MainWindow", u"Path:", None))
         self.toolButton_xml1_path.setText(QCoreApplication.translate("MainWindow", u"...", None))
-        self.label_11.setText(QCoreApplication.translate("MainWindow", u"XML2:", None))
-        self.radioButton_xml2_path_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
+        self.checkBox_xml2_path.setText(QCoreApplication.translate("MainWindow", u"XML2", None))
         self.radioButton_xml2_path_detect.setText(QCoreApplication.translate("MainWindow", u"Detect", None))
         self.radioButton_xml2_path.setText(QCoreApplication.translate("MainWindow", u"Path:", None))
         self.toolButton_xml2_path.setText(QCoreApplication.translate("MainWindow", u"...", None))
-        self.label_12.setText(QCoreApplication.translate("MainWindow", u"MUA1:", None))
-        self.radioButton_mua1_path_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
+        self.checkBox_mua1_path.setText(QCoreApplication.translate("MainWindow", u"MUA1", None))
         self.radioButton_mua1_path_detect.setText(QCoreApplication.translate("MainWindow", u"Detect", None))
         self.radioButton_mua1_path.setText(QCoreApplication.translate("MainWindow", u"Path:", None))
         self.toolButton_mua1_path.setText(QCoreApplication.translate("MainWindow", u"...", None))
-        self.label_13.setText(QCoreApplication.translate("MainWindow", u"MUA2:", None))
-        self.radioButton_mua2_path_none.setText(QCoreApplication.translate("MainWindow", u"None", None))
+        self.checkBox_mua2_path.setText(QCoreApplication.translate("MainWindow", u"MUA2", None))
         self.radioButton_mua2_path_detect.setText(QCoreApplication.translate("MainWindow", u"Detect", None))
         self.radioButton_mua2_path.setText(QCoreApplication.translate("MainWindow", u"Path:", None))
         self.toolButton_mua2_path.setText(QCoreApplication.translate("MainWindow", u"...", None))
@@ -1297,19 +1204,11 @@ class Ui_MainWindow(object):
         self.label_28.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter a special name to be included in the file name for each game. For &quot;other&quot; assets, this value will be the whole file name. For everything else, it will be added as a suffix in parenthesis. If &quot;None&quot; is selected, the default naming convention will be used.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.label_28.setText("")
-        self.label_29.setText(QCoreApplication.translate("MainWindow", u"XML1:", None))
-        self.radioButton_35.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_36.setText(QCoreApplication.translate("MainWindow", u"Name:", None))
+        self.checkBox_29.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.lineEdit_14.setText("")
-        self.label_30.setText(QCoreApplication.translate("MainWindow", u"XML2:", None))
-        self.radioButton_37.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_38.setText(QCoreApplication.translate("MainWindow", u"Name:", None))
-        self.label_31.setText(QCoreApplication.translate("MainWindow", u"MUA1:", None))
-        self.radioButton_39.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_40.setText(QCoreApplication.translate("MainWindow", u"Name:", None))
-        self.label_32.setText(QCoreApplication.translate("MainWindow", u"MUA2:", None))
-        self.radioButton_41.setText(QCoreApplication.translate("MainWindow", u"None", None))
-        self.radioButton_42.setText(QCoreApplication.translate("MainWindow", u"Name:", None))
+        self.checkBox_30.setText(QCoreApplication.translate("MainWindow", u"XML2", None))
+        self.checkBox_31.setText(QCoreApplication.translate("MainWindow", u"MUA1", None))
+        self.checkBox_32.setText(QCoreApplication.translate("MainWindow", u"MUA2", None))
         self.label_33.setText(QCoreApplication.translate("MainWindow", u"Number Ends in XX:", None))
 #if QT_CONFIG(tooltip)
         self.label_34.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select if the last two digits of the skin number in the file name should be &quot;XX&quot; (True) or if the file name should use the full skin number (False). This setting does not apply to files that do not use the skin number in the file name. This setting does not impact hex editing.</p></body></html>", None))
@@ -1376,24 +1275,27 @@ class Ui_MainWindow(object):
 #endif // QT_CONFIG(tooltip)
         self.label_38.setText("")
         self.toolButton_4.setText(QCoreApplication.translate("MainWindow", u"...", None))
-        self.label_26.setText(QCoreApplication.translate("MainWindow", u"Folder Grouping:", None))
+        self.checkBox_35.setText(QCoreApplication.translate("MainWindow", u"Forced folder grouping", None))
         self.comboBox.setItemText(0, QCoreApplication.translate("MainWindow", u"Automatic", None))
-        self.comboBox.setItemText(1, QCoreApplication.translate("MainWindow", u"Advanced Texture Folders (PC with Xbox 360, Steam with PS3)", None))
-        self.comboBox.setItemText(2, QCoreApplication.translate("MainWindow", u"Advanced Texture Folders (PC with PS3, Steam with Xbox 360)", None))
 
 #if QT_CONFIG(tooltip)
         self.label_35.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If folders for certain consoles should be grouped together. </p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.label_35.setText("")
-        self.label_36.setText(QCoreApplication.translate("MainWindow", u"Forced Asset Type:", None))
+        self.checkBox_33.setText(QCoreApplication.translate("MainWindow", u"Forced asset type", None))
         self.comboBox_forced_assets.setItemText(0, QCoreApplication.translate("MainWindow", u"New Item", None))
 
 #if QT_CONFIG(tooltip)
         self.label_37.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If a specific asset type should be forced, regardless of file name.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.label_37.setText("")
+        self.checkBox_34.setText(QCoreApplication.translate("MainWindow", u"Forced texture type", None))
+        self.comboBox_2.setItemText(0, QCoreApplication.translate("MainWindow", u"PNG8", None))
+        self.comboBox_2.setItemText(1, QCoreApplication.translate("MainWindow", u"DXT1", None))
+
+        self.label_4.setText(QCoreApplication.translate("MainWindow", u"i", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_4), QCoreApplication.translate("MainWindow", u"Other", None))
-        self.label_14.setText(QCoreApplication.translate("MainWindow", u"Drag and Drop igb Files Below or click to select files:", None))
+        self.label_14.setText(QCoreApplication.translate("MainWindow", u"Drag and drop igb files below or click to select files:", None))
         self.label_15.setText("")
         self.label_39.setText(QCoreApplication.translate("MainWindow", u"Console", None))
         self.menuFile.setTitle(QCoreApplication.translate("MainWindow", u"File", None))

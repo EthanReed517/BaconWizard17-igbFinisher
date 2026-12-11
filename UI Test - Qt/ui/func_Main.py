@@ -46,16 +46,16 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         self.RefreshForcedAssets()
         # Map settings values to their controls.
         self.num_controls = {
-            'XML1_num': (self.radioButton_xml1_num_none, self.radioButton_xml1_num, self.lineEdit_xml1_num),
-            'XML2_num': (self.radioButton_xml2_num_none, self.radioButton_xml2_num, self.lineEdit_xml2_num),
-            'MUA1_num': (self.radioButton_mua1_num_none, self.radioButton_mua1_num, self.lineEdit_mua1_num),
-            'MUA2_num': (self.radioButton_mua2_num_none, self.radioButton_mua2_num, self.lineEdit_mua2_num)
+            'XML1_num': (self.checkBox_xml1_num, self.lineEdit_xml1_num),
+            'XML2_num': (self.checkBox_xml2_num, self.lineEdit_xml2_num),
+            'MUA1_num': (self.checkBox_mua1_num, self.lineEdit_mua1_num),
+            'MUA2_num': (self.checkBox_mua2_num, self.lineEdit_mua2_num)
         }
         self.path_controls = {
-            'XML1_path': (self.radioButton_xml1_path_none, self.radioButton_xml1_path_detect, self.radioButton_xml1_path, self.lineEdit_xml1_path, self.toolButton_xml1_path),
-            'XML2_path': (self.radioButton_xml2_path_none, self.radioButton_xml2_path_detect, self.radioButton_xml2_path, self.lineEdit_xml2_path, self.toolButton_xml2_path),
-            'MUA1_path': (self.radioButton_mua1_path_none, self.radioButton_mua1_path_detect, self.radioButton_mua1_path, self.lineEdit_mua1_path, self.toolButton_mua1_path),
-            'MUA2_path': (self.radioButton_mua2_path_none, self.radioButton_mua2_path_detect, self.radioButton_mua2_path, self.lineEdit_mua2_path, self.toolButton_mua2_path)
+            'XML1_path': (self.checkBox_xml1_path, self.radioButton_xml1_path_detect, self.radioButton_xml1_path, self.lineEdit_xml1_path, self.toolButton_xml1_path),
+            'XML2_path': (self.checkBox_xml2_path, self.radioButton_xml2_path_detect, self.radioButton_xml2_path, self.lineEdit_xml2_path, self.toolButton_xml2_path),
+            'MUA1_path': (self.checkBox_mua1_path, self.radioButton_mua1_path_detect, self.radioButton_mua1_path, self.lineEdit_mua1_path, self.toolButton_mua1_path),
+            'MUA2_path': (self.checkBox_mua2_path, self.radioButton_mua2_path_detect, self.radioButton_mua2_path, self.lineEdit_mua2_path, self.toolButton_mua2_path)
         }
         # Settings functions.
         self.load_settings()
@@ -86,22 +86,22 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         if "ASSET" not in CONFIG:
             CONFIG["ASSET"] = {}
 
-        for key, (rb_none, rb_num, line_edit) in self.num_controls.items():
+        for key, (checkbox, line_edit) in self.num_controls.items():
             # Default to "None" if the key is missing from the file
             val = CONFIG["ASSET"].get(key, "None").strip()
 
             if val == "None":
-                rb_none.setChecked(True)
+                checkbox.setChecked(False)
                 line_edit.clear()
                 line_edit.setEnabled(False)
 
             elif val == "Ask":
-                rb_num.setChecked(True)
+                checkbox.setChecked(True)
                 line_edit.clear()
                 line_edit.setEnabled(True)
                 
             else:
-                rb_num.setChecked(True)
+                checkbox.setChecked(True)
                 line_edit.setEnabled(True)
                 if self.is_number(val):
                     line_edit.setText(val)
@@ -109,27 +109,29 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
                     line_edit.clear()
                     QtWidgets.QMessageBox.warning(
                         self,
-                        "Invalid Setting",
-                        f"The value '{val}' for {key} in settings.ini is not a valid number."
+                        'Invalid Setting',
+                        f'The value "{val}" for {key} in settings.ini is not a valid number.'
                     )
 
-        for key, (rb_none, rb_detect, rb_path, line_edit, tool_button) in self.path_controls.items():
+        for key, (checkbox, rb_detect, rb_path, line_edit, tool_button) in self.path_controls.items():
             # Default to "None" if the key is missing from the file
             val = CONFIG["ASSET"].get(key, "None").strip()
 
             if val == "None":
-                rb_none.setChecked(True)
+                checkbox.setChecked(False)
                 line_edit.clear()
                 line_edit.setEnabled(False)
                 tool_button.setEnabled(False)
 
             elif val == "Detect":
+                checkbox.setChecked(True)
                 rb_detect.setChecked(True)
                 line_edit.clear()
                 line_edit.setEnabled(False)
                 tool_button.setEnabled(False)
 
             elif val == "Ask":
+                checkbox.setChecked(True)
                 rb_path.setChecked(True)
                 line_edit.clear()
                 line_edit.setEnabled(True)
@@ -144,21 +146,18 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
 
     def connect_signals(self):
         """Connects radio buttons and line edits using default arguments to capture loop variables."""
-        for key, (rb_none, rb_num, line_edit) in self.num_controls.items():
+        for key, (checkbox, line_edit) in self.num_controls.items():
             # toggled fires when checked state changes; we only act when checked == True
-            rb_none.toggled.connect(
-                lambda checked, k=key: self.on_none_selected_num(k) if checked else None
-            )
-            rb_num.toggled.connect(
-                lambda checked, k=key: self.on_number_selected(k) if checked else None
+            checkbox.toggled.connect(
+                lambda checked, k=key: self.on_none_selected_num(k, checked)
             )
             # editingFinished triggers when the user presses Enter or tabs/clicks away
             line_edit.editingFinished.connect(
                 lambda k=key: self.on_line_edit_finished(k)
             )
-        for key, (rb_none, rb_detect, rb_path, line_edit, tool_button) in self.path_controls.items():
+        for key, (checkbox, rb_detect, rb_path, line_edit, tool_button) in self.path_controls.items():
             # toggled fires when checked state changes; we only act when checked == True
-            rb_none.toggled.connect(
+            checkbox.toggled.connect(
                 lambda checked, k=key: self.on_none_selected_path(k) if checked else None
             )
             rb_detect.toggled.connect(
@@ -172,13 +171,17 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
                 #lambda k=key: self.on_line_edit_finished(k)
             #)
 
-    def on_none_selected_num(self, key: str):
-        """Handles switching to the 'None' radio button."""
-        _, _, line_edit = self.num_controls[key]
-        line_edit.clear()
-        line_edit.setEnabled(False)
 
-        CONFIG["ASSET"][key] = "None"
+    def on_none_selected_num(self, key: str, checked: bool):
+        """Handles switching to the 'None' radio button."""
+        _, line_edit = self.num_controls[key]
+        if checked:
+            line_edit.setEnabled(True)
+            CONFIG["ASSET"][key] = "Ask"
+        else:
+            line_edit.clear()
+            line_edit.setEnabled(False)
+            CONFIG["ASSET"][key] = "None"
         self.save_ini()
 
     def on_none_selected_path(self, key: str):
@@ -227,10 +230,10 @@ class MainWindow(QtWidgets.QMainWindow, Ui_MainWindow):
         if self._validating:
             return
 
-        _, rb_num, line_edit = self.num_controls[key]
+        checkbox, line_edit = self.num_controls[key]
 
         # Ignore if 'Number' isn't selected (e.g., if disabled programmatically)
-        if not rb_num.isChecked():
+        if not checkbox.isChecked():
             return
 
         text = line_edit.text().strip()

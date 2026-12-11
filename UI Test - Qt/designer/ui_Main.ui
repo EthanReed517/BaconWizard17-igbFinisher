@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>911</width>
-    <height>504</height>
+    <width>982</width>
+    <height>522</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -174,23 +174,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_4">
+                  <widget class="QCheckBox" name="checkBox_xml1_num">
                    <property name="text">
-                    <string>XML1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml1_num_none">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml1_num">
-                   <property name="text">
-                    <string>Number:</string>
+                    <string>XML1</string>
                    </property>
                   </widget>
                  </item>
@@ -239,23 +225,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_5">
+                  <widget class="QCheckBox" name="checkBox_xml2_num">
                    <property name="text">
-                    <string>XML2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml2_num_none">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml2_num">
-                   <property name="text">
-                    <string>Number:</string>
+                    <string>XML2</string>
                    </property>
                   </widget>
                  </item>
@@ -301,23 +273,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_6">
+                  <widget class="QCheckBox" name="checkBox_mua1_num">
                    <property name="text">
-                    <string>MUA1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua1_num_none">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua1_num">
-                   <property name="text">
-                    <string>Number:</string>
+                    <string>MUA1</string>
                    </property>
                   </widget>
                  </item>
@@ -363,23 +321,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_7">
+                  <widget class="QCheckBox" name="checkBox_mua2_num">
                    <property name="text">
-                    <string>MUA2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua2_num_none">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua2_num">
-                   <property name="text">
-                    <string>Number:</string>
+                    <string>MUA2</string>
                    </property>
                   </widget>
                  </item>
@@ -527,16 +471,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_10">
+                  <widget class="QCheckBox" name="checkBox_xml1_path">
                    <property name="text">
-                    <string>XML1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml1_path_none">
-                   <property name="text">
-                    <string>None</string>
+                    <string>XML1</string>
                    </property>
                   </widget>
                  </item>
@@ -599,16 +536,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_11">
+                  <widget class="QCheckBox" name="checkBox_xml2_path">
                    <property name="text">
-                    <string>XML2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_xml2_path_none">
-                   <property name="text">
-                    <string>None</string>
+                    <string>XML2</string>
                    </property>
                   </widget>
                  </item>
@@ -668,16 +598,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_12">
+                  <widget class="QCheckBox" name="checkBox_mua1_path">
                    <property name="text">
-                    <string>MUA1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua1_path_none">
-                   <property name="text">
-                    <string>None</string>
+                    <string>MUA1</string>
                    </property>
                   </widget>
                  </item>
@@ -737,16 +660,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_13">
+                  <widget class="QCheckBox" name="checkBox_mua2_path">
                    <property name="text">
-                    <string>MUA2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_mua2_path_none">
-                   <property name="text">
-                    <string>None</string>
+                    <string>MUA2</string>
                    </property>
                   </widget>
                  </item>
@@ -934,23 +850,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_29">
+                  <widget class="QCheckBox" name="checkBox_29">
                    <property name="text">
-                    <string>XML1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_35">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_36">
-                   <property name="text">
-                    <string>Name:</string>
+                    <string>XML1</string>
                    </property>
                   </widget>
                  </item>
@@ -986,23 +888,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_30">
+                  <widget class="QCheckBox" name="checkBox_30">
                    <property name="text">
-                    <string>XML2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_37">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_38">
-                   <property name="text">
-                    <string>Name:</string>
+                    <string>XML2</string>
                    </property>
                   </widget>
                  </item>
@@ -1035,23 +923,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_31">
+                  <widget class="QCheckBox" name="checkBox_31">
                    <property name="text">
-                    <string>MUA1:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_39">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_40">
-                   <property name="text">
-                    <string>Name:</string>
+                    <string>MUA1</string>
                    </property>
                   </widget>
                  </item>
@@ -1084,23 +958,9 @@
                   <number>4</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_32">
+                  <widget class="QCheckBox" name="checkBox_32">
                    <property name="text">
-                    <string>MUA2:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_41">
-                   <property name="text">
-                    <string>None</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
-                  <widget class="QRadioButton" name="radioButton_42">
-                   <property name="text">
-                    <string>Name:</string>
+                    <string>MUA2</string>
                    </property>
                   </widget>
                  </item>
@@ -1221,21 +1081,27 @@
               </property>
               <item>
                <widget class="QCheckBox" name="checkBox_10">
+                <property name="enabled">
+                 <bool>true</bool>
+                </property>
                 <property name="text">
                  <string>XML1</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
               <item>
                <widget class="QCheckBox" name="checkBox_11">
+                <property name="enabled">
+                 <bool>true</bool>
+                </property>
                 <property name="text">
                  <string>XML2</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1245,7 +1111,7 @@
                  <string>MUA1</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1255,7 +1121,7 @@
                  <string>MUA2</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1372,7 +1238,7 @@
                  <string>PC</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1382,7 +1248,7 @@
                  <string>Steam</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1392,7 +1258,7 @@
                  <string>GameCube</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1402,7 +1268,7 @@
                  <string>PS2</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1412,7 +1278,7 @@
                  <string>PS3</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1422,7 +1288,7 @@
                  <string>PSP</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1432,7 +1298,7 @@
                  <string>Wii</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1442,7 +1308,7 @@
                  <string>Xbox</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1452,7 +1318,7 @@
                  <string>Xbox 360</string>
                 </property>
                 <property name="checked">
-                 <bool>true</bool>
+                 <bool>false</bool>
                 </property>
                </widget>
               </item>
@@ -1894,6 +1760,13 @@
                </widget>
               </item>
               <item>
+               <widget class="Line" name="line_2">
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
                <widget class="QFrame" name="frame_34">
                 <property name="frameShape">
                  <enum>QFrame::Shape::NoFrame</enum>
@@ -1955,13 +1828,6 @@
                </widget>
               </item>
               <item>
-               <widget class="Line" name="line_2">
-                <property name="orientation">
-                 <enum>Qt::Orientation::Horizontal</enum>
-                </property>
-               </widget>
-              </item>
-              <item>
                <widget class="QFrame" name="frame_33">
                 <property name="frameShape">
                  <enum>QFrame::Shape::NoFrame</enum>
@@ -1983,9 +1849,9 @@
                   <number>0</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_26">
+                  <widget class="QCheckBox" name="checkBox_35">
                    <property name="text">
-                    <string>Folder Grouping:</string>
+                    <string>Forced folder grouping</string>
                    </property>
                   </widget>
                  </item>
@@ -2000,16 +1866,6 @@
                    <item>
                     <property name="text">
                      <string>Automatic</string>
-                    </property>
-                   </item>
-                   <item>
-                    <property name="text">
-                     <string>Advanced Texture Folders (PC with Xbox 360, Steam with PS3)</string>
-                    </property>
-                   </item>
-                   <item>
-                    <property name="text">
-                     <string>Advanced Texture Folders (PC with PS3, Steam with Xbox 360)</string>
                     </property>
                    </item>
                   </widget>
@@ -2065,9 +1921,9 @@
                   <number>0</number>
                  </property>
                  <item>
-                  <widget class="QLabel" name="label_36">
+                  <widget class="QCheckBox" name="checkBox_33">
                    <property name="text">
-                    <string>Forced Asset Type:</string>
+                    <string>Forced asset type</string>
                    </property>
                   </widget>
                  </item>
@@ -2104,6 +1960,71 @@
                  </item>
                  <item>
                   <spacer name="horizontalSpacer_18">
+                   <property name="orientation">
+                    <enum>Qt::Orientation::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QFrame" name="frame_38">
+                <property name="frameShape">
+                 <enum>QFrame::Shape::NoFrame</enum>
+                </property>
+                <property name="frameShadow">
+                 <enum>QFrame::Shadow::Raised</enum>
+                </property>
+                <layout class="QHBoxLayout" name="horizontalLayout_29">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <widget class="QCheckBox" name="checkBox_34">
+                   <property name="text">
+                    <string>Forced texture type</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QComboBox" name="comboBox_2">
+                   <item>
+                    <property name="text">
+                     <string>PNG8</string>
+                    </property>
+                   </item>
+                   <item>
+                    <property name="text">
+                     <string>DXT1</string>
+                    </property>
+                   </item>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="label_4">
+                   <property name="text">
+                    <string>i</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="horizontalSpacer_19">
                    <property name="orientation">
                     <enum>Qt::Orientation::Horizontal</enum>
                    </property>
@@ -2181,7 +2102,7 @@
              </size>
             </property>
             <property name="text">
-             <string>Drag and Drop igb Files Below or click to select files:</string>
+             <string>Drag and drop igb files below or click to select files:</string>
             </property>
            </widget>
           </item>
@@ -2240,7 +2161,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>911</width>
+     <width>982</width>
      <height>33</height>
     </rect>
    </property>
@@ -2281,33 +2202,21 @@
  </widget>
  <tabstops>
   <tabstop>tabWidget</tabstop>
-  <tabstop>radioButton_xml1_num_none</tabstop>
-  <tabstop>radioButton_xml1_num</tabstop>
   <tabstop>lineEdit_xml1_num</tabstop>
-  <tabstop>radioButton_xml2_num_none</tabstop>
-  <tabstop>radioButton_xml2_num</tabstop>
   <tabstop>lineEdit_xml2_num</tabstop>
-  <tabstop>radioButton_mua1_num_none</tabstop>
-  <tabstop>radioButton_mua1_num</tabstop>
   <tabstop>lineEdit_mua1_num</tabstop>
-  <tabstop>radioButton_mua2_num_none</tabstop>
-  <tabstop>radioButton_mua2_num</tabstop>
   <tabstop>lineEdit_mua2_num</tabstop>
-  <tabstop>radioButton_xml1_path_none</tabstop>
   <tabstop>radioButton_xml1_path_detect</tabstop>
   <tabstop>radioButton_xml1_path</tabstop>
   <tabstop>lineEdit_xml1_path</tabstop>
-  <tabstop>radioButton_xml2_path_none</tabstop>
   <tabstop>radioButton_xml2_path_detect</tabstop>
   <tabstop>radioButton_xml2_path</tabstop>
   <tabstop>lineEdit_xml2_path</tabstop>
   <tabstop>toolButton_xml2_path</tabstop>
-  <tabstop>radioButton_mua1_path_none</tabstop>
   <tabstop>radioButton_mua1_path_detect</tabstop>
   <tabstop>radioButton_mua1_path</tabstop>
   <tabstop>lineEdit_mua1_path</tabstop>
   <tabstop>toolButton_mua1_path</tabstop>
-  <tabstop>radioButton_mua2_path_none</tabstop>
   <tabstop>radioButton_mua2_path_detect</tabstop>
   <tabstop>radioButton_mua2_path</tabstop>
   <tabstop>lineEdit_mua2_path</tabstop>
