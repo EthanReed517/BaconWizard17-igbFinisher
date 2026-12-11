@@ -27,7 +27,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(982, 522)
+        MainWindow.resize(855, 510)
         icon = QIcon()
         icon.addFile(u":/icons/logo.ico", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         MainWindow.setWindowIcon(icon)
@@ -53,6 +53,7 @@ class Ui_MainWindow(object):
 
         self.tabWidget = QTabWidget(self.frame)
         self.tabWidget.setObjectName(u"tabWidget")
+        self.tabWidget.setEnabled(True)
         self.tab = QWidget()
         self.tab.setObjectName(u"tab")
         self.verticalLayout_2 = QVBoxLayout(self.tab)
@@ -215,15 +216,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_7.addWidget(self.label_8)
 
-        self.label_9 = QLabel(self.frame_5)
-        self.label_9.setObjectName(u"label_9")
-        self.label_9.setMinimumSize(QSize(16, 16))
-        self.label_9.setMaximumSize(QSize(16, 16))
-        self.label_9.setToolTipDuration(-1)
-        self.label_9.setPixmap(QPixmap(u":/ui/info_icon.png"))
-        self.label_9.setScaledContents(True)
+        self.label_5 = QLabel(self.frame_5)
+        self.label_5.setObjectName(u"label_5")
+        self.label_5.setMinimumSize(QSize(0, 0))
+        self.label_5.setMaximumSize(QSize(16, 16))
+        self.label_5.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_5.setToolTipDuration(-1)
+        self.label_5.setTextFormat(Qt.TextFormat.RichText)
+        self.label_5.setScaledContents(True)
+        self.label_5.setOpenExternalLinks(True)
 
-        self.horizontalLayout_7.addWidget(self.label_9)
+        self.horizontalLayout_7.addWidget(self.label_5)
 
         self.horizontalSpacer_6 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -421,15 +424,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_20.addWidget(self.label_27)
 
-        self.label_28 = QLabel(self.frame_17)
-        self.label_28.setObjectName(u"label_28")
-        self.label_28.setMinimumSize(QSize(0, 0))
-        self.label_28.setMaximumSize(QSize(16, 16))
-        self.label_28.setToolTipDuration(-1)
-        self.label_28.setPixmap(QPixmap(u":/ui/info_icon.png"))
-        self.label_28.setScaledContents(True)
+        self.label_6 = QLabel(self.frame_17)
+        self.label_6.setObjectName(u"label_6")
+        self.label_6.setMinimumSize(QSize(0, 0))
+        self.label_6.setMaximumSize(QSize(16, 16))
+        self.label_6.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_6.setToolTipDuration(-1)
+        self.label_6.setTextFormat(Qt.TextFormat.RichText)
+        self.label_6.setScaledContents(True)
+        self.label_6.setOpenExternalLinks(True)
 
-        self.horizontalLayout_20.addWidget(self.label_28)
+        self.horizontalLayout_20.addWidget(self.label_6)
 
         self.horizontalSpacer_11 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -546,15 +551,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_25.addWidget(self.label_33)
 
-        self.label_34 = QLabel(self.frame_27)
-        self.label_34.setObjectName(u"label_34")
-        self.label_34.setMinimumSize(QSize(16, 16))
-        self.label_34.setMaximumSize(QSize(16, 16))
-        self.label_34.setToolTipDuration(-1)
-        self.label_34.setPixmap(QPixmap(u":/ui/info_icon.png"))
-        self.label_34.setScaledContents(True)
+        self.label_7 = QLabel(self.frame_27)
+        self.label_7.setObjectName(u"label_7")
+        self.label_7.setMinimumSize(QSize(0, 0))
+        self.label_7.setMaximumSize(QSize(16, 16))
+        self.label_7.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_7.setToolTipDuration(-1)
+        self.label_7.setTextFormat(Qt.TextFormat.RichText)
+        self.label_7.setScaledContents(True)
+        self.label_7.setOpenExternalLinks(True)
 
-        self.horizontalLayout_25.addWidget(self.label_34)
+        self.horizontalLayout_25.addWidget(self.label_7)
 
         self.horizontalSpacer_16 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -622,13 +629,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_12.addWidget(self.label_16)
 
-        self.label_17 = QLabel(self.frame_15)
-        self.label_17.setObjectName(u"label_17")
-        self.label_17.setMinimumSize(QSize(16, 16))
-        self.label_17.setMaximumSize(QSize(16, 16))
-        self.label_17.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_9 = QLabel(self.frame_15)
+        self.label_9.setObjectName(u"label_9")
+        self.label_9.setMinimumSize(QSize(0, 0))
+        self.label_9.setMaximumSize(QSize(16, 16))
+        self.label_9.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_9.setToolTipDuration(-1)
+        self.label_9.setTextFormat(Qt.TextFormat.RichText)
+        self.label_9.setScaledContents(True)
+        self.label_9.setOpenExternalLinks(True)
 
-        self.horizontalLayout_12.addWidget(self.label_17)
+        self.horizontalLayout_12.addWidget(self.label_9)
 
         self.horizontalSpacer_7 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -710,6 +721,7 @@ class Ui_MainWindow(object):
         self.tab_4 = QWidget()
         self.tab_4.setObjectName(u"tab_4")
         self.verticalLayout_8 = QVBoxLayout(self.tab_4)
+        self.verticalLayout_8.setSpacing(0)
         self.verticalLayout_8.setObjectName(u"verticalLayout_8")
         self.frame_18 = QFrame(self.tab_4)
         self.frame_18.setObjectName(u"frame_18")
@@ -722,12 +734,6 @@ class Ui_MainWindow(object):
         self.label_18.setObjectName(u"label_18")
 
         self.horizontalLayout_13.addWidget(self.label_18)
-
-        self.label_19 = QLabel(self.frame_18)
-        self.label_19.setObjectName(u"label_19")
-        self.label_19.setPixmap(QPixmap(u":/ui/info_icon.png"))
-
-        self.horizontalLayout_13.addWidget(self.label_19)
 
         self.horizontalSpacer_8 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -749,7 +755,6 @@ class Ui_MainWindow(object):
         self.frame_20.setFrameShape(QFrame.Shape.NoFrame)
         self.frame_20.setFrameShadow(QFrame.Shadow.Raised)
         self.horizontalLayout_14 = QHBoxLayout(self.frame_20)
-        self.horizontalLayout_14.setSpacing(6)
         self.horizontalLayout_14.setObjectName(u"horizontalLayout_14")
         self.horizontalLayout_14.setContentsMargins(0, 0, 0, 0)
         self.checkBox_14 = QCheckBox(self.frame_20)
@@ -757,11 +762,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_14.addWidget(self.checkBox_14)
 
-        self.label_20 = QLabel(self.frame_20)
-        self.label_20.setObjectName(u"label_20")
-        self.label_20.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_10 = QLabel(self.frame_20)
+        self.label_10.setObjectName(u"label_10")
+        self.label_10.setMinimumSize(QSize(0, 0))
+        self.label_10.setMaximumSize(QSize(16, 16))
+        self.label_10.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_10.setToolTipDuration(-1)
+        self.label_10.setTextFormat(Qt.TextFormat.RichText)
+        self.label_10.setScaledContents(True)
+        self.label_10.setOpenExternalLinks(True)
 
-        self.horizontalLayout_14.addWidget(self.label_20)
+        self.horizontalLayout_14.addWidget(self.label_10)
 
         self.horizontalSpacer_9 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -782,11 +793,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_15.addWidget(self.checkBox_15)
 
-        self.label_21 = QLabel(self.frame_21)
-        self.label_21.setObjectName(u"label_21")
-        self.label_21.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_11 = QLabel(self.frame_21)
+        self.label_11.setObjectName(u"label_11")
+        self.label_11.setMinimumSize(QSize(0, 0))
+        self.label_11.setMaximumSize(QSize(16, 16))
+        self.label_11.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_11.setToolTipDuration(-1)
+        self.label_11.setTextFormat(Qt.TextFormat.RichText)
+        self.label_11.setScaledContents(True)
+        self.label_11.setOpenExternalLinks(True)
 
-        self.horizontalLayout_15.addWidget(self.label_21)
+        self.horizontalLayout_15.addWidget(self.label_11)
 
         self.horizontalSpacer_10 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -807,11 +824,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_16.addWidget(self.checkBox_16)
 
-        self.label_22 = QLabel(self.frame_29)
-        self.label_22.setObjectName(u"label_22")
-        self.label_22.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_12 = QLabel(self.frame_29)
+        self.label_12.setObjectName(u"label_12")
+        self.label_12.setMinimumSize(QSize(0, 0))
+        self.label_12.setMaximumSize(QSize(16, 16))
+        self.label_12.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_12.setToolTipDuration(-1)
+        self.label_12.setTextFormat(Qt.TextFormat.RichText)
+        self.label_12.setScaledContents(True)
+        self.label_12.setOpenExternalLinks(True)
 
-        self.horizontalLayout_16.addWidget(self.label_22)
+        self.horizontalLayout_16.addWidget(self.label_12)
 
         self.horizontalSpacer_12 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -832,11 +855,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_17.addWidget(self.checkBox_17)
 
-        self.label_23 = QLabel(self.frame_30)
-        self.label_23.setObjectName(u"label_23")
-        self.label_23.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_13 = QLabel(self.frame_30)
+        self.label_13.setObjectName(u"label_13")
+        self.label_13.setMinimumSize(QSize(0, 0))
+        self.label_13.setMaximumSize(QSize(16, 16))
+        self.label_13.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_13.setToolTipDuration(-1)
+        self.label_13.setTextFormat(Qt.TextFormat.RichText)
+        self.label_13.setScaledContents(True)
+        self.label_13.setOpenExternalLinks(True)
 
-        self.horizontalLayout_17.addWidget(self.label_23)
+        self.horizontalLayout_17.addWidget(self.label_13)
 
         self.horizontalSpacer_13 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -857,11 +886,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_18.addWidget(self.checkBox_18)
 
-        self.label_24 = QLabel(self.frame_31)
-        self.label_24.setObjectName(u"label_24")
-        self.label_24.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_17 = QLabel(self.frame_31)
+        self.label_17.setObjectName(u"label_17")
+        self.label_17.setMinimumSize(QSize(0, 0))
+        self.label_17.setMaximumSize(QSize(16, 16))
+        self.label_17.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_17.setToolTipDuration(-1)
+        self.label_17.setTextFormat(Qt.TextFormat.RichText)
+        self.label_17.setScaledContents(True)
+        self.label_17.setOpenExternalLinks(True)
 
-        self.horizontalLayout_18.addWidget(self.label_24)
+        self.horizontalLayout_18.addWidget(self.label_17)
 
         self.horizontalSpacer_14 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -882,11 +917,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_19.addWidget(self.checkBox_19)
 
-        self.label_25 = QLabel(self.frame_32)
-        self.label_25.setObjectName(u"label_25")
-        self.label_25.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_19 = QLabel(self.frame_32)
+        self.label_19.setObjectName(u"label_19")
+        self.label_19.setMinimumSize(QSize(0, 0))
+        self.label_19.setMaximumSize(QSize(16, 16))
+        self.label_19.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_19.setToolTipDuration(-1)
+        self.label_19.setTextFormat(Qt.TextFormat.RichText)
+        self.label_19.setScaledContents(True)
+        self.label_19.setOpenExternalLinks(True)
 
-        self.horizontalLayout_19.addWidget(self.label_25)
+        self.horizontalLayout_19.addWidget(self.label_19)
 
         self.horizontalSpacer_15 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -914,11 +955,17 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_28.addWidget(self.checkBox_20)
 
-        self.label_38 = QLabel(self.frame_34)
-        self.label_38.setObjectName(u"label_38")
-        self.label_38.setPixmap(QPixmap(u":/ui/info_icon.png"))
+        self.label_20 = QLabel(self.frame_34)
+        self.label_20.setObjectName(u"label_20")
+        self.label_20.setMinimumSize(QSize(0, 0))
+        self.label_20.setMaximumSize(QSize(16, 16))
+        self.label_20.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_20.setToolTipDuration(-1)
+        self.label_20.setTextFormat(Qt.TextFormat.RichText)
+        self.label_20.setScaledContents(True)
+        self.label_20.setOpenExternalLinks(True)
 
-        self.horizontalLayout_28.addWidget(self.label_38)
+        self.horizontalLayout_28.addWidget(self.label_20)
 
         self.lineEdit_9 = QLineEdit(self.frame_34)
         self.lineEdit_9.setObjectName(u"lineEdit_9")
@@ -947,6 +994,18 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_26.addWidget(self.checkBox_35)
 
+        self.label_21 = QLabel(self.frame_33)
+        self.label_21.setObjectName(u"label_21")
+        self.label_21.setMinimumSize(QSize(0, 0))
+        self.label_21.setMaximumSize(QSize(16, 16))
+        self.label_21.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_21.setToolTipDuration(-1)
+        self.label_21.setTextFormat(Qt.TextFormat.RichText)
+        self.label_21.setScaledContents(True)
+        self.label_21.setOpenExternalLinks(True)
+
+        self.horizontalLayout_26.addWidget(self.label_21)
+
         self.comboBox = QComboBox(self.frame_33)
         self.comboBox.addItem("")
         self.comboBox.setObjectName(u"comboBox")
@@ -954,12 +1013,6 @@ class Ui_MainWindow(object):
         self.comboBox.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
 
         self.horizontalLayout_26.addWidget(self.comboBox)
-
-        self.label_35 = QLabel(self.frame_33)
-        self.label_35.setObjectName(u"label_35")
-        self.label_35.setPixmap(QPixmap(u":/ui/info_icon.png"))
-
-        self.horizontalLayout_26.addWidget(self.label_35)
 
         self.horizontalSpacer_17 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -980,6 +1033,18 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_27.addWidget(self.checkBox_33)
 
+        self.label_22 = QLabel(self.frame_35)
+        self.label_22.setObjectName(u"label_22")
+        self.label_22.setMinimumSize(QSize(0, 0))
+        self.label_22.setMaximumSize(QSize(16, 16))
+        self.label_22.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_22.setToolTipDuration(-1)
+        self.label_22.setTextFormat(Qt.TextFormat.RichText)
+        self.label_22.setScaledContents(True)
+        self.label_22.setOpenExternalLinks(True)
+
+        self.horizontalLayout_27.addWidget(self.label_22)
+
         self.comboBox_forced_assets = QComboBox(self.frame_35)
         self.comboBox_forced_assets.addItem("")
         self.comboBox_forced_assets.setObjectName(u"comboBox_forced_assets")
@@ -991,12 +1056,6 @@ class Ui_MainWindow(object):
         self.comboBox_forced_assets.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
 
         self.horizontalLayout_27.addWidget(self.comboBox_forced_assets)
-
-        self.label_37 = QLabel(self.frame_35)
-        self.label_37.setObjectName(u"label_37")
-        self.label_37.setPixmap(QPixmap(u":/ui/info_icon.png"))
-
-        self.horizontalLayout_27.addWidget(self.label_37)
 
         self.horizontalSpacer_18 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -1017,17 +1076,24 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout_29.addWidget(self.checkBox_34)
 
+        self.label_23 = QLabel(self.frame_38)
+        self.label_23.setObjectName(u"label_23")
+        self.label_23.setMinimumSize(QSize(0, 0))
+        self.label_23.setMaximumSize(QSize(16, 16))
+        self.label_23.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
+        self.label_23.setToolTipDuration(-1)
+        self.label_23.setTextFormat(Qt.TextFormat.RichText)
+        self.label_23.setScaledContents(True)
+        self.label_23.setOpenExternalLinks(True)
+
+        self.horizontalLayout_29.addWidget(self.label_23)
+
         self.comboBox_2 = QComboBox(self.frame_38)
         self.comboBox_2.addItem("")
         self.comboBox_2.addItem("")
         self.comboBox_2.setObjectName(u"comboBox_2")
 
         self.horizontalLayout_29.addWidget(self.comboBox_2)
-
-        self.label_4 = QLabel(self.frame_38)
-        self.label_4.setObjectName(u"label_4")
-
-        self.horizontalLayout_29.addWidget(self.label_4)
 
         self.horizontalSpacer_19 = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -1113,7 +1179,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 982, 33))
+        self.menubar.setGeometry(QRect(0, 0, 855, 33))
         self.menuFile = QMenu(self.menubar)
         self.menuFile.setObjectName(u"menuFile")
         self.menuHelp = QMenu(self.menubar)
@@ -1179,9 +1245,11 @@ class Ui_MainWindow(object):
         self.checkBox_mua2_num.setText(QCoreApplication.translate("MainWindow", u"MUA2", None))
         self.label_8.setText(QCoreApplication.translate("MainWindow", u"Output Folder Paths:", None))
 #if QT_CONFIG(tooltip)
-        self.label_9.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter the output folder for each game. If &quot;Detect&quot; is selected, output folder detection will be used. If &quot;None&quot; is selected, the game will be skipped.</p></body></html>", None))
+        self.label_5.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select the output folder for each game.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_9.setText("")
+        self.label_5.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#output-folder-paths\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_xml1_path.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.radioButton_xml1_path_detect.setText(QCoreApplication.translate("MainWindow", u"Detect", None))
         self.radioButton_xml1_path.setText(QCoreApplication.translate("MainWindow", u"Path:", None))
@@ -1201,9 +1269,11 @@ class Ui_MainWindow(object):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), QCoreApplication.translate("MainWindow", u"Asset", None))
         self.label_27.setText(QCoreApplication.translate("MainWindow", u"Special Names:", None))
 #if QT_CONFIG(tooltip)
-        self.label_28.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter a special name to be included in the file name for each game. For &quot;other&quot; assets, this value will be the whole file name. For everything else, it will be added as a suffix in parenthesis. If &quot;None&quot; is selected, the default naming convention will be used.</p></body></html>", None))
+        self.label_6.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Enter a special name to be included in the file name for each game.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_28.setText("")
+        self.label_6.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#special-names\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_29.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.lineEdit_14.setText("")
         self.checkBox_30.setText(QCoreApplication.translate("MainWindow", u"XML2", None))
@@ -1211,9 +1281,11 @@ class Ui_MainWindow(object):
         self.checkBox_32.setText(QCoreApplication.translate("MainWindow", u"MUA2", None))
         self.label_33.setText(QCoreApplication.translate("MainWindow", u"Number Ends in XX:", None))
 #if QT_CONFIG(tooltip)
-        self.label_34.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select if the last two digits of the skin number in the file name should be &quot;XX&quot; (True) or if the file name should use the full skin number (False). This setting does not apply to files that do not use the skin number in the file name. This setting does not impact hex editing.</p></body></html>", None))
+        self.label_7.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select if the last two digits of the skin number in the file name should be &quot;XX.&quot;</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_34.setText("")
+        self.label_7.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#number-ends-in-xx\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_10.setText(QCoreApplication.translate("MainWindow", u"XML1", None))
         self.checkBox_11.setText(QCoreApplication.translate("MainWindow", u"XML2", None))
         self.checkBox_12.setText(QCoreApplication.translate("MainWindow", u"MUA1", None))
@@ -1221,9 +1293,11 @@ class Ui_MainWindow(object):
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), QCoreApplication.translate("MainWindow", u"Naming", None))
         self.label_16.setText(QCoreApplication.translate("MainWindow", u"Consoles to export for:", None))
 #if QT_CONFIG(tooltip)
-        self.label_17.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select which consoles to export assets for. Consoles will be skipped if their game is skipped or if their games do not use the selected asset type. GameCube, PS2, PSP, Wii, and Xbox will be skipped for assets with advanced textures.</p></body></html>", None))
+        self.label_9.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Select which consoles to export assets for.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_17.setText("")
+        self.label_9.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#consoles-to-export-for\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox.setText(QCoreApplication.translate("MainWindow", u"PC", None))
         self.checkBox_2.setText(QCoreApplication.translate("MainWindow", u"Steam", None))
         self.checkBox_3.setText(QCoreApplication.translate("MainWindow", u"GameCube", None))
@@ -1235,65 +1309,87 @@ class Ui_MainWindow(object):
         self.checkBox_9.setText(QCoreApplication.translate("MainWindow", u"Xbox 360", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), QCoreApplication.translate("MainWindow", u"Console", None))
         self.label_18.setText(QCoreApplication.translate("MainWindow", u"Other Settings:", None))
-#if QT_CONFIG(tooltip)
-        self.label_19.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Additional settings that control the output.</p></body></html>", None))
-#endif // QT_CONFIG(tooltip)
-        self.label_19.setText("")
         self.checkBox_14.setText(QCoreApplication.translate("MainWindow", u"Process with big textures", None))
 #if QT_CONFIG(tooltip)
-        self.label_20.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If oversized textures should preserve their original size on weaker consoles (GameCube, PS2, PSP). This is ignored for 2D assets.</p><p>This is recomended for large characters like Galactus/Ymir or for specific assets like maps, where it will preserve the original texture size for XML1, XML2, and MUA1 PS2 and only cut it in half for GameCube, PSP, and MUA2 PS2. Otherwise, it should be turned off, and the textures will be scaled to the maximum recommended size for that console. </p></body></html>", None))
+        self.label_10.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If oversized textures should preserve their original size on weaker consoles (GameCube, PS2, PSP).</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_20.setText("")
+        self.label_10.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#process-with-big-textures\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
 #if QT_CONFIG(tooltip)
         self.frame_21.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If this is a secondary skin (like Human Torch's flame on skin), which should have its texture size cut in half on weaker consoles (GameCube, PS2, and PSP). This setting only applies to Skins. For XML1/XML2/MUA1 PS2, this setting also applies to Other models, which are sometimes the same resolution as the more powerful consoles, but sometimes they are the same as the weaker consoles.</p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
         self.checkBox_15.setText(QCoreApplication.translate("MainWindow", u"Secondary skin", None))
-        self.label_21.setText("")
+#if QT_CONFIG(tooltip)
+        self.label_11.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If the skin should be processed as a secondary skin.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_11.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#secondary-skin\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_16.setText(QCoreApplication.translate("MainWindow", u"Untextured models are okay", None))
 #if QT_CONFIG(tooltip)
-        self.label_22.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Whether untextured models can be processed. Only applies to 3D assets, as 2D assets always need a texture.</p></body></html>", None))
+        self.label_12.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>Whether untextured models should be processed.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_22.setText("")
+        self.label_12.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#untextured-models-are-okay\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_17.setText(QCoreApplication.translate("MainWindow", u"Generate collision", None))
 #if QT_CONFIG(tooltip)
-        self.label_23.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If collision should be generated with the Alchemy 3.2 &quot;igCollideHullRaven&quot; optimization. This setting only applies to Other models and is only recommended for maps and map models.</p></body></html>", None))
+        self.label_13.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If collision should be generated with the Alchemy 3.2 &quot;igCollideHullRaven&quot; optimization.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_23.setText("")
+        self.label_13.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#generate-collision\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_18.setText(QCoreApplication.translate("MainWindow", u"Convert igBlend transparency attributes to igAlpha", None))
 #if QT_CONFIG(tooltip)
-        self.label_24.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If igBlendFunctionAttr should be hex edited to igAlphaFunctionAttr and igBlendStateAttr should be hex edited to igAlphaStateAttr to allow transparent textures to appear correctly.</p></body></html>", None))
+        self.label_17.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If igBlendFunctionAttr should be hex edited to igAlphaFunctionAttr and igBlendStateAttr should be hex edited to igAlphaStateAttr to allow transparent textures to appear correctly.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_24.setText("")
+        self.label_17.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#convert-igblend-transparency-attributes-to-igalpha\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_19.setText(QCoreApplication.translate("MainWindow", u"Skip subfolder", None))
 #if QT_CONFIG(tooltip)
-        self.label_25.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If the console-specific sub-folder should be skipped when exporting the assets, and the asset will just be exported directly to the chosen export directory. This is only recommended if you are exporting for one game/console.</p></body></html>", None))
+        self.label_19.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If the console-specific sub-folder should be skipped when exporting the assets, and the asset will just be exported directly to the chosen export directory.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_25.setText("")
+        self.label_19.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#skip-subfolder\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.checkBox_20.setText(QCoreApplication.translate("MainWindow", u"Advanced texture ini", None))
 #if QT_CONFIG(tooltip)
-        self.label_38.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If an ini file for advanced textures should be used. If an advanced texture ini file is used, the asset will only be exported for MUA1 PC, Steam, PS3, and Xbox 360. This only works with 3D assets.</p></body></html>", None))
+        self.label_20.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If an ini file for advanced textures should be used.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
 #endif // QT_CONFIG(tooltip)
-        self.label_38.setText("")
+        self.label_20.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#advanced-texture-ini\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.toolButton_4.setText(QCoreApplication.translate("MainWindow", u"...", None))
         self.checkBox_35.setText(QCoreApplication.translate("MainWindow", u"Forced folder grouping", None))
+#if QT_CONFIG(tooltip)
+        self.label_21.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If folders for certain consoles should be grouped together.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_21.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#folder-grouping\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.comboBox.setItemText(0, QCoreApplication.translate("MainWindow", u"Automatic", None))
 
-#if QT_CONFIG(tooltip)
-        self.label_35.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If folders for certain consoles should be grouped together. </p></body></html>", None))
-#endif // QT_CONFIG(tooltip)
-        self.label_35.setText("")
         self.checkBox_33.setText(QCoreApplication.translate("MainWindow", u"Forced asset type", None))
+#if QT_CONFIG(tooltip)
+        self.label_22.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If a specific asset type should be forced, regardless of file name.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_22.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#forced-asset-type\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.comboBox_forced_assets.setItemText(0, QCoreApplication.translate("MainWindow", u"New Item", None))
 
-#if QT_CONFIG(tooltip)
-        self.label_37.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If a specific asset type should be forced, regardless of file name.</p></body></html>", None))
-#endif // QT_CONFIG(tooltip)
-        self.label_37.setText("")
         self.checkBox_34.setText(QCoreApplication.translate("MainWindow", u"Forced texture type", None))
+#if QT_CONFIG(tooltip)
+        self.label_23.setToolTip(QCoreApplication.translate("MainWindow", u"<html><head/><body><p>If a specific texture type should be forced on consoles that support both.</p><p><span style=\" font-weight:700; font-style:italic;\">Click for more information.</span></p></body></html>", None))
+#endif // QT_CONFIG(tooltip)
+        self.label_23.setText(QCoreApplication.translate("MainWindow", u"<a href=\"https://github.com/EthanReed517/BaconWizard17-igbFinisher/wiki/Settings#forced-texture-type\">\n"
+"<img src=\":/ui/info_icon.png\" width=\"16\" height=\"16\">\n"
+"</a>", None))
         self.comboBox_2.setItemText(0, QCoreApplication.translate("MainWindow", u"PNG8", None))
         self.comboBox_2.setItemText(1, QCoreApplication.translate("MainWindow", u"DXT1", None))
 
-        self.label_4.setText(QCoreApplication.translate("MainWindow", u"i", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_4), QCoreApplication.translate("MainWindow", u"Other", None))
         self.label_14.setText(QCoreApplication.translate("MainWindow", u"Drag and drop igb files below or click to select files:", None))
         self.label_15.setText("")
