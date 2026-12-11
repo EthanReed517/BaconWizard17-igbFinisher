@@ -27,9 +27,9 @@ def display_info():
     questions.print_plain('██║██║   ██║██╔══██╗██╔══╝  ██║██║╚██╗██║██║╚════██║██╔══██║██╔══╝  ██╔══██╗')
     questions.print_plain('██║╚██████╔╝██████╔╝██║     ██║██║ ╚████║██║███████║██║  ██║███████╗██║  ██║')
     questions.print_plain('╚═╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝')
-    questions.print_plain(f'\nVersion v{global_variables.APP_VERSION}')
-    questions.print_plain(f'{global_variables.APP_URL}\n')
-    questions.print_important(f"Welcome to {global_variables.APP_AUTHOR}'s {global_variables.APP_NAME}!\n")
+    questions.print_plain(f'\nVersion v{AppInfo.APP_VERSION}')
+    questions.print_plain(f'{AppInfo.APP_URL}\n')
+    questions.print_important(f"Welcome to {AppInfo.APP_AUTHOR}'s {AppInfo.APP_NAME}!\n")
 
 
 if __name__ == '__main__':
@@ -42,9 +42,9 @@ if __name__ == '__main__':
     alchemy.check_alchemy_status()
     settings_dict = settings.parse_settings()
     hex.check_hex_version()
-    global_variables.TEMP_FOLDER.mkdir(parents=True, exist_ok=True)
-    if ((args.logging == False) and (global_variables.LOG_PATH.is_file())):
-        remove(global_variables.LOG_PATH)
+    global_paths.TEMP_FOLDER.mkdir(parents=True, exist_ok=True)
+    if ((args.logging == False) and (global_paths.LOG_PATH.is_file())):
+        remove(global_paths.LOG_PATH)
     # Get the asset type.
     asset_type, settings_dict = asset_recognition.asset_recognition(settings_dict)
     # Get information from the model.
@@ -77,9 +77,9 @@ if __name__ == '__main__':
             for console_process in game_console_process_dict[game]:
                 console_process(asset_type, output_file_name, settings_dict, texture_info_dict, game, has_cel)
             # Delete the hex edited file.
-            remove(global_variables.TEMP_IGB_HEXED_PATH)
+            remove(global_paths.TEMP_IGB_HEXED_PATH)
     # Announce completion and clean up.
-    remove(global_variables.TEMP_IGB_PATH)
+    remove(global_paths.TEMP_IGB_PATH)
     questions.print_success(f'{args.input_file_path.name} processed successfully.')
     sleep(1)
     alchemy.clean_up_debug_temp(settings_dict)

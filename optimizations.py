@@ -22,13 +22,13 @@ OPTIMIZATION_DICT = {
         # Convert textures to PNG8, including alpha PNG8.
         'igQuantizeRaven': ['name = igQuantizeRaven', 'imageList = ', 'imageListFilename = ', 'isExclude = true', 'isReduce = false', 'alphaPallete = true', 'eightBitTofourBitOnly = false'],
         # Convert textures to PNG8 but skips any textures in the texture list.
-        'igQuantizeRaven (exclude)': ['name = igQuantizeRaven', 'imageList = ', f'imageListFilename = {global_variables.TEMP_TXT_PATH}', 'isExclude = true', 'isReduce = false', 'alphaPallete = true', 'eightBitTofourBitOnly = false'],
+        'igQuantizeRaven (exclude)': ['name = igQuantizeRaven', 'imageList = ', f'imageListFilename = {global_paths.TEMP_TXT_PATH}', 'isExclude = true', 'isReduce = false', 'alphaPallete = true', 'eightBitTofourBitOnly = false'],
         # Convert textures to PNG8 but only on any textures in the texture list.
-        'igQuantizeRaven (include)': ['name = igQuantizeRaven', 'imageList = ', f'imageListFilename = {global_variables.TEMP_TXT_PATH}', 'isExclude = false', 'isReduce = false', 'alphaPallete = true', 'eightBitTofourBitOnly = false'],
+        'igQuantizeRaven (include)': ['name = igQuantizeRaven', 'imageList = ', f'imageListFilename = {global_paths.TEMP_TXT_PATH}', 'isExclude = false', 'isReduce = false', 'alphaPallete = true', 'eightBitTofourBitOnly = false'],
         # Convert textures to PNG8 (uses the worse format, only used on environment maps).
         'igConvertImage (PNG8)': ['name = igConvertImage', 'format = x_8', 'order = DEFAULT', 'isExclude = exclude', 'convertIfSmaller = true', 'preserveAlpha = true', 'imageListFilename = '],
         # Convert textures to PNG8 but skips any textures in the texture list (uses the worse format, only used on environment maps).
-        'igConvertImage (PNG8) (exclude)': ['name = igConvertImage', 'format = x_8', 'order = DEFAULT', 'isExclude = exclude', 'convertIfSmaller = true', 'preserveAlpha = true', f'imageListFilename = {global_variables.TEMP_TXT_PATH}']
+        'igConvertImage (PNG8) (exclude)': ['name = igConvertImage', 'format = x_8', 'order = DEFAULT', 'isExclude = exclude', 'convertIfSmaller = true', 'preserveAlpha = true', f'imageListFilename = {global_paths.TEMP_TXT_PATH}']
     },
     'Alchemy 5': {
         # Get statistics for textures.
@@ -48,7 +48,7 @@ OPTIMIZATION_DICT = {
         # Convert opaque textures to PNG8.
         'igConvertImage (PNG8)': ['name = igConvertImage', 'format = IG_GFX_TEXTURE_FORMAT_X_8', 'sourceFormat = rgb_888_24', 'order = IG_GFX_IMAGE_ORDER_DEFAULT', 'isExclude = exclude', 'convertIfSmaller = false', 'imageListFilename = '],
         # Calls the secondary optimization for XML2 PSP.
-        'igOptimizeActorSkinsInScenes': ['name = igOptimizeActorSkinsInScenes', f'fileName = {global_variables.TEMP_OPT2_PATH}', 'applySkinLocal = true'],
+        'igOptimizeActorSkinsInScenes': ['name = igOptimizeActorSkinsInScenes', f'fileName = {global_paths.TEMP_OPT2_PATH}', 'applySkinLocal = true'],
         # Convert igGeometryAttr to igGeometryAttr2 (XML2 PSP method).
         'igConvertGeometryAttr (PSP)': ['name = igConvertGeometryAttr', 'accessMode = 0', 'storeBoundingVolume = false'],
         # Various additional XML2 PSP optimizations.
@@ -70,7 +70,7 @@ OPTIMIZATION_DICT = {
 def write_optimization(optimization_list, **kwargs):
     '''This function is used to write an optimization.'''
     # Set up the optimization path.
-    optimization_path = kwargs.get('optimization_path', global_variables.TEMP_OPT_PATH)
+    optimization_path = kwargs.get('optimization_path', global_paths.TEMP_OPT_PATH)
     # Open the optimization path to begin writing the file.
     with open(optimization_path, 'w') as file:
         # Write the opening lines.

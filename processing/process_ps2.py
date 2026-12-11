@@ -73,12 +73,12 @@ def process_ps2_asset(asset_type, output_file_name, settings_dict, texture_info_
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
         if game == 'MUA2':
-            temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
-            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = f'for {game} (PS2)')
+            temp_file_hexed_32_path = global_paths.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
+            alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = f'for {game} (PS2)')
             optimizations.write_optimization(['igConvertGeometryAttr'])
             alchemy.call_alchemy(temp_file_hexed_32_path, output_path = output_file_path, console = f'for {game} (PS2)')
             remove(temp_file_hexed_32_path)
             processing.log_output(output_file_path)
         else:
-            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = f'for {game} (PS2)')
+            alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = f'for {game} (PS2)')
             processing.log_output(output_file_path)

@@ -54,7 +54,7 @@ def process_pc_360_asset(asset_type, output_file_name, settings_dict, texture_in
     '''This function process MUA1 PC/Xbox 360 assets.'''
     can_process, output_folder_list = can_process_pc_360(settings_dict, texture_info_dict)
     if can_process == True:
-        temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
+        temp_file_hexed_32_path = global_paths.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
         alchemy_32_optimization_list = []
         alchemy_5_optimization_list = []
         # For other models, add the collision generation if required.
@@ -67,7 +67,7 @@ def process_pc_360_asset(asset_type, output_file_name, settings_dict, texture_in
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 alchemy_32_optimization_list.append('igQuantizeRaven')
             else:
-                processing.transparent_texture_names(global_variables.TEMP_IGB_HEXED_PATH)
+                processing.transparent_texture_names(global_paths.TEMP_IGB_HEXED_PATH)
                 alchemy_32_optimization_list.append('igQuantizeRaven (exclude)')
         else:
             # DXT1 conversion automatically preserves transparency
@@ -89,9 +89,9 @@ def process_pc_360_asset(asset_type, output_file_name, settings_dict, texture_in
                 alchemy_32_optimization_list.remove('igResizeImage')
             if not(alchemy_32_optimization_list == []):
                 optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-                alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
+                alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
             else:
-                copy(global_variables.TEMP_IGB_HEXED_PATH, temp_file_hexed_32_path)
+                copy(global_paths.TEMP_IGB_HEXED_PATH, temp_file_hexed_32_path)
             if settings_dict['skip_subfolder'] == False:
                 output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
             else:

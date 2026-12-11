@@ -75,5 +75,5 @@ def process_gc_asset(asset_type, output_file_name, settings_dict, texture_info_d
             output_file_path = settings_dict[f'{game}_path'] / f'for {game} (GC)' / output_file_name
         else:
             output_file_path = settings_dict[f'{game}_path'] / output_file_name
-        alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
+        alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path)
         processing.log_output(output_file_path)

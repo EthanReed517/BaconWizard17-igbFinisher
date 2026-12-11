@@ -87,7 +87,7 @@ def print_error(message, **kwargs):
     # Add information if I need to be contacted.
     if kwargs.get('contact_creator', False) == True:
         message = add_period(message)
-        message += f'Please contact {global_variables.APP_AUTHOR} to report this error.'
+        message += f'Please contact {AppInfo.APP_AUTHOR} to report this error.'
     # Set the exit information, but don't exit yet.
     if kwargs.get('system_exit', False) == True:
         message = add_period(message)

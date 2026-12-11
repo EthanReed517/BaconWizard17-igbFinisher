@@ -16,12 +16,12 @@ def transparent_texture_names():
     '''This function is used to get a list of transparent textures and write their names to the temp file.'''
     transparent_textures = []
     # Get the list of transparent textures.
-    textures_list_hexed = alchemy.get_texture_info(global_variables.TEMP_IGB_HEXED_PATH)
+    textures_list_hexed = alchemy.get_texture_info(global_paths.TEMP_IGB_HEXED_PATH)
     for texture_dict in textures_list_hexed:
         if texture_dict['Format'] == 'IG_GFX_TEXTURE_FORMAT_RGBA_8888_32 (7)':
             transparent_textures.append(texture_dict['Name'].name)
     # Write the temp file.
-    with open((global_variables.TEMP_TXT_PATH), 'w') as file:
+    with open((global_paths.TEMP_TXT_PATH), 'w') as file:
         for transparent_texture_name in transparent_textures:
             file.write(f'{transparent_texture_name}\n')
 

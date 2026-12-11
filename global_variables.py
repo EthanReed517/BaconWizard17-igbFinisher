@@ -3,27 +3,12 @@ This module holds important global variables for igbFinisher.
 '''
 
 
+from dataclasses import dataclass
 from enum import StrEnum
-from os import environ
 from pathlib import Path
-
+import tempfile
 
 from arguments import application_path
-
-
-APP_NAME = 'igbFinisher'
-APP_VERSION = '5.0.0'
-APP_AUTHOR = 'BaconWizard17'
-APP_DESCRIPTION = 'A program to process igb files after exporting from 3ds Max.'
-APP_URL = 'https://marvelmods.com/forum/index.php/topic,11440.0.html'
-APP_GITHUB = 'https://github.com/EthanReed517/BaconWizard17-igbFinisher'
-TEMP_FOLDER = Path(environ['TEMP']) / 'igbFinisher'
-TEMP_IGB_PATH = TEMP_FOLDER / 'temp.igb'
-TEMP_IGB_HEXED_PATH = TEMP_FOLDER / 'temph.igb'
-TEMP_TXT_PATH = TEMP_FOLDER / 'temp.txt'
-TEMP_OPT_PATH = TEMP_FOLDER / 'opt.ini'
-TEMP_OPT2_PATH = TEMP_FOLDER / 'opt2.ini'
-LOG_PATH = application_path / 'output.log'
 
 
 def merge_strenums(class_name: str, *sources: type[StrEnum] | tuple[str, str]) -> type[StrEnum]:
@@ -36,6 +21,45 @@ def merge_strenums(class_name: str, *sources: type[StrEnum] | tuple[str, str]) -
             name, value = source
             members[name] = value
     return StrEnum(class_name, members)
+
+
+@dataclass(frozen=True, slots=True)
+class _Paths:
+    TEMP_FOLDER: Path = Path(tempfile.gettempdir()) / 'igbFinisher'
+    APPLICATION_PATH: Path = application_path
+    
+    @property
+    def TEMP_IGB_PATH(self) -> Path:
+        return self.TEMP_FOLDER / 'temp.igb'
+    
+    @property
+    def TEMP_IGB_HEXED_PATH(self) -> Path:
+        return self.TEMP_FOLDER / 'temph.igb'
+    
+    @property
+    def TEMP_TXT_PATH(self) -> Path:
+        return self.TEMP_FOLDER / 'temp.txt'
+    
+    @property
+    def TEMP_OPT_PATH(self) -> Path:
+        return self.TEMP_FOLDER / 'opt.ini'
+    
+    @property
+    def TEMP_OPT2_PATH(self) -> Path:
+        return self.TEMP_FOLDER / 'opt2.ini'
+    
+    @property
+    def LOG_PATH(self) -> Path:
+        return self.APPLICATION_PATH / 'output.log'
+
+
+class AppInfo(StrEnum):
+    APP_NAME = 'igbFinisher'
+    APP_VERSION = '5.0.0'
+    APP_AUTHOR = 'BaconWizard17'
+    APP_DESCRIPTION = 'A program to process igb files after exporting from 3ds Max.'
+    APP_URL = 'https://marvelmods.com/forum/index.php/topic,11440.0.html'
+    APP_GITHUB = 'https://github.com/EthanReed517/BaconWizard17-igbFinisher'
 
 
 class Game(StrEnum):
@@ -96,3 +120,5 @@ AssetType = merge_strenums(
     AssetType2D,
     (AssetType3D.OTHER.name, AssetType3D.OTHER.value),
 )
+
+global_paths = _Paths()

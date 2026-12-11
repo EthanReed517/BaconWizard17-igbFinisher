@@ -86,7 +86,7 @@ def process_xbox_asset(asset_type, output_file_name, settings_dict, texture_info
             if texture_info_dict['texture_type'].startswith('Opaque'):
                 optimization_list.append('igQuantizeRaven')
             else:
-                processing.transparent_texture_names(global_variables.TEMP_IGB_HEXED_PATH)
+                processing.transparent_texture_names(global_paths.TEMP_IGB_HEXED_PATH)
                 optimization_list.append('igQuantizeRaven (exclude)')
             if ' Env' in texture_info_dict['texture_type']:
                 # Add the conversion to PNG8 the default way, which will convert the environment maps. Also preserves transparent textures.
@@ -100,5 +100,5 @@ def process_xbox_asset(asset_type, output_file_name, settings_dict, texture_info
                 # When processing PC after a scaled Xbox asset, the scaling operation is no longer needed.
                 optimization_list.remove('igResizeImage')
             optimizations.write_optimization(optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-            alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)
+            alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = output_file_path, console = output_folder_name)
             processing.log_output(output_file_path)

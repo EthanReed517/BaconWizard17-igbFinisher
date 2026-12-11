@@ -11,7 +11,7 @@ import subprocess
 from winreg import ConnectRegistry, CreateKeyEx, DeleteKey, HKEY_CURRENT_USER, KEY_READ, KEY_WRITE, OpenKey, QueryValueEx, REG_SZ, SetValueEx
 
 from arguments import args
-import global_variables
+from global_variables import global_paths
 import optimizations
 import questions
 
@@ -104,7 +104,7 @@ def get_texture_info(file) -> list:
     '''This function gets information about the model's textures.'''
     # Write the optimization and the command and call it.
     optimizations.write_optimization(['igStatisticsTexture'])
-    cmd = f'"{SG_OPTIMIZER}" "{file}" "{global_variables.TEMP_FOLDER / 'tex_out.igb'}" "{global_variables.TEMP_OPT_PATH}"'
+    cmd = f'"{SG_OPTIMIZER}" "{file}" "{global_paths.TEMP_FOLDER / 'tex_out.igb'}" "{global_paths.TEMP_OPT_PATH}"'
     output = popen(cmd).read()
     # Initialize a list of textures.
     textures_list = []
@@ -119,8 +119,8 @@ def get_texture_info(file) -> list:
             texture_dict['Type'] = texture.split('^|')[4].rstrip()
             textures_list.append(texture_dict)
     # Delete the temp file.
-    if (global_variables.TEMP_FOLDER / 'tex_out.igb').exists():
-        remove(global_variables.TEMP_FOLDER / 'tex_out.igb')
+    if (global_paths.TEMP_FOLDER / 'tex_out.igb').exists():
+        remove(global_paths.TEMP_FOLDER / 'tex_out.igb')
     return textures_list
 
 
@@ -128,7 +128,7 @@ def read_model_stats(file) -> list:
     '''This function retrieves the geometry info via Alchemy.'''
     # Write the optimization and the command and call it.
     optimizations.write_optimization(['igStatisticsGeometry'])
-    cmd = f'"{SG_OPTIMIZER}" "{file}" "{global_variables.TEMP_FOLDER / 'model_out.igb'}" "{global_variables.TEMP_OPT_PATH}"'
+    cmd = f'"{SG_OPTIMIZER}" "{file}" "{global_paths.TEMP_FOLDER / 'model_out.igb'}" "{global_paths.TEMP_OPT_PATH}"'
     output = popen(cmd).read()
     # Initialize a list to store the geometry information.
     geometry_list = []
@@ -170,8 +170,8 @@ def get_model_stats(asset_type, settings_dict):
         questions.print_debug('has_cel', has_cel)
         questions.print_plain('\n\n')
     # Delete the temp file.
-    if (global_variables.TEMP_FOLDER / 'model_out.igb').exists():
-        remove(global_variables.TEMP_FOLDER / 'model_out.igb')
+    if (global_paths.TEMP_FOLDER / 'model_out.igb').exists():
+        remove(global_paths.TEMP_FOLDER / 'model_out.igb')
     return geometry_list, has_cel, settings_dict
 
 
@@ -189,7 +189,7 @@ def create_anim_db():
     # Call the process for the animation producer.
     subprocess.run('@animationProducer.exe temp.txt', shell=True, stdout=subprocess.DEVNULL, cwd=animation_producer_folder, stderr=subprocess.STDOUT)
     # Copy the new file to the temp directory for further processing.
-    copy(temp_anim_producer_file, global_variables.TEMP_IGB_PATH)
+    copy(temp_anim_producer_file, global_paths.TEMP_IGB_PATH)
     # Delete the lingering files.
     remove(temp_anim_producer_file)
     remove(animation_producer_txt_path)
@@ -200,7 +200,7 @@ def set_up_temp_file():
     # Set up a dummy optimization so that the asset is processed through Alchemy 3.2. This slightly reduces the file size.
     optimizations.write_optimization(['igResizeImage'], alchemy_version = 'Alchemy 3.2', scale_to = 1.0)
     # Set up the output path as the temp folder and perform the optimization.
-    call_alchemy(args.input_file_path, alchemy_version = 'Alchemy 3.2', output_path = global_variables.TEMP_IGB_PATH)
+    call_alchemy(args.input_file_path, alchemy_version = 'Alchemy 3.2', output_path = global_paths.TEMP_IGB_PATH)
 
 
 def call_alchemy(input_file_path, **kwargs):
@@ -219,10 +219,10 @@ def call_alchemy(input_file_path, **kwargs):
     else:
         output_file_path = input_file_path
     # Set up the optimization paths as a variable for convenience.
-    optimization_path = kwargs.get('optimization_path', (global_variables.TEMP_OPT_PATH))
+    optimization_path = kwargs.get('optimization_path', (global_paths.TEMP_OPT_PATH))
     # Set up paths to the other possible path types to be able to delete/rename them later.
-    optimization_path2 = global_variables.TEMP_OPT2_PATH
-    temp_txt_path = global_variables.TEMP_TXT_PATH
+    optimization_path2 = global_paths.TEMP_OPT2_PATH
+    temp_txt_path = global_paths.TEMP_TXT_PATH
     # Set up the Alchemy command and run it.
     cmd = f'"{optimizer_path}" "{input_file_path}" "{output_file_path}" "{optimization_path}"'
     subprocess.run(cmd, shell=True, stdout=subprocess.DEVNULL)
@@ -230,13 +230,13 @@ def call_alchemy(input_file_path, **kwargs):
     if args.debug_mode:
         console = kwargs.get('console', 'none')
         time_stamp = str(datetime.now(timezone.utc)).replace(':', '-')
-        rename(optimization_path, (global_variables.TEMP_FOLDER / f'{optimization_path.stem} - {console} - {alchemy_version} - {time_stamp}.ini'))
-        copy(output_file_path, (global_variables.TEMP_FOLDER / f'{output_file_path.stem} - {console} - {alchemy_version} - {time_stamp}.igb'))
+        rename(optimization_path, (global_paths.TEMP_FOLDER / f'{optimization_path.stem} - {console} - {alchemy_version} - {time_stamp}.ini'))
+        copy(output_file_path, (global_paths.TEMP_FOLDER / f'{output_file_path.stem} - {console} - {alchemy_version} - {time_stamp}.igb'))
         if not(output_file_path == input_file_path):
-            copy(input_file_path, (global_variables.TEMP_FOLDER / f'{input_file_path.stem} - {console} - {alchemy_version} - {time_stamp}.igb'))
+            copy(input_file_path, (global_paths.TEMP_FOLDER / f'{input_file_path.stem} - {console} - {alchemy_version} - {time_stamp}.igb'))
         for file in [optimization_path2, temp_txt_path]:
             if file.exists():
-                rename(file, (global_variables.TEMP_FOLDER / f'{file.stem} - {console} - {alchemy_version} - {time_stamp}.{file.suffix}'))
+                rename(file, (global_paths.TEMP_FOLDER / f'{file.stem} - {console} - {alchemy_version} - {time_stamp}.{file.suffix}'))
     else:
         remove(optimization_path)
         for file in [optimization_path2, temp_txt_path]:
@@ -250,8 +250,8 @@ def clean_up_debug_temp(settings_dict):
         delete_temp = questions.confirm('Delete the debug temp files?')
         # If the user wants to, delete all the debug temp files.
         if delete_temp == True:
-            rmtree(global_variables.TEMP_FOLDER)
+            rmtree(global_paths.TEMP_FOLDER)
         # Pause the program.
         questions.press_any_key(None)
     else:
-        rmtree(global_variables.TEMP_FOLDER)
+        rmtree(global_paths.TEMP_FOLDER)

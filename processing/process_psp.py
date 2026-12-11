@@ -81,8 +81,8 @@ def process_psp_asset(asset_type, output_file_name, settings_dict, texture_info_
             # Add the conversion to PNG8 the default way, which will convert the environment maps.
             alchemy_32_optimization_list.append('igConvertImage (PNG8)')
         optimizations.write_optimization(alchemy_32_optimization_list, alchemy_version = 'Alchemy 3.2', scale_to = scale_factor)
-        temp_file_hexed_32_path = global_variables.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
-        alchemy.call_alchemy(global_variables.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
+        temp_file_hexed_32_path = global_paths.TEMP_IGB_HEXED_PATH.with_name('temph2.igb')
+        alchemy.call_alchemy(global_paths.TEMP_IGB_HEXED_PATH, alchemy_version = 'Alchemy 3.2', output_path = temp_file_hexed_32_path, console = output_folder_name)
         if settings_dict['skip_subfolder'] == False:
             output_file_path = settings_dict[f'{game}_path'] / output_folder_name / output_file_name
         else:
@@ -91,7 +91,7 @@ def process_psp_asset(asset_type, output_file_name, settings_dict, texture_info_
             # XML2 PSP skins need special optimizations.
             alchemy_5_optimizations_list.append('igOptimizeActorSkinsInScenes')
             secondary_optimization_list = ['igConvertGeometryAttr (PSP)', 'igConvertTransform', 'igCollapseAllHierarchies', 'igPromoteAllAttrs', 'igCollapseAllHierarchies', 'igPromoteAllAttrs', 'igCollapseAllHierarchies', 'igCollapseGeometry', 'igCollapseHierarchy (igGeometry)', 'igLimitActorBlendPalettes', 'igCollapseHierarchy (igBlendMatrixSelect)', 'igMSStripTriangles', 'igSetVertexStreamAccessMode', 'igBuildNativeGeometry']
-            optimizations.write_optimization(secondary_optimization_list, optimization_path = (global_variables.TEMP_OPT2_PATH))
+            optimizations.write_optimization(secondary_optimization_list, optimization_path = (global_paths.TEMP_OPT2_PATH))
         else:
             alchemy_5_optimizations_list.append('igConvertGeometryAttr')
         optimizations.write_optimization(alchemy_5_optimizations_list)

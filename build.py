@@ -14,7 +14,7 @@ import subprocess
 import pyinstaller_versionfile
 
 import basic_xml_ops
-import global_variables
+from global_variables import AppInfo
 
 
 def write_release_settings(dist_folder):
@@ -155,7 +155,7 @@ def update_iss_version(application_path):
     new_lines = []
     for line in lines:
         if line.startswith('#define MyAppVersion'):
-            new_lines.append(f'#define MyAppVersion "{global_variables.APP_VERSION}"')
+            new_lines.append(f'#define MyAppVersion "{AppInfo.APP_VERSION}"')
         else:
             new_lines.append(line)
     with open(application_path / 'igbFinisher-setup.iss', 'w') as file:
@@ -167,7 +167,7 @@ if __name__ == '__main__':
     # Get the folder that this is functioning in.
     application_path = Path(__file__).parent
     # Get the version number.
-    print(f'Building igbFinisher v{global_variables.APP_VERSION} . . .')
+    print(f'Building igbFinisher v{AppInfo.APP_VERSION} . . .')
     # Remove the dist and release folder if it exists and (re)make it.
     dist_folder = application_path / 'dist'
     release_folder = application_path / 'release'
@@ -198,7 +198,7 @@ if __name__ == '__main__':
     # Create the Windows version file.
     pyinstaller_versionfile.create_versionfile(
         output_file='version_info.txt',
-        version=f'{global_variables.APP_VERSION}.0',
+        version=f'{AppInfo.APP_VERSION}.0',
         company_name='Marvel Mods',
         file_description='Command line tool to process igb Files After Export',
         internal_name='igbFinisher',
@@ -217,7 +217,7 @@ if __name__ == '__main__':
         '--version-file=version_info.txt'
     ], check=True)
     # Create the zip file. It is made in the main folder to avoid self-referencing.
-    zip_file_path = application_path / f'igbFinisher-v{global_variables.APP_VERSION}-portable'
+    zip_file_path = application_path / f'igbFinisher-v{AppInfo.APP_VERSION}-portable'
     make_archive(
         base_name=zip_file_path,
         format='zip',
@@ -230,7 +230,7 @@ if __name__ == '__main__':
     subprocess.run([
         str(Path('C:\\Program Files\\Inno Setup 7\\ISCC.exe')),
         '/dist',
-        f'/igbFinisher-v{global_variables.APP_VERSION}-installer',
+        f'/igbFinisher-v{AppInfo.APP_VERSION}-installer',
         str(Path('igbFinisher-setup.iss').resolve()),
     ], check=True)
     # Clean up the version file.
@@ -239,4 +239,4 @@ if __name__ == '__main__':
     remove(application_path / 'logo.ico')
     # Write the release docs.
     write_release_docs(application_path)
-    print(f'Successfully built igbFinisher v{global_variables.APP_VERSION}!')
+    print(f'Successfully built igbFinisher v{AppInfo.APP_VERSION}!')

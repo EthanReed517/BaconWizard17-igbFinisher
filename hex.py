@@ -69,7 +69,7 @@ def update_hex_out_list(hex_out_list, asset_type, texture_info_dict, geometry_li
 def hex_editor(hex_out_list_byte):
     '''This function hex edits files.'''
     # Read the file in byte mode
-    with open(global_variables.TEMP_IGB_PATH, 'rb') as f:
+    with open(global_paths.TEMP_IGB_PATH, 'rb') as f:
         byte = f.read()
     # Loop through the entries in the hex out list.
     for hex_out_pair in hex_out_list_byte:
@@ -81,7 +81,7 @@ def hex_editor(hex_out_list_byte):
             hex_out_adjusted = hex_out + bytearray(([0] * (len(hex_in) - len(hex_out))))
             byte = byte.replace(hex_in, hex_out_adjusted)
     # Replace the same file with the new byte data
-    with open(global_variables.TEMP_IGB_HEXED_PATH, 'wb') as f:
+    with open(global_paths.TEMP_IGB_HEXED_PATH, 'wb') as f:
         f.write(byte)
 
 
